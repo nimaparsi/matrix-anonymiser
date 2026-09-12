@@ -1,3 +1,4 @@
+import { contextualDecision, enrichCandidate, protectedContexts, roleCandidates, validateModelCandidates } from './contextual-gate.mjs'
 const SUPPORTED = new Set(['PERSON', 'EMAIL', 'PHONE', 'ADDRESS', 'ORG', 'DATE', 'URL', 'CONNECTION_STRING', 'IP_ADDRESS', 'USERNAME', 'COORDINATE', 'FILE_PATH', 'API_KEY', 'CRYPTO_WALLET', 'ANALYTICS_ID', 'CREDIT_CARD', 'GOVERNMENT_ID', 'BANK_ACCOUNT', 'PRIVATE_KEY', 'COMPANY_REGISTRATION_NUMBER', 'INVOICE_NUMBER', 'EMPLOYEE_ID', 'BOOKING_REFERENCE', 'TICKET_REFERENCE', 'ORDER_ID', 'TRANSACTION_ID'])
 const PERSON_STOPWORDS = new Set([
   'The', 'A', 'An', 'And', 'But', 'Or', 'If', 'For', 'In', 'On', 'At', 'By', 'From', 'To', 'Of', 'With',
@@ -969,6 +970,9 @@ function shouldApplyPronounReversal(text) {
   return englishScore > 0 && englishScore >= foreignScore + 1
 }
 
+// Rule IDs are append-only diagnostic identities; never use detector scores as calibrated confidence.
+const REGEX_RULE_IDS = new Map(Object.entries(REGEX).map(([key, value]) => [value, `regex.${key}`]))
+
 function detectRegex(text, enabled) {
   const out = []
   const add = (type, regex, score = 0.99) => {
@@ -1034,7 +1038,7 @@ function detectRegex(text, enabled) {
       if (type === 'ADDRESS' && isProtectedRegionPhrase(text.slice(start, end))) {
         continue
       }
-      out.push({ type, start, end, score })
+      out.push({ provenance: 'regex', ruleId: REGEX_RULE_IDS.get(regex) || `regex.${type}`, type, start, end, score })
     }
   }
 
@@ -1065,7 +1069,7 @@ function detectRegex(text, enabled) {
       const start = labeled.index + labeled[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
       if (insideFilePath(text, start, start + value.length)) continue
-      out.push({ type: 'API_KEY', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-2', type: 'API_KEY', start, end: start + value.length, score: 0.995 })
     }
     REGEX.PASSWORD_LABELED.lastIndex = 0
     while ((labeled = REGEX.PASSWORD_LABELED.exec(text)) !== null) {
@@ -1073,7 +1077,7 @@ function detectRegex(text, enabled) {
       const start = labeled.index + labeled[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
       if (insideFilePath(text, start, start + value.length)) continue
-      out.push({ type: 'API_KEY', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-3', type: 'API_KEY', start, end: start + value.length, score: 0.995 })
     }
     REGEX.PASSWORD_PHRASE.lastIndex = 0
     while ((labeled = REGEX.PASSWORD_PHRASE.exec(text)) !== null) {
@@ -1082,7 +1086,7 @@ function detectRegex(text, enabled) {
       if (isProtectedHeadingLine(text, start)) continue
       if (!isLikelyPasswordPhraseSecret(value)) continue
       if (insideFilePath(text, start, start + value.length)) continue
-      out.push({ type: 'API_KEY', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-4', type: 'API_KEY', start, end: start + value.length, score: 0.995 })
     }
     REGEX.PASSWORD_TRAILING.lastIndex = 0
     while ((labeled = REGEX.PASSWORD_TRAILING.exec(text)) !== null) {
@@ -1091,7 +1095,7 @@ function detectRegex(text, enabled) {
       if (isProtectedHeadingLine(text, start)) continue
       if (insideFilePath(text, start, start + value.length)) continue
       if (!isLikelyPasswordPhraseSecret(value)) continue
-      out.push({ type: 'API_KEY', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-5', type: 'API_KEY', start, end: start + value.length, score: 0.995 })
     }
   }
   add('INVOICE_NUMBER', REGEX.INVOICE_NUMBER)
@@ -1102,7 +1106,7 @@ function detectRegex(text, enabled) {
       const value = employeeId[1]
       const start = employeeId.index + employeeId[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'EMPLOYEE_ID', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-6', type: 'EMPLOYEE_ID', start, end: start + value.length, score: 0.995 })
     }
   }
   if (enabled.has('BOOKING_REFERENCE')) {
@@ -1112,7 +1116,7 @@ function detectRegex(text, enabled) {
       const value = booking[1]
       const start = booking.index + booking[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'BOOKING_REFERENCE', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-7', type: 'BOOKING_REFERENCE', start, end: start + value.length, score: 0.995 })
     }
   }
   if (enabled.has('TICKET_REFERENCE')) {
@@ -1122,7 +1126,7 @@ function detectRegex(text, enabled) {
       const value = ticket[1]
       const start = ticket.index + ticket[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'TICKET_REFERENCE', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-8', type: 'TICKET_REFERENCE', start, end: start + value.length, score: 0.995 })
     }
   }
   if (enabled.has('ORDER_ID')) {
@@ -1132,7 +1136,7 @@ function detectRegex(text, enabled) {
       const value = order[1]
       const start = order.index + order[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'ORDER_ID', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-9', type: 'ORDER_ID', start, end: start + value.length, score: 0.995 })
     }
   }
   if (enabled.has('TRANSACTION_ID')) {
@@ -1142,12 +1146,12 @@ function detectRegex(text, enabled) {
       const value = txn[1]
       const start = txn.index + txn[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'TRANSACTION_ID', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-10', type: 'TRANSACTION_ID', start, end: start + value.length, score: 0.995 })
     }
     REGEX.TRANSACTION_ID_DIRECT.lastIndex = 0
     while ((txn = REGEX.TRANSACTION_ID_DIRECT.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, txn.index)) continue
-      out.push({ type: 'TRANSACTION_ID', start: txn.index, end: txn.index + txn[0].length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-11', type: 'TRANSACTION_ID', start: txn.index, end: txn.index + txn[0].length, score: 0.995 })
     }
   }
   add('COMPANY_REGISTRATION_NUMBER', REGEX.VAT_NUMBER)
@@ -1158,7 +1162,7 @@ function detectRegex(text, enabled) {
       const value = reg[1]
       const start = reg.index + reg[0].lastIndexOf(value)
       if (isProtectedHeadingLine(text, start)) continue
-      out.push({ type: 'COMPANY_REGISTRATION_NUMBER', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-12', type: 'COMPANY_REGISTRATION_NUMBER', start, end: start + value.length, score: 0.995 })
     }
   }
   add('PRIVATE_KEY', REGEX.PRIVATE_KEY_BLOCK)
@@ -1173,13 +1177,13 @@ function detectRegex(text, enabled) {
     REGEX.UK_REF.lastIndex = 0
     let governmentId
     while ((governmentId = REGEX.UK_REF.exec(text)) !== null) {
-      out.push({ type: 'GOVERNMENT_ID', start: governmentId.index, end: governmentId.index + governmentId[0].length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-13', type: 'GOVERNMENT_ID', start: governmentId.index, end: governmentId.index + governmentId[0].length, score: 0.995 })
     }
     REGEX.PASSPORT.lastIndex = 0
     while ((governmentId = REGEX.PASSPORT.exec(text)) !== null) {
       const value = governmentId[1]
       const start = governmentId.index + governmentId[0].lastIndexOf(value)
-      out.push({ type: 'GOVERNMENT_ID', start, end: start + value.length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-14', type: 'GOVERNMENT_ID', start, end: start + value.length, score: 0.995 })
     }
   }
   add('BANK_ACCOUNT', REGEX.BANK_ACCOUNT_IBAN)
@@ -1192,7 +1196,7 @@ function detectRegex(text, enabled) {
     while ((m = regex.exec(text)) !== null) {
       if (!validator(m[0])) continue
       if (isProtectedHeadingLine(text, m.index)) continue
-      out.push({ type, start: m.index, end: m.index + m[0].length, score })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-15', type, start: m.index, end: m.index + m[0].length, score })
     }
   }
   addValidated('CREDIT_CARD', REGEX.CREDIT_CARD, passesLuhn)
@@ -1209,7 +1213,7 @@ function detectRegex(text, enabled) {
       while ((internationalAddress = REGEX[key].exec(text)) !== null) {
         if (isProtectedHeadingLine(text, internationalAddress.index)) continue
         if (isAddressFalsePositive(text, internationalAddress.index, internationalAddress[0])) continue
-        out.push({ type: 'ADDRESS', start: internationalAddress.index, end: internationalAddress.index + internationalAddress[0].length, score: 0.997 })
+        out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-16', type: 'ADDRESS', start: internationalAddress.index, end: internationalAddress.index + internationalAddress[0].length, score: 0.997 })
       }
     }
     REGEX.ADDRESS_UK_FULL.lastIndex = 0
@@ -1217,14 +1221,14 @@ function detectRegex(text, enabled) {
     while ((m = REGEX.ADDRESS_UK_FULL.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.995 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-17', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.995 })
     }
 
     REGEX.ADDRESS_UK_POSTCODE_TRAIL.lastIndex = 0
     while ((m = REGEX.ADDRESS_UK_POSTCODE_TRAIL.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.994 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-18', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.994 })
     }
 
     for (const key of ['ADDRESS_EU_NUMBERED', 'ADDRESS_EU_TRAILING_NUMBER', 'ADDRESS_SHORT_NUMBERED']) {
@@ -1232,7 +1236,7 @@ function detectRegex(text, enabled) {
       while ((m = REGEX[key].exec(text)) !== null) {
         if (isProtectedHeadingLine(text, m.index)) continue
         if (isAddressFalsePositive(text, m.index, m[0])) continue
-        out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.985 })
+        out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-19', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.985 })
       }
     }
 
@@ -1240,21 +1244,21 @@ function detectRegex(text, enabled) {
     while ((m = REGEX.ADDRESS_SG_BLOCK.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.982 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-20', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.982 })
     }
 
     REGEX.ADDRESS_TOWER_BLOCK.lastIndex = 0
     while ((m = REGEX.ADDRESS_TOWER_BLOCK.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.984 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-21', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.984 })
     }
 
     REGEX.ADDRESS_VIA.lastIndex = 0
     while ((m = REGEX.ADDRESS_VIA.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.97 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-22', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.97 })
     }
 
     // Capture city + postcode chunks even when street portion is missing/ambiguous.
@@ -1262,14 +1266,14 @@ function detectRegex(text, enabled) {
     while ((m = cityPostcode.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.96 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-23', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.96 })
     }
 
     REGEX.ADDRESS_POSTCODE_CITY.lastIndex = 0
     while ((m = REGEX.ADDRESS_POSTCODE_CITY.exec(text)) !== null) {
       if (isProtectedHeadingLine(text, m.index)) continue
       if (isAddressFalsePositive(text, m.index, m[0])) continue
-      out.push({ type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.955 })
+      out.push({ provenance: 'regex', ruleId: 'detectRegex.candidate-24', type: 'ADDRESS', start: m.index, end: m.index + m[0].length, score: 0.955 })
     }
 
   }
@@ -1497,7 +1501,7 @@ function detectStructuredFields(text, enabled) {
           if (mapped === 'PERSON') {
             const allCapsValue = stripPersonTitle(value).trim()
             if (STRUCTURED_PERSON_LABELS.has(label) && isAllCapsPersonName(allCapsValue)) {
-              out.push({ type: mapped, start: offset + valueStartInLine, end: offset + valueStartInLine + value.length, score: 0.995 })
+              out.push({ provenance: 'structured', ruleId: 'detectStructuredFields.candidate-1', type: mapped, start: offset + valueStartInLine, end: offset + valueStartInLine + value.length, score: 0.995 })
             }
             const personInList = new RegExp(`(?:Mr|Mrs|Ms|Dr|Prof)\\.?${INLINE_WS_PATTERN}(?:${PERSON_REFERENCE_PATTERN})(?=\\s|$|[),.;:])|(?:${PERSON_REFERENCE_PATTERN})(?=\\s|$|[),.;:])`, 'g')
             let pm
@@ -1511,7 +1515,7 @@ function detectStructuredFields(text, enabled) {
               } else if (!isPersonSpanValid(text, start, end, token)) {
                 continue
               }
-              out.push({ type: mapped, start, end, score: 0.995 })
+              out.push({ provenance: 'structured', ruleId: 'detectStructuredFields.candidate-2', type: mapped, start, end, score: 0.995 })
             }
           } else {
             const extractedValue = extractLabeledValue(value, mapped)
@@ -1524,7 +1528,7 @@ function detectStructuredFields(text, enabled) {
               offset += line.length + 1
               continue
             }
-            out.push({
+            out.push({ provenance: 'structured', ruleId: 'detectStructuredFields.candidate-3',
               type: mapped,
               start: offset + extractedOffset,
               end: offset + extractedOffset + extractedValue.length,
@@ -1710,7 +1714,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const start = m.index + m[0].lastIndexOf(name)
       const end = start + name.length
       if (!intersectsLocked(start, end, locked) && isAllCapsPersonName(name)) {
-        out.push({ type: 'PERSON', start, end, score: 0.995 })
+        out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-1', type: 'PERSON', start, end, score: 0.995 })
       }
     }
     while ((m = namedOrCalled.exec(text)) !== null) {
@@ -1719,7 +1723,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.86 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-2', type: 'PERSON', start, end, score: 0.86 })
     }
 
     // Role + Name cues: "analyst Liam", "engineer Sarah".
@@ -1730,7 +1734,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.83 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-3', type: 'PERSON', start, end, score: 0.83 })
     }
 
     // Clause subject cue: "that Sarah joined...", "that Liam wrote...".
@@ -1743,7 +1747,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.81 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-4', type: 'PERSON', start, end, score: 0.81 })
     }
 
     const thatInOffice = new RegExp(`\\bthat\\s+(${PERSON_REFERENCE_PATTERN})\\s+in\\s+(?:the\\s+)?[A-Za-z' -]{0,40}\\boffice\\b`, 'gi')
@@ -1753,7 +1757,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.8 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-5', type: 'PERSON', start, end, score: 0.8 })
     }
 
     PERSON_FULL_NAME_REGEX.lastIndex = 0
@@ -1767,7 +1771,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const hasBadPart = parts.some((p) => isPersonStopword(p))
       const orgish = hasOrgHint(m[0])
       if (hasBadPart || orgish) continue
-      out.push({ type: 'PERSON', start, end, score: 0.8 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-6', type: 'PERSON', start, end, score: 0.8 })
     }
 
     const greetingLead = new RegExp(`\\b(?:Hi|Hello|Dear)${INLINE_WS_PATTERN}(${PERSON_REFERENCE_PATTERN})(?=\\s|$|[),.;:"'”’])`, 'gi')
@@ -1777,7 +1781,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.83 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-7', type: 'PERSON', start, end, score: 0.83 })
     }
 
     // Relationship context: "his son Brian", "their manager Daniel".
@@ -1790,7 +1794,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.84 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-8', type: 'PERSON', start, end, score: 0.84 })
     }
 
     // Communication verbs: "emailed Anna", "called Daniel", "spoke to Ravi".
@@ -1805,7 +1809,7 @@ function detectHeuristics(text, enabled, locked = []) {
       // Avoid partial replacement when a full name is present (e.g., "emailed Daniel Hughes").
       if (!name.includes(' ') && hasImmediateCapitalizedNextWord(text, end)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.82 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-9', type: 'PERSON', start, end, score: 0.82 })
     }
 
     // Self/owner intro: "my name is Nima", "his name is Brian".
@@ -1816,7 +1820,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.85 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-10', type: 'PERSON', start, end, score: 0.85 })
     }
 
     // Relationship-owned intro: "wife's name is Julia", "partner's name is Dan".
@@ -1827,7 +1831,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.84 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-11', type: 'PERSON', start, end, score: 0.84 })
     }
 
     // Subject form at sentence start: "Dan has ...", "Sofia works ...".
@@ -1840,7 +1844,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.8 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-12', type: 'PERSON', start, end, score: 0.8 })
     }
 
     const conversationalFrom = new RegExp(`\\b(?:notes|message|comment)${INLINE_WS_PATTERN}from${INLINE_WS_PATTERN}((?:${PERSON_FULL_NAME_PATTERN}|${NAME_TOKEN_PATTERN}))\\b`, 'gi')
@@ -1851,7 +1855,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (intersectsLocked(start, end, locked)) continue
       if (hasOrgHint(name) || isStreetLikePhrase(name) || isIgnoredEntityPhrase(name)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.88 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-13', type: 'PERSON', start, end, score: 0.88 })
     }
 
     const leadingFromAt = new RegExp(`(?:^|[.!?]\\s+)From${INLINE_WS_PATTERN}(${PERSON_REFERENCE_PATTERN})${INLINE_WS_PATTERN}at\\b`, 'g')
@@ -1861,7 +1865,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + name.length
       if (intersectsLocked(start, end, locked)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.89 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-14', type: 'PERSON', start, end, score: 0.89 })
     }
 
     const quotedName = new RegExp(`[\"“]((?:${PERSON_FULL_NAME_PATTERN}|${PERSON_DOUBLE_INITIAL_LAST_PATTERN}|${PERSON_INITIAL_LAST_PATTERN}|${PERSON_FIRST_INITIAL_PATTERN}))(?=\\s|$|[\"”])`, 'g')
@@ -1872,7 +1876,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (intersectsLocked(start, end, locked)) continue
       if (hasOrgHint(name) || isStreetLikePhrase(name) || isIgnoredEntityPhrase(name)) continue
       if (!isPersonSpanValid(text, start, end, name)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.84 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-15', type: 'PERSON', start, end, score: 0.84 })
     }
   }
 
@@ -1886,7 +1890,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const lower = candidate.toLowerCase()
       if (intersectsLocked(start, end, locked)) continue
       if (NON_PERSON_NAME_WORDS.has(lower) || COMMON_LOCATION_WORDS.has(lower)) continue
-      out.push({ type: 'PERSON', start, end, score: 0.86 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-16', type: 'PERSON', start, end, score: 0.86 })
     }
   }
 
@@ -1901,7 +1905,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (FIELD_LABEL_WORDS.has(first)) continue
       if (TABULAR_CONTEXT_HINT_WORDS.has(first)) continue
       if (isLikelyCodeIdentifier(m[0])) continue
-      out.push({ type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.75 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-17', type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.75 })
     }
 
     const orgDepartmental = new RegExp(`\\b(?:Department|Institute|School|Faculty|Centre|Center)${INLINE_WS_PATTERN}(?:of|for)${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,5}\\b`, 'g')
@@ -1909,7 +1913,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (isIgnoredEntityPhrase(m[0])) continue
       if (intersectsLocked(m.index, m.index + m[0].length, locked)) continue
       if (isLikelyCodeIdentifier(m[0])) continue
-      out.push({ type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.93 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-18', type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.93 })
     }
 
     const orgLeading = new RegExp(`\\b(?:University|Institute|Instituto|Lab|Labs)${INLINE_WS_PATTERN}(?:(?:of|for|de|del)${INLINE_WS_PATTERN})?${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,4}\\b`, 'g')
@@ -1919,7 +1923,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const first = (m[0].split(/\s+/)[0] || '').toLowerCase()
       if (FIELD_LABEL_WORDS.has(first)) continue
       if (isLikelyCodeIdentifier(m[0])) continue
-      out.push({ type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.91 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-19', type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.91 })
     }
 
     const orgExtended = new RegExp(`\\b${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,5}${INLINE_WS_PATTERN}(?:Lab|Labs|Research|Initiative|Alliance|Group|Institute|Network|Foundation|Analytics)\\b`, 'g')
@@ -1929,7 +1933,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const first = (m[0].split(/\s+/)[0] || '').toLowerCase()
       if (FIELD_LABEL_WORDS.has(first)) continue
       if (isLikelyCodeIdentifier(m[0])) continue
-      out.push({ type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.82 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-20', type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.82 })
     }
 
     const orgTech = /\b[A-Z][\w&'-]*(?:\s+[A-Z][\w&'-]*){0,3}\s(?:AI|GenAI|Cloud|Security|Platform|Systems?|Services?|Solutions?|Teams|Drive|Jira|Workspace|Suite)\b/g
@@ -1939,7 +1943,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const first = (m[0].split(/\s+/)[0] || '').toLowerCase()
       if (FIELD_LABEL_WORDS.has(first)) continue
       if (isLikelyCodeIdentifier(m[0])) continue
-      out.push({ type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.9 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-21', type: 'ORG', start: m.index, end: m.index + m[0].length, score: 0.9 })
     }
 
     // Context-aware single-token organisations:
@@ -1966,7 +1970,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (hasImmediateCapitalizedNextWord(text, end) && !ORG_HINT_WORDS.has(lower) && !ORG_SUFFIX_WORDS.has(lower)) continue
       const line = getLineAt(text, start)
       if (isLikelyHeadingLine(line)) continue
-      out.push({ type: 'ORG', start, end, score: 0.86 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-22', type: 'ORG', start, end, score: 0.86 })
     }
 
     const orgContextualAt = new RegExp(`(?<!\\w)@${INLINE_WS_PATTERN}(${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,3})`, 'g')
@@ -1986,7 +1990,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (ORG_CONTEXT_WORDS.has(lower)) continue
       if (isLikelyCodeIdentifier(candidate)) continue
       if (isStreetLikePhrase(candidate) || isIgnoredEntityPhrase(candidate)) continue
-      out.push({ type: 'ORG', start, end, score: 0.87 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-23', type: 'ORG', start, end, score: 0.87 })
     }
 
     const orgParenthetical = new RegExp(`\\((${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,3})\\)`, 'g')
@@ -2005,7 +2009,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (isLikelyCodeIdentifier(candidate)) continue
       if (isStreetLikePhrase(candidate) || isIgnoredEntityPhrase(candidate)) continue
       if (hasImmediateCapitalizedNextWord(text, end) && !ORG_HINT_WORDS.has(lower) && !ORG_SUFFIX_WORDS.has(lower)) continue
-      out.push({ type: 'ORG', start, end, score: 0.84 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-24', type: 'ORG', start, end, score: 0.84 })
     }
 
     const transportBrand = /\b[A-Z][A-Za-z]*(?:rail|west|air|transport|group)[A-Za-z]*\b/gi
@@ -2016,7 +2020,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (intersectsLocked(start, end, locked)) continue
       if (isIgnoredEntityPhrase(candidate) || isStreetLikePhrase(candidate)) continue
       if (isLikelyCodeIdentifier(candidate)) continue
-      out.push({ type: 'ORG', start, end, score: 0.83 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-25', type: 'ORG', start, end, score: 0.83 })
     }
 
     const ampersandProfessionalOrg = new RegExp(`\\b${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,3}${INLINE_WS_PATTERN}&${INLINE_WS_PATTERN}(?:Partners|PARTNERS|Associates|ASSOCIATES|Company|COMPANY|Co\\.?|CO\\.?|Sons|SONS|Group|GROUP)\\b`, "g")
@@ -2026,7 +2030,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + candidate.length
       if (intersectsLocked(start, end, locked)) continue
       if (isIgnoredEntityPhrase(candidate) || isStreetLikePhrase(candidate)) continue
-      out.push({ type: 'ORG', start, end, score: 0.92 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-26', type: 'ORG', start, end, score: 0.92 })
     }
 
     const ampersandContextualOrg = new RegExp(`\\b${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,2}${INLINE_WS_PATTERN}&${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}(?:${INLINE_WS_PATTERN}${ORG_WORD_PATTERN}){0,2}\\b`, 'g')
@@ -2042,7 +2046,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const hasOrgContext = /\b(?:from|met|with|hired|engaged|instructed|client|vendor|supplier)\b[^.!?]*$/i.test(prefix)
         || /^\s+(?:announced|published|filed|signed|reported|acquired|launched|sent|reviewed|issued)\b/i.test(suffix)
       if (!hasOrgContext) continue
-      out.push({ type: 'ORG', start, end, score: 0.9 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-27', type: 'ORG', start, end, score: 0.9 })
     }
 
     const subjectOrg = /(?<![\w.])([A-Z][A-Za-z0-9'’-]{2,})\s+((?:announced|published|presented|reported|released|launched)\s+its\b|(?:acquired|merged|invested|supplied)\b)/g
@@ -2053,7 +2057,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const lower = candidate.toLowerCase()
       if (intersectsLocked(start, end, locked)) continue
       if (NON_PERSON_NAME_WORDS.has(lower) || COMMON_LOCATION_WORDS.has(lower)) continue
-      out.push({ type: 'ORG', start, end, score: 0.88 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-28', type: 'ORG', start, end, score: 0.88 })
     }
 
     const dottedLegalOrg = new RegExp(`\\b[A-Z][A-Za-z0-9.-]*(?:${INLINE_WS_PATTERN}[A-Z][A-Za-z0-9&.'’-]*){0,5}(?:${INLINE_WS_PATTERN}P(?:te|ty)\\.?${INLINE_WS_PATTERN}Ltd\\.?|${INLINE_WS_PATTERN}(?:Ltd\\.?|Limited|Inc\\.?|LLC|Corp\\.?|GmbH|PLC|LLP|LP|AG|SA|NV|BV|SARL))\\b`, 'g')
@@ -2064,7 +2068,7 @@ function detectHeuristics(text, enabled, locked = []) {
       if (intersectsLocked(start, end, locked)) continue
       if (isIgnoredEntityPhrase(candidate) || isStreetLikePhrase(candidate)) continue
       if (isLikelyCodeIdentifier(candidate)) continue
-      out.push({ type: 'ORG', start, end, score: 0.9 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-29', type: 'ORG', start, end, score: 0.9 })
     }
 
     const paymentProvider = /\b(?:Apple Pay|Google Pay|Visa|Mastercard|Amex|American Express|PayPal|Stripe|Square|Adyen)\b/gi
@@ -2073,7 +2077,7 @@ function detectHeuristics(text, enabled, locked = []) {
       const end = start + m[0].length
       if (intersectsLocked(start, end, locked)) continue
       if (providerFollowedByMaskedCard(end)) continue
-      out.push({ type: 'ORG', start, end, score: 0.9 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectHeuristics.candidate-30', type: 'ORG', start, end, score: 0.9 })
     }
   }
 
@@ -2092,7 +2096,7 @@ function detectLateLocationCues(text, locked = []) {
     if (isPersonStopword(place)) continue
     if (isProtectedRegionPhrase(place)) continue
     if (hasOrgHint(place)) continue
-    out.push({ type: 'ADDRESS', start: idx, end, score: 0.69 })
+    out.push({ provenance: 'heuristic', ruleId: 'detectLateLocationCues.candidate-1', type: 'ADDRESS', start: idx, end, score: 0.69 })
   }
   return out
 }
@@ -2114,7 +2118,7 @@ function detectTrailingPersonTail(text, enabled, locked = []) {
   const loweredParts = parts.map((part) => part.toLowerCase().replace(/\\.$/, ''))
   if (loweredParts.some((part) => NON_PERSON_NAME_WORDS.has(part))) return out
   if (hasIgnoredEntityContext(text, start) || hasOrgPrefixContext(text, start)) return out
-  out.push({ type: 'PERSON', start, end, score: 0.83 })
+  out.push({ provenance: 'heuristic', ruleId: 'detectTrailingPersonTail.candidate-1', type: 'PERSON', start, end, score: 0.83 })
   return out
 }
 
@@ -2129,7 +2133,7 @@ function detectUsernames(text, enabled, locked = []) {
     const end = start + m[0].length
     if (intersectsLocked(start, end, locked)) continue
     if (insideExistingToken(text, start, end) || insideFilePath(text, start, end)) continue
-    out.push({ type: 'USERNAME', start, end, score: 0.97 })
+    out.push({ provenance: 'heuristic', ruleId: 'detectUsernames.candidate-1', type: 'USERNAME', start, end, score: 0.97 })
   }
 
   LABELED_USERNAME_REGEX.lastIndex = 0
@@ -2141,7 +2145,7 @@ function detectUsernames(text, enabled, locked = []) {
     const end = start + handle.length
     if (intersectsLocked(start, end, locked)) continue
     if (insideExistingToken(text, start, end) || insideFilePath(text, start, end)) continue
-    out.push({ type: 'USERNAME', start, end, score: 0.975 })
+    out.push({ provenance: 'heuristic', ruleId: 'detectUsernames.candidate-2', type: 'USERNAME', start, end, score: 0.975 })
   }
 
   return out
@@ -2168,13 +2172,13 @@ function detectPersonFromOrganisationPattern(text, enabled, locked = []) {
     const precededByCapitalizedName = /^[A-Z][a-z]{2,}$/.test(prevRaw)
 
     if (personEnabled && !precededByCapitalizedName && !intersectsLocked(personStart, personEnd, locked) && isPersonSpanValid(text, personStart, personEnd, person)) {
-      out.push({ type: 'PERSON', start: personStart, end: personEnd, score: 0.9 })
+      out.push({ provenance: 'heuristic', ruleId: 'detectPersonFromOrganisationPattern.candidate-1', type: 'PERSON', start: personStart, end: personEnd, score: 0.9 })
     }
 
     if (orgEnabled && !intersectsLocked(orgStart, orgEnd, locked)) {
       const first = (org.split(/\s+/)[0] || '').toLowerCase()
       if (!FIELD_LABEL_WORDS.has(first)) {
-        out.push({ type: 'ORG', start: orgStart, end: orgEnd, score: 0.92 })
+        out.push({ provenance: 'heuristic', ruleId: 'detectPersonFromOrganisationPattern.candidate-2', type: 'ORG', start: orgStart, end: orgEnd, score: 0.92 })
       }
     }
   }
@@ -2607,7 +2611,7 @@ function buildPersonCoreferenceLinks(text, detections) {
       if (intersectsLocked(start, end, detections)) continue
       if (!isPersonSpanValid(text, start, end, token)) continue
       aliasMap[canonicalEntityKey('PERSON', token)] = canonical
-      additions.push({ type: 'PERSON', start, end, score: 0.8 })
+      additions.push({ provenance: 'coreference', ruleId: 'buildPersonCoreferenceLinks.candidate-1', type: 'PERSON', start, end, score: 0.8 })
       seenSpans.add(spanKey)
     }
   }
@@ -2634,7 +2638,7 @@ function buildPersonCoreferenceLinks(text, detections) {
     if (STREET_SUFFIXES.has(prev) || STREET_SUFFIXES.has(next)) continue
     if (ORG_HINT_WORDS.has(next) || ORG_HINT_WORDS.has(prev)) continue
 
-    additions.push({ type: 'PERSON', start, end, score: 0.79 })
+    additions.push({ provenance: 'coreference', ruleId: 'buildPersonCoreferenceLinks.candidate-2', type: 'PERSON', start, end, score: 0.79 })
   }
 
   return { additions, aliasMap }
@@ -2700,7 +2704,7 @@ const DETECTOR_PLUGINS = [
   { name: 'PersonOrgDetector', detect: (text, enabled, structured, resolved) => personOrgDetector(text, enabled, structured, resolved) },
 ]
 
-export function anonymizeText(text, entityTypes, options = {}) {
+function runPipeline(text, entityTypes, options = {}, shadow = null) {
   const tokenStyle = options.tokenStyle === 'emoji' ? 'emoji' : 'standard'
   const taskContext = normalizeTaskContext(options.taskContext || options.task_context)
   const reversePronouns = options.reversePronouns === true
@@ -2708,7 +2712,12 @@ export function anonymizeText(text, entityTypes, options = {}) {
   const structured = detectStructuredFields(text, enabled)
   const resolved = []
   const addStage = (detections) => {
-    const stage = resolveOverlaps(detections)
+    const candidates = shadow ? detections.map(enrichCandidate).filter((candidate) => {
+      const decision = contextualDecision(text, candidate, shadow.contexts, shadow.orgPolicy)
+      shadow.decisions.push({ ...candidate, ...decision })
+      return decision.action !== 'keep'
+    }) : detections
+    const stage = resolveOverlaps(candidates)
     for (const det of stage) {
       if (!overlapsAny(det, resolved)) resolved.push(det)
     }
@@ -2730,6 +2739,9 @@ export function anonymizeText(text, entityTypes, options = {}) {
     if (plugin) addStage(plugin.detect(text, enabled, structured, resolved))
   }
   addStage(collectStageHits(text, enabled, structured, new Set(['DATE'])))
+  if (shadow) {
+    if (shadow.includeRoleCandidates) addStage(roleCandidates(text).filter(c => enabled.has(c.type)))
+  }
   {
     const plugin = DETECTOR_PLUGINS.find((item) => item.name === 'PersonOrgDetector')
     if (plugin) addStage(plugin.detect(text, enabled, structured, resolved))
@@ -2748,6 +2760,8 @@ export function anonymizeText(text, entityTypes, options = {}) {
     ...collectStageHits(text, enabled, structured, new Set(['FILE_PATH'])),
   ])
 
+  if (shadow) addStage(shadow.modelCandidates)
+
   const coref = enabled.has('PERSON') ? buildPersonCoreferenceLinks(text, resolved) : { additions: [], aliasMap: {} }
   addStage(coref.additions)
 
@@ -2758,4 +2772,21 @@ export function anonymizeText(text, entityTypes, options = {}) {
     ? reverseGenderedPronouns(replaced.anonymized_text)
     : replaced.anonymized_text
   return { ...replaced, anonymized_text: transformedText, cta_visaprep: IMMIGRATION.test(text) }
+}
+
+// Deliberately not configurable through the production HTTP handler.
+export function anonymizeText(text, entityTypes, options = {}) {
+  return runPipeline(text, entityTypes, options)
+}
+
+export function shadowAnonymizeText(text, entityTypes, options = {}) {
+  const shadow = {
+    contexts: protectedContexts(text, options.includeRoleCandidates === true),
+    orgPolicy: options.orgPolicy === 'contextual' ? 'contextual' : 'strict',
+    includeRoleCandidates: options.includeRoleCandidates === true,
+    modelCandidates: validateModelCandidates(text, entityTypes.filter(type => SUPPORTED.has(type)), options.modelCandidates || []),
+    decisions: [],
+  }
+  const result = runPipeline(text, entityTypes, options, shadow)
+  return { ...result, shadow: { decisions: shadow.decisions } }
 }

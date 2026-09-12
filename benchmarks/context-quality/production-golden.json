@@ -1,0 +1,3770 @@
+[
+  {
+    "id": "person-alone",
+    "text": "John Smith",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "[Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "person-prose",
+    "text": "Please ask John Smith to review the contract.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Please ask [Person 1] to review the contract.",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 21,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 11,
+            "end": 21
+          },
+          "length": 10
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 11,
+            "end": 21,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 11,
+              "end": 21
+            },
+            "length": 10
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "email",
+    "text": "Contact john@example.com for the revised draft.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Contact [Email 1] for the revised draft.",
+      "entities": [
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 8,
+          "end": 24,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 8,
+            "end": 24
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 8,
+            "end": 24,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 8,
+              "end": 24
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "phone",
+    "text": "Call +44 7700 900123 for an update.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Call [Phone 1] for an update.",
+      "entities": [
+        {
+          "type": "PHONE",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal phone matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "phone is normally unnecessary for AI prompt sharing",
+          "start": 5,
+          "end": 20,
+          "replacement": "[Phone 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 5,
+            "end": 20
+          },
+          "length": 15
+        }
+      ],
+      "counts": {
+        "PHONE": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PHONE",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "context-pattern",
+            "transformation": "token_replacement",
+            "reason": "personal phone matched by context-pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "phone is normally unnecessary for AI prompt sharing",
+            "start": 5,
+            "end": 20,
+            "replacement": "[Phone 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 5,
+              "end": 20
+            },
+            "length": 15
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Czechia",
+    "text": "Czechia",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Czechia",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Slovakia",
+    "text": "Slovakia",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Slovakia",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Isle of Man",
+    "text": "Isle of Man",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Isle of [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 8,
+          "end": 11,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.86,
+          "span": {
+            "start": 8,
+            "end": 11
+          },
+          "length": 3
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 8,
+            "end": 11,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.86,
+            "span": {
+              "start": 8,
+              "end": 11
+            },
+            "length": 3
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Accessibility",
+    "text": "Accessibility",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Accessibility",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Summary",
+    "text": "Summary",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Summary",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Data",
+    "text": "Data",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Data",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Controls",
+    "text": "Controls",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Controls",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standalone-Web Content Accessibility Guidelines",
+    "text": "Web Content Accessibility Guidelines",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Web Content Accessibility Guidelines",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "countries-prose",
+    "text": "Services are available in Czechia and Slovakia.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Services are available in [Location 1] and Slovakia.",
+      "entities": [
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 26,
+          "end": 33,
+          "replacement": "[Location 1]",
+          "confidence": 0.69,
+          "span": {
+            "start": 26,
+            "end": 33
+          },
+          "length": 7
+        }
+      ],
+      "counts": {
+        "ADDRESS": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ADDRESS",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "context-pattern",
+            "transformation": "token_replacement",
+            "reason": "personal address matched by context-pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+            "start": 26,
+            "end": 33,
+            "replacement": "[Location 1]",
+            "confidence": 0.69,
+            "span": {
+              "start": 26,
+              "end": 33
+            },
+            "length": 7
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "island-law",
+    "text": "This agreement applies in the Isle of Man.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "This agreement applies in the Isle of [Organisation 1].",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 38,
+          "end": 41,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.86,
+          "span": {
+            "start": 38,
+            "end": 41
+          },
+          "length": 3
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 38,
+            "end": 41,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.86,
+            "span": {
+              "start": 38,
+              "end": 41
+            },
+            "length": 3
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "standard-prose",
+    "text": "The Web Content Accessibility Guidelines apply.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "The Web Content [Person 1] apply.",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 16,
+          "end": 40,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 16,
+            "end": 40
+          },
+          "length": 24
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 16,
+            "end": 40,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 16,
+              "end": 40
+            },
+            "length": 24
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "headings",
+    "text": "Accessibility\nSummary\nData\nControls",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Accessibility\nSummary\nData\nControls",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "definitions",
+    "text": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "contract-mixed",
+    "text": "John Smith reviewed the Web Content Accessibility Guidelines for services in Czechia. Email john@example.com.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "[Person 1] reviewed the Web Content Accessibility Guidelines for services in [Location 1]. Email [Email 1].",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        },
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 77,
+          "end": 84,
+          "replacement": "[Location 1]",
+          "confidence": 0.69,
+          "span": {
+            "start": 77,
+            "end": 84
+          },
+          "length": 7
+        },
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 92,
+          "end": 108,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 92,
+            "end": 108
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "PERSON": 1,
+        "ADDRESS": 1,
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          },
+          {
+            "type": "ADDRESS",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "context-pattern",
+            "transformation": "token_replacement",
+            "reason": "personal address matched by context-pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+            "start": 77,
+            "end": 84,
+            "replacement": "[Location 1]",
+            "confidence": 0.69,
+            "span": {
+              "start": 77,
+              "end": 84
+            },
+            "length": 7
+          },
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 92,
+            "end": 108,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 92,
+              "end": 108
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 3,
+          "critical_entities": 0,
+          "high_entities": 2,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 3
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "country-person-ambiguous",
+    "text": "The account holder is Jordan.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "The account holder is Jordan.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "month-person",
+    "text": "Patient: May Lee",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Patient: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 16,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 16
+          },
+          "length": 7
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 16,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 16
+            },
+            "length": 7
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "surname-country",
+    "text": "Contact: John Slovakia",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Contact: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 22,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 22
+          },
+          "length": 13
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 22,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 22
+            },
+            "length": 13
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "surname-heading",
+    "text": "Signatory: Alice Summary",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Signatory: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 24,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 11,
+            "end": 24
+          },
+          "length": 13
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 11,
+            "end": 24,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 11,
+              "end": 24
+            },
+            "length": 13
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "initials",
+    "text": "Signatory: J. Smith",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Signatory: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 19,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 11,
+            "end": 19
+          },
+          "length": 8
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 11,
+            "end": 19,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 11,
+              "end": 19
+            },
+            "length": 8
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "non-ascii",
+    "text": "Contact: José García",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Contact: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 20,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 20
+          },
+          "length": 11
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 20,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 20
+            },
+            "length": 11
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "apostrophe",
+    "text": "Contact: Sarah O'Connor",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Contact: [Person 1]",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 23,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 23
+          },
+          "length": 14
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 23,
+            "replacement": "[Person 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 23
+            },
+            "length": 14
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "unicode-offset",
+    "text": "📄 Email john@example.com; John Smith signed.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "📄 Email [Email 1]; [Person 1] signed.",
+      "entities": [
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 25,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 9,
+            "end": 25
+          },
+          "length": 16
+        },
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 27,
+          "end": 37,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 27,
+            "end": 37
+          },
+          "length": 10
+        }
+      ],
+      "counts": {
+        "EMAIL": 1,
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 25,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 9,
+              "end": 25
+            },
+            "length": 16
+          },
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 27,
+            "end": 37,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 27,
+              "end": 37
+            },
+            "length": 10
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 2,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 2
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "fake-password",
+    "text": "password=ExampleOnly_42!",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "password=[API Key 1]",
+      "entities": [
+        {
+          "type": "API_KEY",
+          "category": "secret",
+          "sensitivity": "critical",
+          "source": "secret-pattern",
+          "transformation": "token_replacement",
+          "reason": "secret api_key matched by secret-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "api_key is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 24,
+          "replacement": "[API Key 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 24
+          },
+          "length": 15
+        }
+      ],
+      "counts": {
+        "API_KEY": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "API_KEY",
+            "category": "secret",
+            "sensitivity": "critical",
+            "source": "secret-pattern",
+            "transformation": "token_replacement",
+            "reason": "secret api_key matched by secret-pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "api_key is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 24,
+            "replacement": "[API Key 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 24
+            },
+            "length": 15
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 1,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "private-address",
+    "text": "Address: 17 Bishopsgate, London EC2N 3AR",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Address: [Location 1]",
+      "entities": [
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 40,
+          "replacement": "[Location 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 40
+          },
+          "length": 31
+        }
+      ],
+      "counts": {
+        "ADDRESS": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ADDRESS",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "context-pattern",
+            "transformation": "token_replacement",
+            "reason": "personal address matched by context-pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+            "start": 9,
+            "end": 40,
+            "replacement": "[Location 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 9,
+              "end": 40
+            },
+            "length": 31
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "public-Revolut",
+    "text": "We use Revolut for messaging and payments.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "We use Revolut for messaging and payments.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "private-Revolut",
+    "text": "Employer: Revolut",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 17,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 17
+          },
+          "length": 7
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 17,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 17
+            },
+            "length": 7
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "strict-Revolut",
+    "text": "Employer: Revolut",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 17,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 17
+          },
+          "length": 7
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 17,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 17
+            },
+            "length": 7
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "public-Vodafone",
+    "text": "We use Vodafone for messaging and payments.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "We use Vodafone for messaging and payments.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "private-Vodafone",
+    "text": "Employer: Vodafone",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 18,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 18
+            },
+            "length": 8
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "strict-Vodafone",
+    "text": "Employer: Vodafone",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 18,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 18
+            },
+            "length": 8
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "public-WhatsApp",
+    "text": "We use WhatsApp for messaging and payments.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "We use WhatsApp for messaging and payments.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "private-WhatsApp",
+    "text": "Employer: WhatsApp",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 18,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 18
+            },
+            "length": 8
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "strict-WhatsApp",
+    "text": "Employer: WhatsApp",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "Employer: [Organisation 1]",
+      "entities": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "counts": {
+        "ORG": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "ORG",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal org matched by context-heuristic",
+            "recommended_action": "replace_when_sensitive",
+            "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+            "start": 10,
+            "end": 18,
+            "replacement": "[Organisation 1]",
+            "confidence": 0.995,
+            "span": {
+              "start": 10,
+              "end": 18
+            },
+            "length": 8
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace_when_sensitive": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "public-app-imperative",
+    "text": "Use WhatsApp to contact support.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "[Person 1] to contact support.",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 12,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 12
+          },
+          "length": 12
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 12,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 12
+            },
+            "length": 12
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "{\"tokenStyle\":\"emoji\"}",
+    "text": "John Smith called Sarah Jones. He sent her email to john@example.com.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {
+      "tokenStyle": "emoji"
+    },
+    "result": {
+      "anonymized_text": "[👤 Person 1] called [👤 Person 2]. He sent her email to [📧 Email 1].",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[👤 Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        },
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 18,
+          "end": 29,
+          "replacement": "[👤 Person 2]",
+          "confidence": 0.86,
+          "span": {
+            "start": 18,
+            "end": 29
+          },
+          "length": 11
+        },
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 52,
+          "end": 68,
+          "replacement": "[📧 Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 52,
+            "end": 68
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "PERSON": 2,
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[👤 Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          },
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 18,
+            "end": 29,
+            "replacement": "[👤 Person 2]",
+            "confidence": 0.86,
+            "span": {
+              "start": 18,
+              "end": 29
+            },
+            "length": 11
+          },
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 52,
+            "end": 68,
+            "replacement": "[📧 Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 52,
+              "end": 68
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 3,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 2,
+          "recommended_actions": {
+            "replace": 3
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "{\"reversePronouns\":true}",
+    "text": "John Smith called Sarah Jones. He sent her email to john@example.com.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {
+      "reversePronouns": true
+    },
+    "result": {
+      "anonymized_text": "[Person 1] called [Person 2]. She sent his email to [Email 1].",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        },
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 18,
+          "end": 29,
+          "replacement": "[Person 2]",
+          "confidence": 0.86,
+          "span": {
+            "start": 18,
+            "end": 29
+          },
+          "length": 11
+        },
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 52,
+          "end": 68,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 52,
+            "end": 68
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "PERSON": 2,
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          },
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 18,
+            "end": 29,
+            "replacement": "[Person 2]",
+            "confidence": 0.86,
+            "span": {
+              "start": 18,
+              "end": 29
+            },
+            "length": 11
+          },
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 52,
+            "end": 68,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 52,
+              "end": 68
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 3,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 2,
+          "recommended_actions": {
+            "replace": 3
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "{\"taskContext\":{\"task\":\"summarise\",\"purpose\":\"ai_prompt\"}}",
+    "text": "John Smith called Sarah Jones. He sent her email to john@example.com.",
+    "types": [
+      "PERSON",
+      "ORG",
+      "EMAIL",
+      "PHONE",
+      "ADDRESS",
+      "DATE",
+      "URL",
+      "API_KEY",
+      "PRIVATE_KEY",
+      "CREDIT_CARD",
+      "GOVERNMENT_ID",
+      "USERNAME",
+      "IP_ADDRESS",
+      "COMPANY_REGISTRATION_NUMBER",
+      "EMPLOYEE_ID",
+      "INVOICE_NUMBER",
+      "BOOKING_REFERENCE",
+      "TICKET_REFERENCE",
+      "ORDER_ID",
+      "TRANSACTION_ID",
+      "BANK_ACCOUNT",
+      "CRYPTO_WALLET"
+    ],
+    "options": {
+      "taskContext": {
+        "task": "summarise",
+        "purpose": "ai_prompt"
+      }
+    },
+    "result": {
+      "anonymized_text": "[Person 1] called [Person 2]. He sent her email to [Email 1].",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        },
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 18,
+          "end": 29,
+          "replacement": "[Person 2]",
+          "confidence": 0.86,
+          "span": {
+            "start": 18,
+            "end": 29
+          },
+          "length": 11
+        },
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 52,
+          "end": 68,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 52,
+            "end": 68
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "PERSON": 2,
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          },
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 18,
+            "end": 29,
+            "replacement": "[Person 2]",
+            "confidence": 0.86,
+            "span": {
+              "start": 18,
+              "end": 29
+            },
+            "length": 11
+          },
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 52,
+            "end": 68,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 52,
+              "end": 68
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 3,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 2,
+          "recommended_actions": {
+            "replace": 3
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "types:",
+    "text": "John Smith lives in Czechia. Email john@example.com.",
+    "types": [],
+    "options": {},
+    "result": {
+      "anonymized_text": "John Smith lives in Czechia. Email john@example.com.",
+      "entities": [],
+      "counts": {},
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 0,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 0,
+          "recommended_actions": {},
+          "guidance": "No sensitive entities were found for AI prompt sharing. Review manually before sharing highly confidential text."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "types:PERSON",
+    "text": "John Smith lives in Czechia. Email john@example.com.",
+    "types": [
+      "PERSON"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "[Person 1] lives in Czechia. Email john@example.com.",
+      "entities": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        }
+      ],
+      "counts": {
+        "PERSON": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "PERSON",
+            "category": "personal",
+            "sensitivity": "medium",
+            "source": "context-heuristic",
+            "transformation": "token_replacement",
+            "reason": "personal person matched by context-heuristic",
+            "recommended_action": "replace",
+            "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+            "start": 0,
+            "end": 10,
+            "replacement": "[Person 1]",
+            "confidence": 0.8,
+            "span": {
+              "start": 0,
+              "end": 10
+            },
+            "length": 10
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 0,
+          "medium_entities": 1,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  },
+  {
+    "id": "types:EMAIL",
+    "text": "John Smith lives in Czechia. Email john@example.com.",
+    "types": [
+      "EMAIL"
+    ],
+    "options": {},
+    "result": {
+      "anonymized_text": "John Smith lives in Czechia. Email [Email 1].",
+      "entities": [
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 35,
+          "end": 51,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 35,
+            "end": 51
+          },
+          "length": 16
+        }
+      ],
+      "counts": {
+        "EMAIL": 1
+      },
+      "analysis": {
+        "schema_version": "2026-08-18",
+        "entities": [
+          {
+            "type": "EMAIL",
+            "category": "personal",
+            "sensitivity": "high",
+            "source": "pattern",
+            "transformation": "token_replacement",
+            "reason": "personal email matched by pattern",
+            "recommended_action": "replace",
+            "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+            "start": 35,
+            "end": 51,
+            "replacement": "[Email 1]",
+            "confidence": 0.99,
+            "span": {
+              "start": 35,
+              "end": 51
+            },
+            "length": 16
+          }
+        ],
+        "summary": {
+          "task_context": "ai_prompt",
+          "task_label": "AI prompt sharing",
+          "total_entities": 1,
+          "critical_entities": 0,
+          "high_entities": 1,
+          "medium_entities": 0,
+          "recommended_actions": {
+            "replace": 1
+          },
+          "guidance": "Minimum-disclosure policy applied for AI prompt sharing. Copy only the sanitised output unless a downstream system requires the original value."
+        }
+      },
+      "cta_visaprep": false
+    }
+  }
+]

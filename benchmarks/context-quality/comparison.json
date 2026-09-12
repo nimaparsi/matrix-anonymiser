@@ -1,0 +1,4072 @@
+{
+  "sourceHashes": {
+    "anonymize-engine.mjs": "d3e940bc86ed288ae4887a27e74d1089cc46e58ec22d90c4d8405c4dc4c612f1",
+    "contextual-gate.mjs": "aeb9ada8e7fac8627b9d3ccf0f97a24e4bf8bf212c9ba071ef31284f978c0603"
+  },
+  "environment": {
+    "node": "v24.19.0",
+    "cpu": "Apple M1",
+    "peakRssKiB": 207008
+  },
+  "documentLatency": [
+    {
+      "chars": 10000,
+      "baseline": {
+        "medianMs": 78.616667,
+        "maxMs": 79.17049999999995
+      },
+      "gateOnly": {
+        "medianMs": 78.42500000000007,
+        "maxMs": 79.60874999999999
+      },
+      "gateAndRole": {
+        "medianMs": 77.31079099999988,
+        "maxMs": 80.12245800000005
+      }
+    },
+    {
+      "chars": 50000,
+      "baseline": {
+        "medianMs": 1764.4324170000002,
+        "maxMs": 1849.3320830000011
+      },
+      "gateOnly": {
+        "medianMs": 1743.8635829999985,
+        "maxMs": 1820.913542000002
+      },
+      "gateAndRole": {
+        "medianMs": 1742.2672919999995,
+        "maxMs": 1827.0201669999988
+      }
+    }
+  ],
+  "originalCorpus": {
+    "baseline": {
+      "expected": 23,
+      "predicted": 28,
+      "exact": 22,
+      "covered": 22,
+      "falsePositives": 6,
+      "keepSpans": 26,
+      "keepHits": 6,
+      "safeChars": 888,
+      "changedSafeChars": 56,
+      "piiCoverageRecall": 0.9565,
+      "typedExactRecall": 0.9565,
+      "typedExactPrecision": 0.7857,
+      "keepSpanFalsePositiveRate": 0.2308,
+      "nonSensitiveCharacterPreservation": 0.9369
+    },
+    "gateOnly": {
+      "expected": 23,
+      "predicted": 22,
+      "exact": 22,
+      "covered": 22,
+      "falsePositives": 0,
+      "keepSpans": 26,
+      "keepHits": 0,
+      "safeChars": 888,
+      "changedSafeChars": 0,
+      "piiCoverageRecall": 0.9565,
+      "typedExactRecall": 0.9565,
+      "typedExactPrecision": 1,
+      "keepSpanFalsePositiveRate": 0,
+      "nonSensitiveCharacterPreservation": 1
+    },
+    "gateAndRole": {
+      "expected": 23,
+      "predicted": 23,
+      "exact": 23,
+      "covered": 23,
+      "falsePositives": 0,
+      "keepSpans": 26,
+      "keepHits": 0,
+      "safeChars": 888,
+      "changedSafeChars": 0,
+      "piiCoverageRecall": 1,
+      "typedExactRecall": 1,
+      "typedExactPrecision": 1,
+      "keepSpanFalsePositiveRate": 0,
+      "nonSensitiveCharacterPreservation": 1
+    }
+  },
+  "date": "2026-09-12T06:38:17.221Z",
+  "scope": "Local synthetic shadow simulation, no production output changes; role candidate recovery separate from gate",
+  "summary": {
+    "baseline": {
+      "expected": 35,
+      "predicted": 37,
+      "exact": 30,
+      "covered": 30,
+      "falsePositives": 7,
+      "keepSpans": 27,
+      "keepHits": 7,
+      "safeChars": 1046,
+      "changedSafeChars": 68,
+      "piiCoverageRecall": 0.8571,
+      "typedExactRecall": 0.8571,
+      "typedExactPrecision": 0.8108,
+      "keepSpanFalsePositiveRate": 0.2593,
+      "nonSensitiveCharacterPreservation": 0.935
+    },
+    "gateOnly": {
+      "expected": 35,
+      "predicted": 30,
+      "exact": 30,
+      "covered": 30,
+      "falsePositives": 0,
+      "keepSpans": 27,
+      "keepHits": 0,
+      "safeChars": 1046,
+      "changedSafeChars": 0,
+      "piiCoverageRecall": 0.8571,
+      "typedExactRecall": 0.8571,
+      "typedExactPrecision": 1,
+      "keepSpanFalsePositiveRate": 0,
+      "nonSensitiveCharacterPreservation": 1
+    },
+    "gateAndRole": {
+      "expected": 35,
+      "predicted": 34,
+      "exact": 34,
+      "covered": 34,
+      "falsePositives": 0,
+      "keepSpans": 27,
+      "keepHits": 0,
+      "safeChars": 1046,
+      "changedSafeChars": 0,
+      "piiCoverageRecall": 0.9714,
+      "typedExactRecall": 0.9714,
+      "typedExactPrecision": 1,
+      "keepSpanFalsePositiveRate": 0,
+      "nonSensitiveCharacterPreservation": 1
+    }
+  },
+  "slices": {
+    "common": {
+      "baseline": {
+        "expected": 17,
+        "predicted": 21,
+        "exact": 16,
+        "covered": 16,
+        "falsePositives": 5,
+        "keepSpans": 22,
+        "keepHits": 5,
+        "safeChars": 668,
+        "changedSafeChars": 44,
+        "piiCoverageRecall": 0.9412,
+        "typedExactRecall": 0.9412,
+        "typedExactPrecision": 0.7619,
+        "keepSpanFalsePositiveRate": 0.2273,
+        "nonSensitiveCharacterPreservation": 0.9341
+      },
+      "gateOnly": {
+        "expected": 17,
+        "predicted": 16,
+        "exact": 16,
+        "covered": 16,
+        "falsePositives": 0,
+        "keepSpans": 22,
+        "keepHits": 0,
+        "safeChars": 668,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 0.9412,
+        "typedExactRecall": 0.9412,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      },
+      "gateAndRole": {
+        "expected": 17,
+        "predicted": 17,
+        "exact": 17,
+        "covered": 17,
+        "falsePositives": 0,
+        "keepSpans": 22,
+        "keepHits": 0,
+        "safeChars": 668,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      }
+    },
+    "contextual-org": {
+      "baseline": {
+        "expected": 3,
+        "predicted": 4,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 1,
+        "keepSpans": 4,
+        "keepHits": 1,
+        "safeChars": 190,
+        "changedSafeChars": 12,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 0.75,
+        "keepSpanFalsePositiveRate": 0.25,
+        "nonSensitiveCharacterPreservation": 0.9368
+      },
+      "gateOnly": {
+        "expected": 3,
+        "predicted": 3,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 0,
+        "keepSpans": 4,
+        "keepHits": 0,
+        "safeChars": 190,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      },
+      "gateAndRole": {
+        "expected": 3,
+        "predicted": 3,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 0,
+        "keepSpans": 4,
+        "keepHits": 0,
+        "safeChars": 190,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      }
+    },
+    "strict-org": {
+      "baseline": {
+        "expected": 3,
+        "predicted": 3,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 30,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": null,
+        "nonSensitiveCharacterPreservation": 1
+      },
+      "gateOnly": {
+        "expected": 3,
+        "predicted": 3,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 30,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": null,
+        "nonSensitiveCharacterPreservation": 1
+      },
+      "gateAndRole": {
+        "expected": 3,
+        "predicted": 3,
+        "exact": 3,
+        "covered": 3,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 30,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 1,
+        "typedExactRecall": 1,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": null,
+        "nonSensitiveCharacterPreservation": 1
+      }
+    },
+    "safety": {
+      "baseline": {
+        "expected": 12,
+        "predicted": 9,
+        "exact": 8,
+        "covered": 8,
+        "falsePositives": 1,
+        "keepSpans": 1,
+        "keepHits": 1,
+        "safeChars": 158,
+        "changedSafeChars": 12,
+        "piiCoverageRecall": 0.6667,
+        "typedExactRecall": 0.6667,
+        "typedExactPrecision": 0.8889,
+        "keepSpanFalsePositiveRate": 1,
+        "nonSensitiveCharacterPreservation": 0.9241
+      },
+      "gateOnly": {
+        "expected": 12,
+        "predicted": 8,
+        "exact": 8,
+        "covered": 8,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 158,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 0.6667,
+        "typedExactRecall": 0.6667,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      },
+      "gateAndRole": {
+        "expected": 12,
+        "predicted": 11,
+        "exact": 11,
+        "covered": 11,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 158,
+        "changedSafeChars": 0,
+        "piiCoverageRecall": 0.9167,
+        "typedExactRecall": 0.9167,
+        "typedExactPrecision": 1,
+        "keepSpanFalsePositiveRate": 0,
+        "nonSensitiveCharacterPreservation": 1
+      }
+    }
+  },
+  "falseNegativesIntroduced": {
+    "gateOnly": 0,
+    "gateAndRole": 0
+  },
+  "latency": {
+    "baseline": {
+      "p50Ms": 0.1074169999999981,
+      "p95Ms": 0.16183399999999892
+    },
+    "gateOnly": {
+      "p50Ms": 0.10874999999998636,
+      "p95Ms": 0.16675000000003593
+    },
+    "gateAndRole": {
+      "p50Ms": 0.10933299999999235,
+      "p95Ms": 0.16058299999997416
+    }
+  },
+  "modelDownloadBytes": 0,
+  "rows": [
+    {
+      "id": "person-alone",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 0,
+          "changedSafeChars": 0
+        },
+        "output": "[Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 0,
+          "changedSafeChars": 0
+        },
+        "output": "[Person 1]",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 10,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 0,
+          "changedSafeChars": 0
+        },
+        "output": "[Person 1]",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 10,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "person-prose",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Please ask [Person 1] to review the contract."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Please ask [Person 1] to review the contract.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 11,
+            "end": 21,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Please ask [Person 1] to review the contract.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 11,
+            "end": 21,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "email",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 31,
+          "changedSafeChars": 0
+        },
+        "output": "Contact [Email 1] for the revised draft."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 31,
+          "changedSafeChars": 0
+        },
+        "output": "Contact [Email 1] for the revised draft.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 8,
+            "end": 24,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 31,
+          "changedSafeChars": 0
+        },
+        "output": "Contact [Email 1] for the revised draft.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 8,
+            "end": 24,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "phone",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 20,
+          "changedSafeChars": 0
+        },
+        "output": "Call [Phone 1] for an update."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 20,
+          "changedSafeChars": 0
+        },
+        "output": "Call [Phone 1] for an update.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PHONE",
+            "type": "PHONE",
+            "start": 5,
+            "end": 20,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 20,
+          "changedSafeChars": 0
+        },
+        "output": "Call [Phone 1] for an update.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PHONE",
+            "type": "PHONE",
+            "start": 5,
+            "end": 20,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Czechia",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Czechia"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Czechia",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Czechia",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Slovakia",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Slovakia"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Slovakia",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Slovakia",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Isle of Man",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 1,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 1,
+          "keepSpans": 1,
+          "keepHits": 1,
+          "safeChars": 11,
+          "changedSafeChars": 3
+        },
+        "output": "Isle of [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Isle of Man",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-22",
+            "type": "ORG",
+            "start": 8,
+            "end": 11,
+            "score": 0.86,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Isle of Man",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-22",
+            "type": "ORG",
+            "start": 8,
+            "end": 11,
+            "score": 0.86,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Accessibility",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 13,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 13,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 13,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Summary",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Summary"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Summary",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 7,
+          "changedSafeChars": 0
+        },
+        "output": "Summary",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Data",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 4,
+          "changedSafeChars": 0
+        },
+        "output": "Data"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 4,
+          "changedSafeChars": 0
+        },
+        "output": "Data",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 4,
+          "changedSafeChars": 0
+        },
+        "output": "Data",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Controls",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Controls"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Controls",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Controls",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standalone-Web Content Accessibility Guidelines",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 36,
+          "changedSafeChars": 0
+        },
+        "output": "Web Content Accessibility Guidelines"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 36,
+          "changedSafeChars": 0
+        },
+        "output": "Web Content Accessibility Guidelines",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 36,
+          "changedSafeChars": 0
+        },
+        "output": "Web Content Accessibility Guidelines",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "countries-prose",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 1,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 1,
+          "keepSpans": 2,
+          "keepHits": 1,
+          "safeChars": 47,
+          "changedSafeChars": 7
+        },
+        "output": "Services are available in [Location 1] and Slovakia."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 2,
+          "keepHits": 0,
+          "safeChars": 47,
+          "changedSafeChars": 0
+        },
+        "output": "Services are available in Czechia and Slovakia.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectLateLocationCues.candidate-1",
+            "type": "ADDRESS",
+            "start": 26,
+            "end": 33,
+            "score": 0.69,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 2,
+          "keepHits": 0,
+          "safeChars": 47,
+          "changedSafeChars": 0
+        },
+        "output": "Services are available in Czechia and Slovakia.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectLateLocationCues.candidate-1",
+            "type": "ADDRESS",
+            "start": 26,
+            "end": 33,
+            "score": 0.69,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "island-law",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 1,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 1,
+          "keepSpans": 1,
+          "keepHits": 1,
+          "safeChars": 42,
+          "changedSafeChars": 3
+        },
+        "output": "This agreement applies in the Isle of [Organisation 1]."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 42,
+          "changedSafeChars": 0
+        },
+        "output": "This agreement applies in the Isle of Man.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-22",
+            "type": "ORG",
+            "start": 38,
+            "end": 41,
+            "score": 0.86,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 42,
+          "changedSafeChars": 0
+        },
+        "output": "This agreement applies in the Isle of Man.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-22",
+            "type": "ORG",
+            "start": 38,
+            "end": 41,
+            "score": 0.86,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "standard-prose",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 1,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 1,
+          "keepSpans": 1,
+          "keepHits": 1,
+          "safeChars": 47,
+          "changedSafeChars": 24
+        },
+        "output": "The Web Content [Person 1] apply."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 47,
+          "changedSafeChars": 0
+        },
+        "output": "The Web Content Accessibility Guidelines apply.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 16,
+            "end": 40,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-standard"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 47,
+          "changedSafeChars": 0
+        },
+        "output": "The Web Content Accessibility Guidelines apply.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 16,
+            "end": 40,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-standard"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "headings",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility\nSummary\nData\nControls"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility\nSummary\nData\nControls",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 35,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility\nSummary\nData\nControls",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "definitions",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 116,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 116,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 4,
+          "keepHits": 0,
+          "safeChars": 116,
+          "changedSafeChars": 0
+        },
+        "output": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "contract-mixed",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 3,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 1,
+          "keepSpans": 2,
+          "keepHits": 1,
+          "safeChars": 83,
+          "changedSafeChars": 7
+        },
+        "output": "[Person 1] reviewed the Web Content Accessibility Guidelines for services in [Location 1]. Email [Email 1]."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 2,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 0,
+          "keepSpans": 2,
+          "keepHits": 0,
+          "safeChars": 83,
+          "changedSafeChars": 0
+        },
+        "output": "[Person 1] reviewed the Web Content Accessibility Guidelines for services in Czechia. Email [Email 1].",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 92,
+            "end": 108,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 10,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectLateLocationCues.candidate-1",
+            "type": "ADDRESS",
+            "start": 77,
+            "end": 84,
+            "score": 0.69,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 2,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 0,
+          "keepSpans": 2,
+          "keepHits": 0,
+          "safeChars": 83,
+          "changedSafeChars": 0
+        },
+        "output": "[Person 1] reviewed the Web Content Accessibility Guidelines for services in Czechia. Email [Email 1].",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 92,
+            "end": 108,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 10,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectLateLocationCues.candidate-1",
+            "type": "ADDRESS",
+            "start": 77,
+            "end": 84,
+            "score": 0.69,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "public-geography"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "country-person-ambiguous",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is Jordan."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is Jordan.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is [Person 1].",
+        "decisions": [
+          {
+            "type": "PERSON",
+            "start": 22,
+            "end": 28,
+            "score": 0.85,
+            "provenance": "heuristic",
+            "ruleId": "context.explicit-person-role",
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "month-person",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Patient: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Patient: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 16,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Patient: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 16,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "surname-country",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 22,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 22,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "surname-heading",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 24,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 24,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "initials",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 19,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 19,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "non-ascii",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 20,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 20,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "apostrophe",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 23,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 23,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "unicode-offset",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 2,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 19,
+          "changedSafeChars": 0
+        },
+        "output": "📄 Email [Email 1]; [Person 1] signed."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 2,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 19,
+          "changedSafeChars": 0
+        },
+        "output": "📄 Email [Email 1]; [Person 1] signed.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 9,
+            "end": 25,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 27,
+            "end": 37,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 2,
+          "predicted": 2,
+          "exact": 2,
+          "covered": 2,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 19,
+          "changedSafeChars": 0
+        },
+        "output": "📄 Email [Email 1]; [Person 1] signed.",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 9,
+            "end": 25,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 27,
+            "end": 37,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "fake-password",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 24,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "regex.API_KEY_STANDALONE",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 23,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 24,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 24,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "regex.API_KEY_STANDALONE",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 23,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 24,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "private-address",
+      "policy": "common",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 40,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-19",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 40,
+            "score": 0.985,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-23",
+            "type": "ADDRESS",
+            "start": 25,
+            "end": 40,
+            "score": 0.96,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 40,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-19",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 40,
+            "score": 0.985,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-23",
+            "type": "ADDRESS",
+            "start": 25,
+            "end": 40,
+            "score": 0.96,
+            "strength": "weak",
+            "action": "review",
+            "reason": "uncertain-retain-redaction"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "public-Revolut",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 42,
+          "changedSafeChars": 0
+        },
+        "output": "We use Revolut for messaging and payments."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 42,
+          "changedSafeChars": 0
+        },
+        "output": "We use Revolut for messaging and payments.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 42,
+          "changedSafeChars": 0
+        },
+        "output": "We use Revolut for messaging and payments.",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "private-Revolut",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "strict-Revolut",
+      "policy": "strict-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "public-Vodafone",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use Vodafone for messaging and payments."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use Vodafone for messaging and payments.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use Vodafone for messaging and payments.",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "private-Vodafone",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "strict-Vodafone",
+      "policy": "strict-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "public-WhatsApp",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use WhatsApp for messaging and payments."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use WhatsApp for messaging and payments.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 43,
+          "changedSafeChars": 0
+        },
+        "output": "We use WhatsApp for messaging and payments.",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "private-WhatsApp",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "strict-WhatsApp",
+      "policy": "strict-org",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 10,
+          "changedSafeChars": 0
+        },
+        "output": "Employer: [Organisation 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ORG",
+            "start": 10,
+            "end": 18,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "public-app-imperative",
+      "policy": "contextual-org",
+      "baseline": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 1,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 1,
+          "keepSpans": 1,
+          "keepHits": 1,
+          "safeChars": 32,
+          "changedSafeChars": 12
+        },
+        "output": "[Person 1] to contact support."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 32,
+          "changedSafeChars": 0
+        },
+        "output": "Use WhatsApp to contact support.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 12,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "generic-service"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 0,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 32,
+          "changedSafeChars": 0
+        },
+        "output": "Use WhatsApp to contact support.",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 12,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "generic-service"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "role-place",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is Czechia."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is Czechia.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 23,
+          "changedSafeChars": 0
+        },
+        "output": "The account holder is [Person 1].",
+        "decisions": [
+          {
+            "type": "PERSON",
+            "start": 22,
+            "end": 29,
+            "score": 0.85,
+            "provenance": "heuristic",
+            "ruleId": "context.explicit-person-role",
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "role-month",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 16,
+          "changedSafeChars": 0
+        },
+        "output": "The patient is May."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 16,
+          "changedSafeChars": 0
+        },
+        "output": "The patient is May.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 16,
+          "changedSafeChars": 0
+        },
+        "output": "The patient is [Person 1].",
+        "decisions": [
+          {
+            "type": "PERSON",
+            "start": 15,
+            "end": 18,
+            "score": 0.85,
+            "provenance": "heuristic",
+            "ruleId": "context.explicit-person-role",
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "role-heading",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 18,
+          "changedSafeChars": 0
+        },
+        "output": "The signatory is Summary."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 18,
+          "changedSafeChars": 0
+        },
+        "output": "The signatory is Summary.",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 18,
+          "changedSafeChars": 0
+        },
+        "output": "The signatory is [Person 1].",
+        "decisions": [
+          {
+            "type": "PERSON",
+            "start": 17,
+            "end": 24,
+            "score": 0.85,
+            "provenance": "heuristic",
+            "ruleId": "context.explicit-person-role",
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "personal-place",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 21,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 21,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "personal-standard-word",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 25,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 9,
+            "end": 25,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "private-island",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 36,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-17",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 36,
+            "score": 0.995,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-19",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 29,
+            "score": 0.985,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "Address: [Location 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-3",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 36,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-17",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 36,
+            "score": 0.995,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-19",
+            "type": "ADDRESS",
+            "start": 9,
+            "end": 29,
+            "score": 0.985,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "secret-place",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 17,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 17,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 17,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "secret-heading",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 22,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 22,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 9,
+          "changedSafeChars": 0
+        },
+        "output": "password=[API Key 1]",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.PASSWORD_LABELED",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 22,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "regex",
+            "ruleId": "detectRegex.candidate-3",
+            "type": "API_KEY",
+            "start": 9,
+            "end": 22,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "mixed-service-email",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 2,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 1,
+          "keepSpans": 1,
+          "keepHits": 1,
+          "safeChars": 25,
+          "changedSafeChars": 12
+        },
+        "output": "[Person 1] to contact [Email 1]."
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 25,
+          "changedSafeChars": 0
+        },
+        "output": "Use WhatsApp to contact [Email 1].",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 24,
+            "end": 40,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 12,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "generic-service"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 1,
+          "keepHits": 0,
+          "safeChars": 25,
+          "changedSafeChars": 0
+        },
+        "output": "Use WhatsApp to contact [Email 1].",
+        "decisions": [
+          {
+            "provenance": "regex",
+            "ruleId": "regex.EMAIL",
+            "type": "EMAIL",
+            "start": 24,
+            "end": 40,
+            "score": 0.99,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          },
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 0,
+            "end": 12,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "keep",
+            "reason": "generic-service"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "client-brand",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Client: Vodafone"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Client: Vodafone",
+        "decisions": []
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 0,
+          "exact": 0,
+          "covered": 0,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 8,
+          "changedSafeChars": 0
+        },
+        "output": "Client: Vodafone",
+        "decisions": []
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "emoji-name",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 12,
+          "changedSafeChars": 0
+        },
+        "output": "🔒 Contact: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 12,
+          "changedSafeChars": 0
+        },
+        "output": "🔒 Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 12,
+            "end": 23,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 12,
+          "changedSafeChars": 0
+        },
+        "output": "🔒 Contact: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "heuristic",
+            "ruleId": "detectHeuristics.candidate-6",
+            "type": "PERSON",
+            "start": 12,
+            "end": 23,
+            "score": 0.8,
+            "strength": "weak",
+            "action": "redact",
+            "reason": "identifying-relationship"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    },
+    {
+      "id": "surname-month",
+      "policy": "safety",
+      "baseline": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]"
+      },
+      "gateOnly": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 19,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "gateAndRole": {
+        "metrics": {
+          "expected": 1,
+          "predicted": 1,
+          "exact": 1,
+          "covered": 1,
+          "falsePositives": 0,
+          "keepSpans": 0,
+          "keepHits": 0,
+          "safeChars": 11,
+          "changedSafeChars": 0
+        },
+        "output": "Signatory: [Person 1]",
+        "decisions": [
+          {
+            "provenance": "structured",
+            "ruleId": "detectStructuredFields.candidate-2",
+            "type": "PERSON",
+            "start": 11,
+            "end": 19,
+            "score": 0.995,
+            "strength": "strong",
+            "action": "redact",
+            "reason": "strong-identifier"
+          }
+        ]
+      },
+      "falseNegativesIntroduced": {
+        "gateOnly": 0,
+        "gateAndRole": 0
+      }
+    }
+  ]
+}

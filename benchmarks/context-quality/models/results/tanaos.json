@@ -1,0 +1,6925 @@
+{
+  "model": "tanaos",
+  "artifact": {
+    "repo": "tanaos/tanaos-text-anonymizer-v1",
+    "revision": "4d31fe74fde87b694240bca983e1c3b6db60af6b",
+    "files": {
+      "README.md": {
+        "bytes": 3679,
+        "sha256": "b82bfa1dca20418fbffbac7ac2871a2b6598bc6905fb32dfe582073c6890b734"
+      },
+      "config.json": {
+        "bytes": 1138,
+        "sha256": "0a3b2126acd23e4885ef123c0dfb31867b86f00bf6b3441912afdd56152629a2"
+      },
+      "merges.txt": {
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "model.safetensors": {
+        "bytes": 496277924,
+        "sha256": "21c16ae094f49b3f02188d54f37a82e57d836f605ef09ffea628bd5649b5ce7e"
+      },
+      "special_tokens_map.json": {
+        "bytes": 280,
+        "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+      },
+      "tokenizer.json": {
+        "bytes": 3558643,
+        "sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1246,
+        "sha256": "4ea8648e4067230942ac6b32dd61328675bc99ae0a9f4cc665c30a95f0f68712"
+      },
+      "vocab.json": {
+        "bytes": 798293,
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+      }
+    }
+  },
+  "encoderArtifact": null,
+  "corpusSha256": "0e1929dca4d2d2b86ad5aaf2facd86d6ff05bb7d37625500ac2763452c626f23",
+  "thresholdFloor": 0.3,
+  "mapping": {
+    "PERSON": "PERSON",
+    "LOCATION": "ADDRESS",
+    "ADDRESS": "ADDRESS",
+    "DATE": "DATE",
+    "PHONE_NUMBER": "PHONE"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "torch": "2.14.0",
+    "transformers": "4.57.6",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "device": "cpu",
+    "threads": 4
+  },
+  "resources": {
+    "importsMs": 1745.337791973725,
+    "verificationMs": 271.8903750064783,
+    "readyMs": 2865.012083988404,
+    "parameterCount": 124063499,
+    "tokenizerClass": "RobertaTokenizerFast",
+    "loadMs": 797.2991659771651,
+    "firstInferenceMs": 49.765000003390014,
+    "rssBeforeLoadBytes": 268566528,
+    "rssAfterLoadBytes": 370049024,
+    "peakRssBytes": 740868096,
+    "artifactBytes": 501097521,
+    "encoderBytes": 0,
+    "warmP50Ms": 28.53764599421993,
+    "warmP95Ms": 30.265457986388355
+  },
+  "rows": [
+    {
+      "id": "person-alone",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 10,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9290646910667419
+        }
+      ],
+      "latencyMs": [
+        30.141666997224092,
+        29.123749991413206,
+        28.905541985295713
+      ],
+      "medianMs": 29.123749991413206
+    },
+    {
+      "id": "person-prose",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8712447881698608
+        }
+      ],
+      "latencyMs": [
+        26.092582993442193,
+        27.21395797561854,
+        26.354665984399617
+      ],
+      "medianMs": 26.354665984399617
+    },
+    {
+      "id": "email",
+      "candidates": [],
+      "latencyMs": [
+        25.777457980439067,
+        25.784166995435953,
+        25.860333000309765
+      ],
+      "medianMs": 25.784166995435953
+    },
+    {
+      "id": "phone",
+      "candidates": [
+        {
+          "start": 5,
+          "end": 6,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.9788394570350647
+        },
+        {
+          "start": 6,
+          "end": 20,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.9065154790878296
+        }
+      ],
+      "latencyMs": [
+        25.784166005905718,
+        25.928458984708413,
+        25.74166699196212
+      ],
+      "medianMs": 25.784166005905718
+    },
+    {
+      "id": "standalone-Czechia",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 1,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9740051627159119
+        },
+        {
+          "start": 1,
+          "end": 5,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9780526757240295
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9789795875549316
+        }
+      ],
+      "latencyMs": [
+        32.32979201129638,
+        29.354667000006884,
+        29.153707990190014
+      ],
+      "medianMs": 29.354667000006884
+    },
+    {
+      "id": "standalone-Slovakia",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 2,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.97499018907547
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9743547439575195
+        },
+        {
+          "start": 4,
+          "end": 8,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9753705263137817
+        }
+      ],
+      "latencyMs": [
+        29.104750021360815,
+        28.95858301781118,
+        29.028624994680285
+      ],
+      "medianMs": 29.028624994680285
+    },
+    {
+      "id": "standalone-Isle of Man",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 2,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9501928091049194
+        },
+        {
+          "start": 2,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8236379623413086
+        }
+      ],
+      "latencyMs": [
+        29.975874989759177,
+        28.882042010081932,
+        30.181000009179115
+      ],
+      "medianMs": 29.975874989759177
+    },
+    {
+      "id": "standalone-Accessibility",
+      "candidates": [],
+      "latencyMs": [
+        29.111834010109305,
+        29.028666991507635,
+        28.976583009352908
+      ],
+      "medianMs": 29.028666991507635
+    },
+    {
+      "id": "standalone-Summary",
+      "candidates": [],
+      "latencyMs": [
+        29.034000006504357,
+        28.86841699364595,
+        28.936374990735203
+      ],
+      "medianMs": 28.936374990735203
+    },
+    {
+      "id": "standalone-Data",
+      "candidates": [],
+      "latencyMs": [
+        30.16024999669753,
+        28.87241600546986,
+        28.81758299190551
+      ],
+      "medianMs": 28.87241600546986
+    },
+    {
+      "id": "standalone-Controls",
+      "candidates": [],
+      "latencyMs": [
+        29.012124985456467,
+        28.844999993452802,
+        28.753958991728723
+      ],
+      "medianMs": 28.844999993452802
+    },
+    {
+      "id": "standalone-Web Content Accessibility Guidelines",
+      "candidates": [],
+      "latencyMs": [
+        28.575832984643057,
+        28.813416021876037,
+        30.17462498974055
+      ],
+      "medianMs": 28.813416021876037
+    },
+    {
+      "id": "countries-prose",
+      "candidates": [
+        {
+          "start": 26,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9784875512123108
+        },
+        {
+          "start": 31,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9749187231063843
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9774895310401917
+        },
+        {
+          "start": 46,
+          "end": 47,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9766560196876526
+        }
+      ],
+      "latencyMs": [
+        25.78750002430752,
+        25.523084012093022,
+        25.66600000136532
+      ],
+      "medianMs": 25.66600000136532
+    },
+    {
+      "id": "island-law",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9164048433303833
+        }
+      ],
+      "latencyMs": [
+        25.566750002326444,
+        25.547124998411164,
+        25.470916996710002
+      ],
+      "medianMs": 25.547124998411164
+    },
+    {
+      "id": "standard-prose",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 7,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6247342824935913
+        }
+      ],
+      "latencyMs": [
+        29.019333014730364,
+        30.398250004509464,
+        28.88545801397413
+      ],
+      "medianMs": 29.019333014730364
+    },
+    {
+      "id": "headings",
+      "candidates": [],
+      "latencyMs": [
+        25.668082991614938,
+        25.64712500316091,
+        25.5241249979008
+      ],
+      "medianMs": 25.64712500316091
+    },
+    {
+      "id": "definitions",
+      "candidates": [],
+      "latencyMs": [
+        26.50058301514946,
+        26.37416697689332,
+        26.383416989119723
+      ],
+      "medianMs": 26.383416989119723
+    },
+    {
+      "id": "contract-mixed",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 10,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8654352426528931
+        },
+        {
+          "start": 77,
+          "end": 82,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9665428400039673
+        },
+        {
+          "start": 82,
+          "end": 84,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9485045075416565
+        },
+        {
+          "start": 84,
+          "end": 85,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9617048501968384
+        }
+      ],
+      "latencyMs": [
+        28.531541989650577,
+        27.315250015817583,
+        27.967583999270573
+      ],
+      "medianMs": 27.967583999270573
+    },
+    {
+      "id": "country-person-ambiguous",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 28,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9306681156158447
+        },
+        {
+          "start": 28,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8718694448471069
+        }
+      ],
+      "latencyMs": [
+        28.907792002428323,
+        28.54233401012607,
+        28.554582997458056
+      ],
+      "medianMs": 28.554582997458056
+    },
+    {
+      "id": "month-person",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 16,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9371280670166016
+        }
+      ],
+      "latencyMs": [
+        28.531250020023435,
+        29.87950001261197,
+        28.73462499701418
+      ],
+      "medianMs": 28.73462499701418
+    },
+    {
+      "id": "surname-country",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8351302146911621
+        }
+      ],
+      "latencyMs": [
+        28.416542016202584,
+        28.416584013029933,
+        28.37075002025813
+      ],
+      "medianMs": 28.416542016202584
+    },
+    {
+      "id": "surname-heading",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 16,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9422958493232727
+        }
+      ],
+      "latencyMs": [
+        28.612458001589403,
+        28.59204198466614,
+        28.516041988041252
+      ],
+      "medianMs": 28.59204198466614
+    },
+    {
+      "id": "initials",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.987138569355011
+        },
+        {
+          "start": 12,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9397175312042236
+        }
+      ],
+      "latencyMs": [
+        28.780708002159372,
+        30.157625005813316,
+        28.590125002665445
+      ],
+      "medianMs": 28.780708002159372
+    },
+    {
+      "id": "non-ascii",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9099702835083008
+        }
+      ],
+      "latencyMs": [
+        28.59708300093189,
+        28.48037501098588,
+        28.485374990850687
+      ],
+      "medianMs": 28.485374990850687
+    },
+    {
+      "id": "apostrophe",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 23,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.914080023765564
+        }
+      ],
+      "latencyMs": [
+        28.47962500527501,
+        28.467042022384703,
+        29.88033401197754
+      ],
+      "medianMs": 28.47962500527501
+    },
+    {
+      "id": "unicode-offset",
+      "candidates": [
+        {
+          "start": 27,
+          "end": 37,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9027902483940125
+        }
+      ],
+      "latencyMs": [
+        25.97175000119023,
+        25.60937500675209,
+        25.678417005110532
+      ],
+      "medianMs": 25.678417005110532
+    },
+    {
+      "id": "fake-password",
+      "candidates": [],
+      "latencyMs": [
+        29.157958982978016,
+        29.70908398856409,
+        28.879583987873048
+      ],
+      "medianMs": 29.157958982978016
+    },
+    {
+      "id": "private-address",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.646222710609436
+        },
+        {
+          "start": 25,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9410075545310974
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.48597854375839233
+        },
+        {
+          "start": 34,
+          "end": 35,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.4655326008796692
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.45980486273765564
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3484436273574829
+        },
+        {
+          "start": 38,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3511713147163391
+        }
+      ],
+      "latencyMs": [
+        26.438791013788432,
+        27.352375007467344,
+        26.287624990800396
+      ],
+      "medianMs": 26.438791013788432
+    },
+    {
+      "id": "public-Revolut",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 10,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9612348675727844
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9590980410575867
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9552842378616333
+        }
+      ],
+      "latencyMs": [
+        26.112583989743143,
+        25.791791995288804,
+        25.665499997558072
+      ],
+      "medianMs": 25.791791995288804
+    },
+    {
+      "id": "private-Revolut",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9780925512313843
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9657177925109863
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.960419774055481
+        }
+      ],
+      "latencyMs": [
+        28.513249999377877,
+        28.417499997885898,
+        29.05820799060166
+      ],
+      "medianMs": 28.513249999377877
+    },
+    {
+      "id": "strict-Revolut",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9780925512313843
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9657177925109863
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.960419774055481
+        }
+      ],
+      "latencyMs": [
+        29.817833012202755,
+        28.707874997053295,
+        28.479250002419576
+      ],
+      "medianMs": 28.707874997053295
+    },
+    {
+      "id": "public-Vodafone",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 8,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8014369606971741
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7669737339019775
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7843542098999023
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6859903931617737
+        }
+      ],
+      "latencyMs": [
+        26.62920899456367,
+        25.965459004510194,
+        25.87891701841727
+      ],
+      "medianMs": 25.965459004510194
+    },
+    {
+      "id": "private-Vodafone",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9811789393424988
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9759652614593506
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.979872465133667
+        },
+        {
+          "start": 15,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9743200540542603
+        }
+      ],
+      "latencyMs": [
+        28.787082992494106,
+        28.769583004759625,
+        29.915124992839992
+      ],
+      "medianMs": 28.787082992494106
+    },
+    {
+      "id": "strict-Vodafone",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9811789393424988
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9759652614593506
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.979872465133667
+        },
+        {
+          "start": 15,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9743200540542603
+        }
+      ],
+      "latencyMs": [
+        28.724500007228926,
+        31.901290989480913,
+        36.75720898900181
+      ],
+      "medianMs": 31.901290989480913
+    },
+    {
+      "id": "public-WhatsApp",
+      "candidates": [],
+      "latencyMs": [
+        34.66645898879506,
+        29.8770829977002,
+        29.301333997864276
+      ],
+      "medianMs": 29.8770829977002
+    },
+    {
+      "id": "private-WhatsApp",
+      "candidates": [],
+      "latencyMs": [
+        30.35266700317152,
+        28.913166985148564,
+        28.52020799764432
+      ],
+      "medianMs": 28.913166985148564
+    },
+    {
+      "id": "strict-WhatsApp",
+      "candidates": [],
+      "latencyMs": [
+        28.314791998127475,
+        28.508540999609977,
+        29.963334003696218
+      ],
+      "medianMs": 28.508540999609977
+    },
+    {
+      "id": "public-app-imperative",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 12,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.4278193712234497
+        }
+      ],
+      "latencyMs": [
+        66.99945899890736,
+        33.48658300819807,
+        31.25445800833404
+      ],
+      "medianMs": 33.48658300819807
+    },
+    {
+      "id": "role-place",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 27,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9761297106742859
+        },
+        {
+          "start": 27,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9743870496749878
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9738552570343018
+        }
+      ],
+      "latencyMs": [
+        30.797290994087234,
+        30.97808299935423,
+        30.26645802310668
+      ],
+      "medianMs": 30.797290994087234
+    },
+    {
+      "id": "role-month",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9468510746955872
+        },
+        {
+          "start": 18,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.877646267414093
+        }
+      ],
+      "latencyMs": [
+        29.71591698587872,
+        30.94200001214631,
+        29.133333009667695
+      ],
+      "medianMs": 29.71591698587872
+    },
+    {
+      "id": "role-heading",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.4550393223762512
+        }
+      ],
+      "latencyMs": [
+        28.763832990080118,
+        29.190083994762972,
+        28.929166990565136
+      ],
+      "medianMs": 28.929166990565136
+    },
+    {
+      "id": "personal-place",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8648492693901062
+        }
+      ],
+      "latencyMs": [
+        28.545666980789974,
+        28.596916992682964,
+        28.736749984091148
+      ],
+      "medianMs": 28.596916992682964
+    },
+    {
+      "id": "personal-standard-word",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8858113288879395
+        }
+      ],
+      "latencyMs": [
+        30.015291005838662,
+        28.5585829988122,
+        28.52083300240338
+      ],
+      "medianMs": 28.5585829988122
+    },
+    {
+      "id": "private-island",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.9050558805465698
+        },
+        {
+          "start": 25,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8928555846214294
+        }
+      ],
+      "latencyMs": [
+        25.97100002458319,
+        25.674208998680115,
+        25.643834000220522
+      ],
+      "medianMs": 25.674208998680115
+    },
+    {
+      "id": "secret-place",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9445518255233765
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9366940855979919
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9609103202819824
+        }
+      ],
+      "latencyMs": [
+        28.506499977083877,
+        28.482916008215398,
+        29.94304199819453
+      ],
+      "medianMs": 28.506499977083877
+    },
+    {
+      "id": "secret-heading",
+      "candidates": [],
+      "latencyMs": [
+        28.364750003675,
+        28.478374995756894,
+        28.357875009533018
+      ],
+      "medianMs": 28.364750003675
+    },
+    {
+      "id": "mixed-service-email",
+      "candidates": [],
+      "latencyMs": [
+        25.726833002408966,
+        25.60275001451373,
+        25.649875024100766
+      ],
+      "medianMs": 25.649875024100766
+    },
+    {
+      "id": "client-brand",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 9,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9615183472633362
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9262998104095459
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9576963782310486
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9409362077713013
+        }
+      ],
+      "latencyMs": [
+        29.689125018194318,
+        28.585708001628518,
+        28.592333022970706
+      ],
+      "medianMs": 28.592333022970706
+    },
+    {
+      "id": "emoji-name",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 23,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9083574414253235
+        }
+      ],
+      "latencyMs": [
+        28.86604200466536,
+        28.712332976283506,
+        28.69450001162477
+      ],
+      "medianMs": 28.712332976283506
+    },
+    {
+      "id": "surname-month",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9020359516143799
+        }
+      ],
+      "latencyMs": [
+        28.57616700930521,
+        28.18841699627228,
+        30.186499992851168
+      ],
+      "medianMs": 28.57616700930521
+    },
+    {
+      "id": "expanded-dev-person-relationship-01",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 28,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9306681156158447
+        },
+        {
+          "start": 28,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8718694448471069
+        }
+      ],
+      "latencyMs": [
+        28.505666996352375,
+        29.873999999836087,
+        29.1293750051409
+      ],
+      "medianMs": 29.1293750051409
+    },
+    {
+      "id": "expanded-dev-person-relationship-02",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 12,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9640903472900391
+        }
+      ],
+      "latencyMs": [
+        28.591499984031543,
+        28.592666989425197,
+        28.351624991046265
+      ],
+      "medianMs": 28.591499984031543
+    },
+    {
+      "id": "expanded-dev-person-relationship-03",
+      "candidates": [],
+      "latencyMs": [
+        28.4327499975916,
+        30.304500018246472,
+        28.890084009617567
+      ],
+      "medianMs": 28.890084009617567
+    },
+    {
+      "id": "expanded-dev-person-relationship-04",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8355472087860107
+        }
+      ],
+      "latencyMs": [
+        28.75054199830629,
+        28.740500012645498,
+        28.795082995202392
+      ],
+      "medianMs": 28.75054199830629
+    },
+    {
+      "id": "expanded-dev-person-relationship-05",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8798309564590454
+        }
+      ],
+      "latencyMs": [
+        28.627916995901614,
+        28.562958003021777,
+        28.721625014441088
+      ],
+      "medianMs": 28.627916995901614
+    },
+    {
+      "id": "expanded-dev-person-relationship-06",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8828030824661255
+        }
+      ],
+      "latencyMs": [
+        30.144624994136393,
+        29.018665984040126,
+        28.853791009169072
+      ],
+      "medianMs": 29.018665984040126
+    },
+    {
+      "id": "expanded-dev-person-relationship-07",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8237431049346924
+        }
+      ],
+      "latencyMs": [
+        28.72116700746119,
+        28.595500014489517,
+        28.57158298138529
+      ],
+      "medianMs": 28.595500014489517
+    },
+    {
+      "id": "expanded-dev-person-relationship-08",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 10,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9890198111534119
+        },
+        {
+          "start": 10,
+          "end": 17,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9383912086486816
+        }
+      ],
+      "latencyMs": [
+        28.579165984410793,
+        30.10737500153482,
+        28.61520799342543
+      ],
+      "medianMs": 28.61520799342543
+    },
+    {
+      "id": "expanded-dev-person-relationship-09",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9857940077781677
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9831318855285645
+        },
+        {
+          "start": 15,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8564537167549133
+        }
+      ],
+      "latencyMs": [
+        28.805832989746705,
+        29.036082996753976,
+        28.609666012926027
+      ],
+      "medianMs": 28.805832989746705
+    },
+    {
+      "id": "expanded-dev-person-relationship-10",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7985356450080872
+        }
+      ],
+      "latencyMs": [
+        28.57162500731647,
+        28.5322499985341,
+        28.60254200641066
+      ],
+      "medianMs": 28.57162500731647
+    },
+    {
+      "id": "expanded-dev-person-relationship-11",
+      "candidates": [
+        {
+          "start": 13,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8971312642097473
+        }
+      ],
+      "latencyMs": [
+        30.143915995722637,
+        28.782042005332187,
+        28.7813329778146
+      ],
+      "medianMs": 28.782042005332187
+    },
+    {
+      "id": "expanded-dev-person-relationship-12",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8933695554733276
+        },
+        {
+          "start": 11,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8545627593994141
+        }
+      ],
+      "latencyMs": [
+        28.662374999839813,
+        28.498833009507507,
+        28.47854100400582
+      ],
+      "medianMs": 28.498833009507507
+    },
+    {
+      "id": "expanded-dev-person-relationship-13",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 16,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9828467965126038
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9707955121994019
+        }
+      ],
+      "latencyMs": [
+        28.538874990772456,
+        28.890999994473532,
+        29.79487500851974
+      ],
+      "medianMs": 28.890999994473532
+    },
+    {
+      "id": "expanded-dev-person-relationship-14",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 7,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9568999409675598
+        },
+        {
+          "start": 7,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.85267573595047
+        }
+      ],
+      "latencyMs": [
+        28.613000002224,
+        28.572084003826603,
+        29.000791982980445
+      ],
+      "medianMs": 28.613000002224
+    },
+    {
+      "id": "expanded-dev-person-relationship-15",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9123246669769287
+        },
+        {
+          "start": 18,
+          "end": 27,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7613974213600159
+        }
+      ],
+      "latencyMs": [
+        28.888208005810156,
+        28.790416981792077,
+        28.64458301337436
+      ],
+      "medianMs": 28.790416981792077
+    },
+    {
+      "id": "expanded-dev-person-relationship-16",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9221739768981934
+        }
+      ],
+      "latencyMs": [
+        29.861415998311713,
+        28.799250023439527,
+        28.541707986732945
+      ],
+      "medianMs": 28.799250023439527
+    },
+    {
+      "id": "expanded-dev-person-relationship-17",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 10,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9809581637382507
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9769448041915894
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9779285788536072
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8668843507766724
+        }
+      ],
+      "latencyMs": [
+        28.81308298674412,
+        28.74879102455452,
+        28.753082995535806
+      ],
+      "medianMs": 28.753082995535806
+    },
+    {
+      "id": "expanded-dev-person-relationship-18",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9026695489883423
+        }
+      ],
+      "latencyMs": [
+        28.691207990050316,
+        28.751167003065348,
+        29.893416998675093
+      ],
+      "medianMs": 28.751167003065348
+    },
+    {
+      "id": "expanded-dev-person-relationship-19",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8398138880729675
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.794759213924408
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8042387962341309
+        }
+      ],
+      "latencyMs": [
+        25.68787499330938,
+        25.608166004531085,
+        25.662125000962988
+      ],
+      "medianMs": 25.662125000962988
+    },
+    {
+      "id": "expanded-dev-person-relationship-20",
+      "candidates": [
+        {
+          "start": 24,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.928394079208374
+        }
+      ],
+      "latencyMs": [
+        28.67950001382269,
+        28.535249992273748,
+        28.431000013370067
+      ],
+      "medianMs": 28.535249992273748
+    },
+    {
+      "id": "expanded-dev-forms-ocr-01",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9837597608566284
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.982921302318573
+        },
+        {
+          "start": 15,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8992697596549988
+        }
+      ],
+      "latencyMs": [
+        26.614457980031148,
+        25.827459001448005,
+        25.49775000079535
+      ],
+      "medianMs": 25.827459001448005
+    },
+    {
+      "id": "expanded-dev-forms-ocr-02",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 14,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.5445720553398132
+        }
+      ],
+      "latencyMs": [
+        28.78720802254975,
+        28.880540980026126,
+        28.755084000295028
+      ],
+      "medianMs": 28.78720802254975
+    },
+    {
+      "id": "expanded-dev-forms-ocr-03",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9873578548431396
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9199098944664001
+        }
+      ],
+      "latencyMs": [
+        28.731416998198256,
+        28.700249997200444,
+        28.743500006385148
+      ],
+      "medianMs": 28.731416998198256
+    },
+    {
+      "id": "expanded-dev-forms-ocr-04",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.691352367401123
+        }
+      ],
+      "latencyMs": [
+        29.9684579949826,
+        28.78191601485014,
+        28.590957983396947
+      ],
+      "medianMs": 28.78191601485014
+    },
+    {
+      "id": "expanded-dev-forms-ocr-05",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8942394256591797
+        }
+      ],
+      "latencyMs": [
+        28.866542008472607,
+        29.30116601055488,
+        28.863374987849966
+      ],
+      "medianMs": 28.866542008472607
+    },
+    {
+      "id": "expanded-dev-forms-ocr-06",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8938255310058594
+        },
+        {
+          "start": 25,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6057277917861938
+        }
+      ],
+      "latencyMs": [
+        26.008832996012643,
+        26.999541994882748,
+        26.512499985983595
+      ],
+      "medianMs": 26.512499985983595
+    },
+    {
+      "id": "expanded-dev-forms-ocr-07",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 7,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9498826861381531
+        },
+        {
+          "start": 7,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8740565776824951
+        },
+        {
+          "start": 25,
+          "end": 37,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.9075217247009277
+        },
+        {
+          "start": 38,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9814419150352478
+        }
+      ],
+      "latencyMs": [
+        26.503250002861023,
+        26.299874996766448,
+        26.306499989004806
+      ],
+      "medianMs": 26.306499989004806
+    },
+    {
+      "id": "expanded-dev-forms-ocr-08",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9883198738098145
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8353672027587891
+        }
+      ],
+      "latencyMs": [
+        28.78150000469759,
+        28.784833004465327,
+        28.672249987721443
+      ],
+      "medianMs": 28.78150000469759
+    },
+    {
+      "id": "expanded-dev-forms-ocr-09",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9825488328933716
+        },
+        {
+          "start": 11,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9247887134552002
+        }
+      ],
+      "latencyMs": [
+        30.22804099600762,
+        28.880500001832843,
+        28.61766697606072
+      ],
+      "medianMs": 28.880500001832843
+    },
+    {
+      "id": "expanded-dev-forms-ocr-10",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9708049297332764
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.648307204246521
+        }
+      ],
+      "latencyMs": [
+        28.714624990243465,
+        28.626500017708167,
+        28.794084006221965
+      ],
+      "medianMs": 28.714624990243465
+    },
+    {
+      "id": "expanded-dev-forms-ocr-11",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 8,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9809093475341797
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9780282378196716
+        },
+        {
+          "start": 9,
+          "end": 17,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8324732780456543
+        }
+      ],
+      "latencyMs": [
+        28.848917019786313,
+        28.942834003828466,
+        30.157708009937778
+      ],
+      "medianMs": 28.942834003828466
+    },
+    {
+      "id": "expanded-dev-forms-ocr-12",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9069401025772095
+        }
+      ],
+      "latencyMs": [
+        28.454250015784055,
+        28.428041987353936,
+        28.526958980364725
+      ],
+      "medianMs": 28.454250015784055
+    },
+    {
+      "id": "expanded-dev-forms-ocr-13",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8579438328742981
+        }
+      ],
+      "latencyMs": [
+        28.802541026379913,
+        29.612124984851107,
+        29.08337500412017
+      ],
+      "medianMs": 29.08337500412017
+    },
+    {
+      "id": "expanded-dev-forms-ocr-14",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 7,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9806001782417297
+        },
+        {
+          "start": 7,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8511038422584534
+        },
+        {
+          "start": 22,
+          "end": 24,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.93719881772995
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9354366064071655
+        },
+        {
+          "start": 26,
+          "end": 27,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9271713495254517
+        },
+        {
+          "start": 27,
+          "end": 29,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9216187596321106
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9239773154258728
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9266645908355713
+        }
+      ],
+      "latencyMs": [
+        26.647000020602718,
+        27.643749985145405,
+        26.91899999626912
+      ],
+      "medianMs": 26.91899999626912
+    },
+    {
+      "id": "expanded-dev-forms-ocr-15",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.9254876375198364
+        },
+        {
+          "start": 25,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9758042097091675
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9748144745826721
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9174453020095825
+        }
+      ],
+      "latencyMs": [
+        26.12795800087042,
+        25.85416697547771,
+        25.71208300651051
+      ],
+      "medianMs": 25.85416697547771
+    },
+    {
+      "id": "expanded-dev-forms-ocr-16",
+      "candidates": [],
+      "latencyMs": [
+        29.399833001662046,
+        30.373542016604915,
+        31.53316699899733
+      ],
+      "medianMs": 30.373542016604915
+    },
+    {
+      "id": "expanded-dev-forms-ocr-17",
+      "candidates": [],
+      "latencyMs": [
+        31.216292001772672,
+        28.652334003709257,
+        28.661707998253405
+      ],
+      "medianMs": 28.661707998253405
+    },
+    {
+      "id": "expanded-dev-forms-ocr-18",
+      "candidates": [],
+      "latencyMs": [
+        29.427000001305714,
+        29.671500000404194,
+        28.616541996598244
+      ],
+      "medianMs": 29.427000001305714
+    },
+    {
+      "id": "expanded-dev-forms-ocr-19",
+      "candidates": [],
+      "latencyMs": [
+        29.381249973084778,
+        30.35499999532476,
+        29.40254201530479
+      ],
+      "medianMs": 29.40254201530479
+    },
+    {
+      "id": "expanded-dev-forms-ocr-20",
+      "candidates": [],
+      "latencyMs": [
+        28.599167009815574,
+        28.286665998166427,
+        28.400291019352153
+      ],
+      "medianMs": 28.400291019352153
+    },
+    {
+      "id": "expanded-dev-private-organisation-01",
+      "candidates": [],
+      "latencyMs": [
+        28.190000011818483,
+        28.25016700080596,
+        28.680874995188788
+      ],
+      "medianMs": 28.25016700080596
+    },
+    {
+      "id": "expanded-dev-private-organisation-02",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 9,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9615183472633362
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9262998104095459
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9576963782310486
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9409362077713013
+        }
+      ],
+      "latencyMs": [
+        29.916041006799787,
+        28.487208008300513,
+        28.71949999826029
+      ],
+      "medianMs": 28.71949999826029
+    },
+    {
+      "id": "expanded-dev-private-organisation-03",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9660529494285583
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9496641755104065
+        },
+        {
+          "start": 17,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9363126754760742
+        },
+        {
+          "start": 19,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9415841698646545
+        }
+      ],
+      "latencyMs": [
+        28.614874987397343,
+        28.48129198537208,
+        28.391416009981185
+      ],
+      "medianMs": 28.48129198537208
+    },
+    {
+      "id": "expanded-dev-private-organisation-04",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 28,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7831428050994873
+        }
+      ],
+      "latencyMs": [
+        28.76795901102014,
+        30.006415996467695,
+        28.84079099749215
+      ],
+      "medianMs": 28.84079099749215
+    },
+    {
+      "id": "expanded-dev-private-organisation-05",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 26,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7049233317375183
+        }
+      ],
+      "latencyMs": [
+        28.680084011284634,
+        28.8318750099279,
+        28.612583002541214
+      ],
+      "medianMs": 28.680084011284634
+    },
+    {
+      "id": "expanded-dev-private-organisation-06",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.517521321773529
+        },
+        {
+          "start": 14,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5941169261932373
+        }
+      ],
+      "latencyMs": [
+        28.770582983270288,
+        28.575583011843264,
+        28.63587497267872
+      ],
+      "medianMs": 28.63587497267872
+    },
+    {
+      "id": "expanded-dev-private-organisation-07",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 27,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.47712069749832153
+        }
+      ],
+      "latencyMs": [
+        29.817083006491885,
+        28.893500013509765,
+        28.69466700940393
+      ],
+      "medianMs": 28.893500013509765
+    },
+    {
+      "id": "expanded-dev-private-organisation-08",
+      "candidates": [],
+      "latencyMs": [
+        28.62608400755562,
+        28.96208397578448,
+        28.579291014466435
+      ],
+      "medianMs": 28.62608400755562
+    },
+    {
+      "id": "expanded-dev-private-organisation-09",
+      "candidates": [],
+      "latencyMs": [
+        28.405167016899213,
+        28.57070800382644,
+        30.1414170244243
+      ],
+      "medianMs": 28.57070800382644
+    },
+    {
+      "id": "expanded-dev-private-organisation-10",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9366918206214905
+        }
+      ],
+      "latencyMs": [
+        28.721375012537464,
+        28.77379098208621,
+        28.61149999080226
+      ],
+      "medianMs": 28.721375012537464
+    },
+    {
+      "id": "expanded-dev-addresses-01",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.646222710609436
+        },
+        {
+          "start": 25,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9410075545310974
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.48597854375839233
+        },
+        {
+          "start": 34,
+          "end": 35,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.4655326008796692
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.45980486273765564
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3484436273574829
+        },
+        {
+          "start": 38,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3511713147163391
+        }
+      ],
+      "latencyMs": [
+        26.20095800375566,
+        26.113833009731025,
+        26.026207982795313
+      ],
+      "medianMs": 26.113833009731025
+    },
+    {
+      "id": "expanded-dev-addresses-02",
+      "candidates": [
+        {
+          "start": 19,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.869831919670105
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9742499589920044
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9763210415840149
+        },
+        {
+          "start": 43,
+          "end": 54,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6948995590209961
+        }
+      ],
+      "latencyMs": [
+        26.039542019134387,
+        26.894999988144264,
+        25.832708983216435
+      ],
+      "medianMs": 26.039542019134387
+    },
+    {
+      "id": "expanded-dev-addresses-03",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 27,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8799043893814087
+        },
+        {
+          "start": 28,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9828932881355286
+        }
+      ],
+      "latencyMs": [
+        25.600791996112093,
+        25.678709003841504,
+        25.644042005296797
+      ],
+      "medianMs": 25.644042005296797
+    },
+    {
+      "id": "expanded-dev-addresses-04",
+      "candidates": [
+        {
+          "start": 21,
+          "end": 23,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8615049123764038
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.7398499846458435
+        },
+        {
+          "start": 29,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8448818922042847
+        },
+        {
+          "start": 41,
+          "end": 48,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9844308495521545
+        }
+      ],
+      "latencyMs": [
+        25.832500017713755,
+        25.757291994523257,
+        25.861374975647777
+      ],
+      "medianMs": 25.832500017713755
+    },
+    {
+      "id": "expanded-dev-addresses-05",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9182326197624207
+        }
+      ],
+      "latencyMs": [
+        29.675333003979176,
+        28.6189159960486,
+        28.518667008029297
+      ],
+      "medianMs": 28.6189159960486
+    },
+    {
+      "id": "expanded-dev-addresses-06",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9820858240127563
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9804238080978394
+        }
+      ],
+      "latencyMs": [
+        28.37445799377747,
+        28.534541983390227,
+        28.265583008760586
+      ],
+      "medianMs": 28.37445799377747
+    },
+    {
+      "id": "expanded-dev-addresses-07",
+      "candidates": [
+        {
+          "start": 20,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.911059558391571
+        },
+        {
+          "start": 34,
+          "end": 39,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9823144674301147
+        }
+      ],
+      "latencyMs": [
+        28.833249991293997,
+        29.863125004339963,
+        28.982709016418085
+      ],
+      "medianMs": 28.982709016418085
+    },
+    {
+      "id": "expanded-dev-addresses-08",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 23,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.752976655960083
+        },
+        {
+          "start": 24,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8031870722770691
+        },
+        {
+          "start": 41,
+          "end": 48,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9889816045761108
+        }
+      ],
+      "latencyMs": [
+        26.030000008177012,
+        25.858957989839837,
+        25.896084000123665
+      ],
+      "medianMs": 25.896084000123665
+    },
+    {
+      "id": "expanded-dev-addresses-09",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 26,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.9497494697570801
+        },
+        {
+          "start": 27,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9909633994102478
+        }
+      ],
+      "latencyMs": [
+        25.578041007975116,
+        25.776624999707565,
+        25.751041976036504
+      ],
+      "medianMs": 25.751041976036504
+    },
+    {
+      "id": "expanded-dev-addresses-10",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.878499448299408
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9173859357833862
+        },
+        {
+          "start": 33,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9261763691902161
+        },
+        {
+          "start": 44,
+          "end": 47,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8558000922203064
+        }
+      ],
+      "latencyMs": [
+        25.995375006459653,
+        26.69845800846815,
+        26.12808399135247
+      ],
+      "medianMs": 26.12808399135247
+    },
+    {
+      "id": "expanded-dev-public-context-01",
+      "candidates": [
+        {
+          "start": 26,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9784875512123108
+        },
+        {
+          "start": 31,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9749187231063843
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9774895310401917
+        },
+        {
+          "start": 46,
+          "end": 47,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9766560196876526
+        }
+      ],
+      "latencyMs": [
+        25.649582996265963,
+        25.686916982522234,
+        25.64649999840185
+      ],
+      "medianMs": 25.649582996265963
+    },
+    {
+      "id": "expanded-dev-public-context-02",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9164048433303833
+        }
+      ],
+      "latencyMs": [
+        25.541375012835488,
+        26.190082979155704,
+        25.83929101820104
+      ],
+      "medianMs": 25.83929101820104
+    },
+    {
+      "id": "expanded-dev-public-context-03",
+      "candidates": [
+        {
+          "start": 21,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9650529623031616
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9674769043922424
+        },
+        {
+          "start": 31,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.970717191696167
+        },
+        {
+          "start": 36,
+          "end": 38,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9695897102355957
+        },
+        {
+          "start": 47,
+          "end": 59,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8144914507865906
+        }
+      ],
+      "latencyMs": [
+        26.146332995267585,
+        27.085917012300342,
+        26.130750018637627
+      ],
+      "medianMs": 26.146332995267585
+    },
+    {
+      "id": "expanded-dev-public-context-04",
+      "candidates": [
+        {
+          "start": 24,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.965645432472229
+        },
+        {
+          "start": 29,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9477070569992065
+        },
+        {
+          "start": 31,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9526274800300598
+        }
+      ],
+      "latencyMs": [
+        25.755499984370545,
+        25.755499984370545,
+        25.626416987506673
+      ],
+      "medianMs": 25.755499984370545
+    },
+    {
+      "id": "expanded-dev-public-context-05",
+      "candidates": [],
+      "latencyMs": [
+        28.603000013390556,
+        28.61179201863706,
+        28.69537498918362
+      ],
+      "medianMs": 28.61179201863706
+    },
+    {
+      "id": "expanded-dev-public-context-06",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.86580491065979
+        },
+        {
+          "start": 19,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.806505560874939
+        }
+      ],
+      "latencyMs": [
+        26.757540996186435,
+        25.830124999629334,
+        25.83758402033709
+      ],
+      "medianMs": 25.83758402033709
+    },
+    {
+      "id": "expanded-dev-public-context-07",
+      "candidates": [
+        {
+          "start": 14,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7280430793762207
+        }
+      ],
+      "latencyMs": [
+        28.71541600325145,
+        28.59220901154913,
+        28.52858300320804
+      ],
+      "medianMs": 28.59220901154913
+    },
+    {
+      "id": "expanded-dev-public-context-08",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 38,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5239846110343933
+        }
+      ],
+      "latencyMs": [
+        25.766250008018687,
+        25.650457973824814,
+        26.46366599947214
+      ],
+      "medianMs": 25.766250008018687
+    },
+    {
+      "id": "expanded-dev-public-context-09",
+      "candidates": [],
+      "latencyMs": [
+        25.613500009058043,
+        25.494040979538113,
+        25.698208017274737
+      ],
+      "medianMs": 25.613500009058043
+    },
+    {
+      "id": "expanded-dev-public-context-10",
+      "candidates": [],
+      "latencyMs": [
+        28.380250005284324,
+        28.41087497654371,
+        28.52399999392219
+      ],
+      "medianMs": 28.41087497654371
+    },
+    {
+      "id": "expanded-dev-public-context-11",
+      "candidates": [],
+      "latencyMs": [
+        28.55574997374788,
+        29.891125013818964,
+        28.346374980174005
+      ],
+      "medianMs": 28.55574997374788
+    },
+    {
+      "id": "expanded-dev-public-context-12",
+      "candidates": [],
+      "latencyMs": [
+        28.554707998409867,
+        28.581999999005347,
+        28.430000005755574
+      ],
+      "medianMs": 28.554707998409867
+    },
+    {
+      "id": "expanded-dev-public-context-13",
+      "candidates": [],
+      "latencyMs": [
+        29.269083024701104,
+        28.993250016355887,
+        29.01420899434015
+      ],
+      "medianMs": 29.01420899434015
+    },
+    {
+      "id": "expanded-dev-public-context-14",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 12,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.4278193712234497
+        }
+      ],
+      "latencyMs": [
+        29.396041994914412,
+        29.094333993270993,
+        28.70770898880437
+      ],
+      "medianMs": 29.094333993270993
+    },
+    {
+      "id": "expanded-dev-public-context-15",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 10,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9239131212234497
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9297435283660889
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9003888964653015
+        }
+      ],
+      "latencyMs": [
+        28.879583987873048,
+        28.967207996174693,
+        28.86133300489746
+      ],
+      "medianMs": 28.879583987873048
+    },
+    {
+      "id": "expanded-dev-public-context-16",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 8,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8080143928527832
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7096409797668457
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7310250401496887
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6223922371864319
+        }
+      ],
+      "latencyMs": [
+        25.80491700791754,
+        26.447290991200134,
+        25.67329100565985
+      ],
+      "medianMs": 25.80491700791754
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-01",
+      "candidates": [
+        {
+          "start": 23,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5746814012527466
+        }
+      ],
+      "latencyMs": [
+        25.84337498410605,
+        25.95887501956895,
+        25.936332996934652
+      ],
+      "medianMs": 25.936332996934652
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-02",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8266109824180603
+        }
+      ],
+      "latencyMs": [
+        25.87124999263324,
+        25.84108299924992,
+        25.843625015113503
+      ],
+      "medianMs": 25.843625015113503
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-03",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 28,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9817094206809998
+        },
+        {
+          "start": 28,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9820265173912048
+        },
+        {
+          "start": 56,
+          "end": 61,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9738368391990662
+        },
+        {
+          "start": 61,
+          "end": 63,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.967780351638794
+        },
+        {
+          "start": 63,
+          "end": 64,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9676011204719543
+        }
+      ],
+      "latencyMs": [
+        26.132166996831074,
+        26.93479202571325,
+        26.09312502318062
+      ],
+      "medianMs": 26.132166996831074
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-04",
+      "candidates": [],
+      "latencyMs": [
+        28.71349998167716,
+        29.103333014063537,
+        28.744040988385677
+      ],
+      "medianMs": 28.744040988385677
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-05",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.945686399936676
+        }
+      ],
+      "latencyMs": [
+        26.22554198023863,
+        26.125791016966105,
+        26.185499998973683
+      ],
+      "medianMs": 26.185499998973683
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-06",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9445518255233765
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9366940855979919
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9609103202819824
+        }
+      ],
+      "latencyMs": [
+        29.693791002500802,
+        28.58512499369681,
+        28.50908398977481
+      ],
+      "medianMs": 28.58512499369681
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-07",
+      "candidates": [],
+      "latencyMs": [
+        28.464749979320914,
+        28.326792002189904,
+        28.446499985875562
+      ],
+      "medianMs": 28.446499985875562
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-08",
+      "candidates": [],
+      "latencyMs": [
+        25.67425000597723,
+        26.402125018648803,
+        25.715208990732208
+      ],
+      "medianMs": 25.715208990732208
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-09",
+      "candidates": [
+        {
+          "start": 5,
+          "end": 6,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.9762340188026428
+        },
+        {
+          "start": 6,
+          "end": 20,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.9035791158676147
+        }
+      ],
+      "latencyMs": [
+        25.78129098401405,
+        26.1459159955848,
+        25.88054200168699
+      ],
+      "medianMs": 25.88054200168699
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-10",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 19,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.903043270111084
+        },
+        {
+          "start": 19,
+          "end": 20,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8993752598762512
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8999160528182983
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8946964144706726
+        },
+        {
+          "start": 23,
+          "end": 25,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.904704749584198
+        },
+        {
+          "start": 25,
+          "end": 26,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8925024271011353
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7426733374595642
+        }
+      ],
+      "latencyMs": [
+        26.13095799461007,
+        26.076875015860423,
+        26.667208003345877
+      ],
+      "medianMs": 26.13095799461007
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-11",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 30,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9388148188591003
+        }
+      ],
+      "latencyMs": [
+        26.021750003565103,
+        26.489832991501316,
+        25.694041018141434
+      ],
+      "medianMs": 26.021750003565103
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-12",
+      "candidates": [],
+      "latencyMs": [
+        25.706207990879193,
+        25.765416998183355,
+        25.611458986531943
+      ],
+      "medianMs": 25.706207990879193
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-13",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9038496017456055
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9012119770050049
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8114714622497559
+        }
+      ],
+      "latencyMs": [
+        28.697083005681634,
+        28.708666999591514,
+        28.78812499693595
+      ],
+      "medianMs": 28.708666999591514
+    },
+    {
+      "id": "expanded-dev-contracts-and-strong-14",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.44930359721183777
+        }
+      ],
+      "latencyMs": [
+        29.903957998612896,
+        28.913084010127932,
+        28.816666977945715
+      ],
+      "medianMs": 28.913084010127932
+    },
+    {
+      "id": "expanded-eval-contract-parties-01",
+      "candidates": [
+        {
+          "start": 26,
+          "end": 38,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.74918532371521
+        },
+        {
+          "start": 38,
+          "end": 39,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.5605543851852417
+        },
+        {
+          "start": 68,
+          "end": 79,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.741100549697876
+        }
+      ],
+      "latencyMs": [
+        26.689791004173458,
+        26.37170799425803,
+        26.42016697791405
+      ],
+      "medianMs": 26.42016697791405
+    },
+    {
+      "id": "expanded-eval-contract-parties-02",
+      "candidates": [
+        {
+          "start": 21,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9770871996879578
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8048405647277832
+        },
+        {
+          "start": 37,
+          "end": 57,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5121443271636963
+        }
+      ],
+      "latencyMs": [
+        26.121583010535687,
+        26.00929100299254,
+        26.969333994202316
+      ],
+      "medianMs": 26.121583010535687
+    },
+    {
+      "id": "expanded-eval-contract-parties-03",
+      "candidates": [
+        {
+          "start": 14,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7135294079780579
+        }
+      ],
+      "latencyMs": [
+        25.88291699066758,
+        25.844582996796817,
+        25.678666977910325
+      ],
+      "medianMs": 25.844582996796817
+    },
+    {
+      "id": "expanded-eval-contract-parties-04",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5557161569595337
+        },
+        {
+          "start": 20,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6384074687957764
+        },
+        {
+          "start": 53,
+          "end": 70,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6630764007568359
+        }
+      ],
+      "latencyMs": [
+        26.190333010163158,
+        26.058874995214865,
+        26.012249989435077
+      ],
+      "medianMs": 26.058874995214865
+    },
+    {
+      "id": "expanded-eval-contract-parties-05",
+      "candidates": [
+        {
+          "start": 27,
+          "end": 39,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8390855193138123
+        }
+      ],
+      "latencyMs": [
+        28.667875012615696,
+        29.562792013166472,
+        28.85979099664837
+      ],
+      "medianMs": 28.85979099664837
+    },
+    {
+      "id": "expanded-eval-contract-parties-06",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6486275792121887
+        },
+        {
+          "start": 44,
+          "end": 56,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7494863867759705
+        }
+      ],
+      "latencyMs": [
+        26.20487500098534,
+        26.10762498807162,
+        26.10408401233144
+      ],
+      "medianMs": 26.10762498807162
+    },
+    {
+      "id": "expanded-eval-contract-parties-07",
+      "candidates": [
+        {
+          "start": 18,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6790140867233276
+        },
+        {
+          "start": 50,
+          "end": 56,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6896156668663025
+        },
+        {
+          "start": 57,
+          "end": 64,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.41150152683258057
+        }
+      ],
+      "latencyMs": [
+        26.43433300545439,
+        26.400291972095147,
+        26.59887500340119
+      ],
+      "medianMs": 26.43433300545439
+    },
+    {
+      "id": "expanded-eval-contract-parties-08",
+      "candidates": [
+        {
+          "start": 3,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6860871315002441
+        }
+      ],
+      "latencyMs": [
+        25.96329100197181,
+        26.810582989128307,
+        25.992834009230137
+      ],
+      "medianMs": 25.992834009230137
+    },
+    {
+      "id": "expanded-eval-contract-parties-09",
+      "candidates": [
+        {
+          "start": 23,
+          "end": 35,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8817009329795837
+        }
+      ],
+      "latencyMs": [
+        29.02720801648684,
+        28.82991702063009,
+        28.82216701982543
+      ],
+      "medianMs": 28.82991702063009
+    },
+    {
+      "id": "expanded-eval-contract-parties-10",
+      "candidates": [
+        {
+          "start": 25,
+          "end": 30,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9944409728050232
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9926440119743347
+        }
+      ],
+      "latencyMs": [
+        28.68641700479202,
+        28.549083013786003,
+        28.70587498182431
+      ],
+      "medianMs": 28.68641700479202
+    },
+    {
+      "id": "expanded-eval-contract-parties-11",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8627892136573792
+        },
+        {
+          "start": 30,
+          "end": 40,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9175708293914795
+        }
+      ],
+      "latencyMs": [
+        28.48475001519546,
+        26.330374996177852,
+        26.23591700103134
+      ],
+      "medianMs": 26.330374996177852
+    },
+    {
+      "id": "expanded-eval-contract-parties-12",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7680147290229797
+        },
+        {
+          "start": 25,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8020435571670532
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9548755288124084
+        },
+        {
+          "start": 64,
+          "end": 65,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9640076756477356
+        }
+      ],
+      "latencyMs": [
+        25.847541983239353,
+        25.872708996757865,
+        25.78095902572386
+      ],
+      "medianMs": 25.847541983239353
+    },
+    {
+      "id": "expanded-eval-contract-parties-13",
+      "candidates": [],
+      "latencyMs": [
+        25.80095801386051,
+        25.619749998440966,
+        27.18370800721459
+      ],
+      "medianMs": 25.80095801386051
+    },
+    {
+      "id": "expanded-eval-contract-parties-14",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8269467353820801
+        },
+        {
+          "start": 25,
+          "end": 43,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.48034340143203735
+        }
+      ],
+      "latencyMs": [
+        26.02841699263081,
+        25.770500011276454,
+        25.700083991978317
+      ],
+      "medianMs": 25.770500011276454
+    },
+    {
+      "id": "expanded-eval-contract-parties-15",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9132333993911743
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9834578037261963
+        },
+        {
+          "start": 42,
+          "end": 51,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9137375354766846
+        }
+      ],
+      "latencyMs": [
+        26.169291988480836,
+        26.11887498642318,
+        26.14016699953936
+      ],
+      "medianMs": 26.14016699953936
+    },
+    {
+      "id": "expanded-eval-contract-parties-16",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.980510413646698
+        },
+        {
+          "start": 30,
+          "end": 34,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.49283039569854736
+        },
+        {
+          "start": 34,
+          "end": 35,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.5042052865028381
+        }
+      ],
+      "latencyMs": [
+        27.374291996238753,
+        28.494166996097192,
+        27.434291987447068
+      ],
+      "medianMs": 27.434291987447068
+    },
+    {
+      "id": "expanded-eval-contract-parties-17",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7530830502510071
+        },
+        {
+          "start": 31,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8813015222549438
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9044684171676636
+        },
+        {
+          "start": 34,
+          "end": 45,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.759455680847168
+        }
+      ],
+      "latencyMs": [
+        25.692708004498854,
+        25.807457976043224,
+        25.7446670148056
+      ],
+      "medianMs": 25.7446670148056
+    },
+    {
+      "id": "expanded-eval-contract-parties-18",
+      "candidates": [
+        {
+          "start": 19,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.7271698117256165
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.7044320106506348
+        },
+        {
+          "start": 26,
+          "end": 27,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.42979493737220764
+        },
+        {
+          "start": 28,
+          "end": 43,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.7609307765960693
+        },
+        {
+          "start": 44,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9824731349945068
+        },
+        {
+          "start": 46,
+          "end": 50,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9818688035011292
+        }
+      ],
+      "latencyMs": [
+        25.757582974620163,
+        25.69416700862348,
+        25.788749975617975
+      ],
+      "medianMs": 25.757582974620163
+    },
+    {
+      "id": "expanded-eval-contract-parties-19",
+      "candidates": [
+        {
+          "start": 23,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8739621639251709
+        },
+        {
+          "start": 36,
+          "end": 51,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8514081239700317
+        },
+        {
+          "start": 52,
+          "end": 59,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9814622402191162
+        },
+        {
+          "start": 59,
+          "end": 60,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9813869595527649
+        }
+      ],
+      "latencyMs": [
+        25.859290995867923,
+        26.970625011017546,
+        25.80870801466517
+      ],
+      "medianMs": 25.859290995867923
+    },
+    {
+      "id": "expanded-eval-contract-parties-20",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8963915705680847
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6322098970413208
+        }
+      ],
+      "latencyMs": [
+        25.763209006981924,
+        26.062917022500187,
+        25.692541006719694
+      ],
+      "medianMs": 25.763209006981924
+    },
+    {
+      "id": "expanded-eval-scanned-forms-01",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7543757557868958
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8263885974884033
+        },
+        {
+          "start": 14,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5722029209136963
+        },
+        {
+          "start": 18,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.43284907937049866
+        }
+      ],
+      "latencyMs": [
+        26.3695000030566,
+        26.31666700472124,
+        27.001500013284385
+      ],
+      "medianMs": 26.3695000030566
+    },
+    {
+      "id": "expanded-eval-scanned-forms-02",
+      "candidates": [
+        {
+          "start": 21,
+          "end": 31,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8483121395111084
+        }
+      ],
+      "latencyMs": [
+        30.489708995446563,
+        28.994041989790276,
+        28.886042011436075
+      ],
+      "medianMs": 28.994041989790276
+    },
+    {
+      "id": "expanded-eval-scanned-forms-03",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9617862105369568
+        },
+        {
+          "start": 11,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7203109264373779
+        },
+        {
+          "start": 24,
+          "end": 28,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.4969535171985626
+        }
+      ],
+      "latencyMs": [
+        26.272541988873854,
+        26.209207979263738,
+        26.165542018134147
+      ],
+      "medianMs": 26.209207979263738
+    },
+    {
+      "id": "expanded-eval-scanned-forms-04",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6248690485954285
+        },
+        {
+          "start": 11,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6410186886787415
+        },
+        {
+          "start": 33,
+          "end": 47,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.504205584526062
+        }
+      ],
+      "latencyMs": [
+        27.380292012821883,
+        27.532540989341214,
+        28.76412501791492
+      ],
+      "medianMs": 27.532540989341214
+    },
+    {
+      "id": "expanded-eval-scanned-forms-05",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9858676791191101
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9820761680603027
+        },
+        {
+          "start": 18,
+          "end": 23,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.48272261023521423
+        }
+      ],
+      "latencyMs": [
+        28.8182909716852,
+        28.694207983789966,
+        28.876917000161484
+      ],
+      "medianMs": 28.8182909716852
+    },
+    {
+      "id": "expanded-eval-scanned-forms-06",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.6857427358627319
+        },
+        {
+          "start": 33,
+          "end": 35,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5747961401939392
+        },
+        {
+          "start": 35,
+          "end": 39,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6202564239501953
+        },
+        {
+          "start": 40,
+          "end": 41,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.32117223739624023
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.34427276253700256
+        },
+        {
+          "start": 42,
+          "end": 43,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3665519058704376
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.30865639448165894
+        },
+        {
+          "start": 45,
+          "end": 47,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.32078230381011963
+        }
+      ],
+      "latencyMs": [
+        26.371292013209313,
+        26.168124983087182,
+        26.225582987535745
+      ],
+      "medianMs": 26.225582987535745
+    },
+    {
+      "id": "expanded-eval-scanned-forms-07",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 23,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8856785297393799
+        }
+      ],
+      "latencyMs": [
+        28.54374999878928,
+        29.835458000889048,
+        28.717666980810463
+      ],
+      "medianMs": 28.717666980810463
+    },
+    {
+      "id": "expanded-eval-scanned-forms-08",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.877484142780304
+        }
+      ],
+      "latencyMs": [
+        28.779417014447972,
+        28.796334023354575,
+        28.741125017404556
+      ],
+      "medianMs": 28.779417014447972
+    },
+    {
+      "id": "expanded-eval-scanned-forms-09",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9803948998451233
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9760909676551819
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8984406590461731
+        }
+      ],
+      "latencyMs": [
+        28.73916699900292,
+        28.685540979495272,
+        28.78658301779069
+      ],
+      "medianMs": 28.73916699900292
+    },
+    {
+      "id": "expanded-eval-scanned-forms-10",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9770914912223816
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9727582335472107
+        },
+        {
+          "start": 21,
+          "end": 31,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7225646376609802
+        }
+      ],
+      "latencyMs": [
+        26.801792002515867,
+        26.85958400252275,
+        25.60349999112077
+      ],
+      "medianMs": 26.801792002515867
+    },
+    {
+      "id": "expanded-eval-scanned-forms-11",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 8,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9301525950431824
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8269886374473572
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8601865172386169
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9259158968925476
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8886348605155945
+        },
+        {
+          "start": 16,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9127566814422607
+        },
+        {
+          "start": 19,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.877910315990448
+        },
+        {
+          "start": 20,
+          "end": 23,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6284831166267395
+        }
+      ],
+      "latencyMs": [
+        26.41191700240597,
+        25.575208012014627,
+        25.69758301251568
+      ],
+      "medianMs": 25.69758301251568
+    },
+    {
+      "id": "expanded-eval-scanned-forms-12",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7024162411689758
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6117372512817383
+        }
+      ],
+      "latencyMs": [
+        26.26433299155906,
+        25.854958017589524,
+        28.820874984376132
+      ],
+      "medianMs": 26.26433299155906
+    },
+    {
+      "id": "expanded-eval-scanned-forms-13",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 10,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8956919312477112
+        },
+        {
+          "start": 10,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8584673404693604
+        }
+      ],
+      "latencyMs": [
+        29.508333012927324,
+        28.944167017471045,
+        29.628959018737078
+      ],
+      "medianMs": 29.508333012927324
+    },
+    {
+      "id": "expanded-eval-scanned-forms-14",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8672600388526917
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.856715202331543
+        },
+        {
+          "start": 16,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.42362743616104126
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.4160102903842926
+        }
+      ],
+      "latencyMs": [
+        29.172209004173055,
+        28.921166027430445,
+        28.947749990038574
+      ],
+      "medianMs": 28.947749990038574
+    },
+    {
+      "id": "expanded-eval-scanned-forms-15",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 29,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8655685186386108
+        }
+      ],
+      "latencyMs": [
+        26.97304100729525,
+        25.94854199560359,
+        25.689582980703562
+      ],
+      "medianMs": 25.94854199560359
+    },
+    {
+      "id": "expanded-eval-scanned-forms-16",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9803757667541504
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.47924375534057617
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.49436432123184204
+        }
+      ],
+      "latencyMs": [
+        28.541916981339455,
+        28.58520799782127,
+        28.585457999724895
+      ],
+      "medianMs": 28.58520799782127
+    },
+    {
+      "id": "expanded-eval-scanned-forms-17",
+      "candidates": [
+        {
+          "start": 30,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.43041321635246277
+        }
+      ],
+      "latencyMs": [
+        25.67587498924695,
+        25.61037498526275,
+        26.734874991234392
+      ],
+      "medianMs": 25.67587498924695
+    },
+    {
+      "id": "expanded-eval-scanned-forms-18",
+      "candidates": [],
+      "latencyMs": [
+        25.95812501385808,
+        25.709042005473748,
+        25.796791014727205
+      ],
+      "medianMs": 25.796791014727205
+    },
+    {
+      "id": "expanded-eval-scanned-forms-19",
+      "candidates": [],
+      "latencyMs": [
+        28.849082998931408,
+        28.705333010293543,
+        28.71187499840744
+      ],
+      "medianMs": 28.71187499840744
+    },
+    {
+      "id": "expanded-eval-scanned-forms-20",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7598894238471985
+        },
+        {
+          "start": 33,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7077933549880981
+        }
+      ],
+      "latencyMs": [
+        25.7256249897182,
+        25.811833009356633,
+        26.673125015804544
+      ],
+      "medianMs": 25.811833009356633
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-01",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 3,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9814563989639282
+        }
+      ],
+      "latencyMs": [
+        28.93745800247416,
+        28.74691699980758,
+        28.837124991696328
+      ],
+      "medianMs": 28.837124991696328
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-02",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9497792720794678
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9444515109062195
+        },
+        {
+          "start": 26,
+          "end": 29,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9901396632194519
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9901926517486572
+        }
+      ],
+      "latencyMs": [
+        25.701208011014387,
+        25.53116701892577,
+        25.767582992557436
+      ],
+      "medianMs": 25.701208011014387
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-03",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 6,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9741113781929016
+        }
+      ],
+      "latencyMs": [
+        25.772916997084394,
+        26.688915997510776,
+        25.66087499144487
+      ],
+      "medianMs": 25.772916997084394
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-04",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 26,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9802893996238708
+        },
+        {
+          "start": 26,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9616332054138184
+        }
+      ],
+      "latencyMs": [
+        28.604999999515712,
+        28.536416997667402,
+        28.77758297836408
+      ],
+      "medianMs": 28.604999999515712
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-05",
+      "candidates": [],
+      "latencyMs": [
+        25.760334014194086,
+        25.682666979264468,
+        25.55270801531151
+      ],
+      "medianMs": 25.682666979264468
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-06",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9670247435569763
+        }
+      ],
+      "latencyMs": [
+        30.102374992566183,
+        28.667250007856637,
+        28.415665990905836
+      ],
+      "medianMs": 28.667250007856637
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-07",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 6,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9646140336990356
+        }
+      ],
+      "latencyMs": [
+        28.79366700653918,
+        28.898666001623496,
+        28.792292025173083
+      ],
+      "medianMs": 28.79366700653918
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-08",
+      "candidates": [],
+      "latencyMs": [
+        28.431792015908286,
+        29.267083009472117,
+        31.140000006416813
+      ],
+      "medianMs": 29.267083009472117
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-09",
+      "candidates": [],
+      "latencyMs": [
+        25.872541998978704,
+        25.727750005898997,
+        25.77325000311248
+      ],
+      "medianMs": 25.77325000311248
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-10",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6813018918037415
+        }
+      ],
+      "latencyMs": [
+        29.0660840109922,
+        29.045333998510614,
+        28.99220900144428
+      ],
+      "medianMs": 29.045333998510614
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-11",
+      "candidates": [],
+      "latencyMs": [
+        26.95583301829174,
+        25.84633298101835,
+        25.607832998503
+      ],
+      "medianMs": 25.84633298101835
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-12",
+      "candidates": [],
+      "latencyMs": [
+        25.625125010265037,
+        25.83512500859797,
+        25.735375005751848
+      ],
+      "medianMs": 25.735375005751848
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-13",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 7,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.647124707698822
+        }
+      ],
+      "latencyMs": [
+        25.875250023091212,
+        25.822958996286616,
+        25.98825001041405
+      ],
+      "medianMs": 25.875250023091212
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-14",
+      "candidates": [],
+      "latencyMs": [
+        29.78224999969825,
+        28.836166980909184,
+        28.613792004762217
+      ],
+      "medianMs": 28.836166980909184
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-15",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6019161939620972
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.3353084921836853
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.33002349734306335
+        },
+        {
+          "start": 22,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8839990496635437
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8187565803527832
+        },
+        {
+          "start": 28,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.3719814419746399
+        }
+      ],
+      "latencyMs": [
+        26.241540996124968,
+        26.082207972649485,
+        25.984875013818964
+      ],
+      "medianMs": 26.082207972649485
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-16",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5586374402046204
+        }
+      ],
+      "latencyMs": [
+        28.464917006203905,
+        28.58737501082942,
+        29.728958004852757
+      ],
+      "medianMs": 28.58737501082942
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-17",
+      "candidates": [
+        {
+          "start": 25,
+          "end": 30,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9689508676528931
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9575935006141663
+        },
+        {
+          "start": 32,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9651541113853455
+        },
+        {
+          "start": 34,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9648241996765137
+        },
+        {
+          "start": 51,
+          "end": 63,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7858586311340332
+        }
+      ],
+      "latencyMs": [
+        25.857250002445653,
+        25.82762500969693,
+        25.847541983239353
+      ],
+      "medianMs": 25.847541983239353
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-18",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8801454305648804
+        },
+        {
+          "start": 36,
+          "end": 40,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6736272573471069
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6247092485427856
+        }
+      ],
+      "latencyMs": [
+        26.614500005962327,
+        26.33458300260827,
+        25.93237502151169
+      ],
+      "medianMs": 26.33458300260827
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-19",
+      "candidates": [],
+      "latencyMs": [
+        28.701000002911314,
+        30.180917005054653,
+        29.046750016277656
+      ],
+      "medianMs": 29.046750016277656
+    },
+    {
+      "id": "expanded-eval-ambiguity-and-public-20",
+      "candidates": [
+        {
+          "start": 19,
+          "end": 32,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8934900164604187
+        }
+      ],
+      "latencyMs": [
+        28.660500014666468,
+        28.501834021881223,
+        28.601416997844353
+      ],
+      "medianMs": 28.601416997844353
+    },
+    {
+      "id": "expanded-eval-mixed-risk-01",
+      "candidates": [
+        {
+          "start": 44,
+          "end": 47,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7065356373786926
+        },
+        {
+          "start": 47,
+          "end": 49,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6771317720413208
+        },
+        {
+          "start": 49,
+          "end": 51,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7992686033248901
+        },
+        {
+          "start": 51,
+          "end": 52,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6296195387840271
+        }
+      ],
+      "latencyMs": [
+        26.196584018180147,
+        26.04633299051784,
+        26.100832998054102
+      ],
+      "medianMs": 26.100832998054102
+    },
+    {
+      "id": "expanded-eval-mixed-risk-02",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6891434788703918
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7956134080886841
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7506515383720398
+        },
+        {
+          "start": 15,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.800007700920105
+        },
+        {
+          "start": 18,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8265222311019897
+        },
+        {
+          "start": 30,
+          "end": 40,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6529779434204102
+        },
+        {
+          "start": 53,
+          "end": 58,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9776049256324768
+        },
+        {
+          "start": 58,
+          "end": 60,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9702475666999817
+        },
+        {
+          "start": 60,
+          "end": 61,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9737407565116882
+        }
+      ],
+      "latencyMs": [
+        29.51725001912564,
+        29.57912502461113,
+        29.324500006623566
+      ],
+      "medianMs": 29.51725001912564
+    },
+    {
+      "id": "expanded-eval-mixed-risk-03",
+      "candidates": [],
+      "latencyMs": [
+        26.3877919933293,
+        25.86558400071226,
+        26.011125009972602
+      ],
+      "medianMs": 26.011125009972602
+    },
+    {
+      "id": "expanded-eval-mixed-risk-04",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5697594285011292
+        },
+        {
+          "start": 12,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5752474069595337
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5779957175254822
+        },
+        {
+          "start": 25,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6126019358634949
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5798531174659729
+        },
+        {
+          "start": 34,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5995859503746033
+        }
+      ],
+      "latencyMs": [
+        28.94958297838457,
+        29.24937501666136,
+        30.265457986388355
+      ],
+      "medianMs": 29.24937501666136
+    },
+    {
+      "id": "expanded-eval-mixed-risk-05",
+      "candidates": [],
+      "latencyMs": [
+        28.925249993335456,
+        29.802167002344504,
+        30.140165996272117
+      ],
+      "medianMs": 29.802167002344504
+    },
+    {
+      "id": "expanded-eval-mixed-risk-06",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.926809549331665
+        }
+      ],
+      "latencyMs": [
+        27.39266600110568,
+        27.049083000747487,
+        27.128040994284675
+      ],
+      "medianMs": 27.128040994284675
+    },
+    {
+      "id": "expanded-eval-mixed-risk-07",
+      "candidates": [],
+      "latencyMs": [
+        27.091083000414073,
+        28.031875001033768,
+        26.76033298484981
+      ],
+      "medianMs": 27.091083000414073
+    },
+    {
+      "id": "expanded-eval-mixed-risk-08",
+      "candidates": [
+        {
+          "start": 5,
+          "end": 6,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.966362714767456
+        },
+        {
+          "start": 6,
+          "end": 21,
+          "type": "PHONE",
+          "rawLabel": "PHONE_NUMBER",
+          "score": 0.8968265056610107
+        },
+        {
+          "start": 38,
+          "end": 42,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9415136575698853
+        },
+        {
+          "start": 42,
+          "end": 43,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8940833210945129
+        }
+      ],
+      "latencyMs": [
+        26.757958985399455,
+        26.59270801814273,
+        26.32712500053458
+      ],
+      "medianMs": 26.59270801814273
+    },
+    {
+      "id": "expanded-eval-mixed-risk-09",
+      "candidates": [],
+      "latencyMs": [
+        26.038915995741263,
+        25.721916987095028,
+        25.76170800602995
+      ],
+      "medianMs": 25.76170800602995
+    },
+    {
+      "id": "expanded-eval-mixed-risk-10",
+      "candidates": [
+        {
+          "start": 5,
+          "end": 6,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6541336178779602
+        },
+        {
+          "start": 6,
+          "end": 9,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7899273037910461
+        },
+        {
+          "start": 9,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7721922397613525
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.6805927753448486
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8106938600540161
+        },
+        {
+          "start": 15,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7012829184532166
+        },
+        {
+          "start": 40,
+          "end": 57,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7648091316223145
+        }
+      ],
+      "latencyMs": [
+        27.317458007019013,
+        26.318499993067235,
+        26.031082990812138
+      ],
+      "medianMs": 26.318499993067235
+    },
+    {
+      "id": "expanded-eval-mixed-risk-11",
+      "candidates": [
+        {
+          "start": 12,
+          "end": 16,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9269243478775024
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9184439778327942
+        },
+        {
+          "start": 17,
+          "end": 19,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8978059887886047
+        },
+        {
+          "start": 19,
+          "end": 20,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9143380522727966
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.8883011341094971
+        },
+        {
+          "start": 32,
+          "end": 38,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.7031657695770264
+        }
+      ],
+      "latencyMs": [
+        26.48666698951274,
+        26.386541983811185,
+        26.691083010518923
+      ],
+      "medianMs": 26.48666698951274
+    },
+    {
+      "id": "expanded-eval-mixed-risk-12",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.5844921469688416
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.6846669316291809
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.4108274579048157
+        },
+        {
+          "start": 22,
+          "end": 38,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.813498318195343
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9275195002555847
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9302018880844116
+        }
+      ],
+      "latencyMs": [
+        26.900417025899515,
+        28.282041021157056,
+        28.914457972859964
+      ],
+      "medianMs": 28.282041021157056
+    },
+    {
+      "id": "expanded-eval-mixed-risk-13",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 14,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.5446675419807434
+        },
+        {
+          "start": 45,
+          "end": 48,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9832239151000977
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9233049750328064
+        }
+      ],
+      "latencyMs": [
+        26.51645799051039,
+        26.33483399404213,
+        26.343791978433728
+      ],
+      "medianMs": 26.343791978433728
+    },
+    {
+      "id": "expanded-eval-mixed-risk-14",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 12,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9787247776985168
+        },
+        {
+          "start": 12,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8532518744468689
+        },
+        {
+          "start": 30,
+          "end": 41,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8438794016838074
+        }
+      ],
+      "latencyMs": [
+        26.133042003493756,
+        25.92779099359177,
+        26.126750017283484
+      ],
+      "medianMs": 26.126750017283484
+    },
+    {
+      "id": "expanded-eval-mixed-risk-15",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8886452913284302
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8587442636489868
+        }
+      ],
+      "latencyMs": [
+        25.68591700401157,
+        26.832790987100452,
+        25.712624978041276
+      ],
+      "medianMs": 25.712624978041276
+    },
+    {
+      "id": "expanded-eval-mixed-risk-16",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9603762626647949
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.951970636844635
+        },
+        {
+          "start": 17,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9339809417724609
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8970388770103455
+        },
+        {
+          "start": 44,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.879425048828125
+        },
+        {
+          "start": 46,
+          "end": 47,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8614221215248108
+        }
+      ],
+      "latencyMs": [
+        26.04891700320877,
+        26.084584009367973,
+        26.110749982763082
+      ],
+      "medianMs": 26.084584009367973
+    },
+    {
+      "id": "expanded-eval-mixed-risk-17",
+      "candidates": [
+        {
+          "start": 19,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.8728424310684204
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9726805090904236
+        },
+        {
+          "start": 41,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9731797575950623
+        },
+        {
+          "start": 43,
+          "end": 55,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5908108353614807
+        }
+      ],
+      "latencyMs": [
+        26.49658400332555,
+        26.459874992724508,
+        26.486458984436467
+      ],
+      "medianMs": 26.486458984436467
+    },
+    {
+      "id": "expanded-eval-mixed-risk-18",
+      "candidates": [
+        {
+          "start": 40,
+          "end": 52,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9249098300933838
+        }
+      ],
+      "latencyMs": [
+        25.735541014000773,
+        26.824750006198883,
+        25.82520799478516
+      ],
+      "medianMs": 25.82520799478516
+    },
+    {
+      "id": "expanded-eval-mixed-risk-19",
+      "candidates": [
+        {
+          "start": 18,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.4237228333950043
+        },
+        {
+          "start": 24,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.537405788898468
+        }
+      ],
+      "latencyMs": [
+        25.994791998527944,
+        25.941125000827014,
+        26.916666014585644
+      ],
+      "medianMs": 25.994791998527944
+    },
+    {
+      "id": "expanded-eval-mixed-risk-20",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 24,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6387991905212402
+        },
+        {
+          "start": 24,
+          "end": 25,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6190402507781982
+        },
+        {
+          "start": 67,
+          "end": 75,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5679206848144531
+        },
+        {
+          "start": 75,
+          "end": 76,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6247615814208984
+        }
+      ],
+      "latencyMs": [
+        54.52908301958814,
+        44.6209590008948,
+        26.5577910176944
+      ],
+      "medianMs": 44.6209590008948
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-01",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 9,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9615183472633362
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9262998104095459
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9576963782310486
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9409362077713013
+        }
+      ],
+      "latencyMs": [
+        29.262333002407104,
+        29.007457982515916,
+        28.885999985504895
+      ],
+      "medianMs": 29.007457982515916
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-02",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6213844418525696
+        }
+      ],
+      "latencyMs": [
+        30.02870798809454,
+        28.69104198180139,
+        28.508458024589345
+      ],
+      "medianMs": 28.69104198180139
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-03",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5763192772865295
+        }
+      ],
+      "latencyMs": [
+        31.299249996664003,
+        29.37241698964499,
+        29.080624983180314
+      ],
+      "medianMs": 29.37241698964499
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-04",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5319063067436218
+        }
+      ],
+      "latencyMs": [
+        28.55366701260209,
+        28.50762498565018,
+        28.42604200122878
+      ],
+      "medianMs": 28.50762498565018
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-05",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5510636568069458
+        }
+      ],
+      "latencyMs": [
+        28.931374981766567,
+        31.619207991752774,
+        29.194041999289766
+      ],
+      "medianMs": 29.194041999289766
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-06",
+      "candidates": [
+        {
+          "start": 6,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5967896580696106
+        }
+      ],
+      "latencyMs": [
+        29.218540992587805,
+        29.10991699900478,
+        29.33449999545701
+      ],
+      "medianMs": 29.218540992587805
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-07",
+      "candidates": [
+        {
+          "start": 24,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7070385813713074
+        },
+        {
+          "start": 32,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.752568781375885
+        }
+      ],
+      "latencyMs": [
+        28.7927919998765,
+        28.691874991636723,
+        28.738292021444067
+      ],
+      "medianMs": 28.738292021444067
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-08",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.44802337884902954
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.4700183868408203
+        }
+      ],
+      "latencyMs": [
+        29.884332994697616,
+        28.653957997448742,
+        28.623082995181903
+      ],
+      "medianMs": 28.653957997448742
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-09",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 19,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6095699071884155
+        }
+      ],
+      "latencyMs": [
+        29.157291020965204,
+        29.0703329956159,
+        28.985084005398676
+      ],
+      "medianMs": 29.0703329956159
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-10",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9515326619148254
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9480915665626526
+        }
+      ],
+      "latencyMs": [
+        28.486291004810482,
+        29.818625014740974,
+        30.798583989962935
+      ],
+      "medianMs": 29.818625014740974
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-11",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 17,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8998549580574036
+        }
+      ],
+      "latencyMs": [
+        39.46145801455714,
+        30.05074997781776,
+        30.160708003677428
+      ],
+      "medianMs": 30.160708003677428
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-12",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 18,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9234330058097839
+        }
+      ],
+      "latencyMs": [
+        30.9966669883579,
+        30.816624988801777,
+        29.245250014355406
+      ],
+      "medianMs": 30.816624988801777
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-13",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.824409008026123
+        }
+      ],
+      "latencyMs": [
+        31.45075001521036,
+        29.482832993380725,
+        29.619834007462487
+      ],
+      "medianMs": 29.619834007462487
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-14",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.4962000250816345
+        }
+      ],
+      "latencyMs": [
+        29.29458301514387,
+        36.003957997309044,
+        36.03729198221117
+      ],
+      "medianMs": 36.003957997309044
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-15",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 5,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5515448451042175
+        }
+      ],
+      "latencyMs": [
+        36.97320798528381,
+        29.093207995174453,
+        26.90450000227429
+      ],
+      "medianMs": 29.093207995174453
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-16",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 1,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8040145039558411
+        },
+        {
+          "start": 1,
+          "end": 3,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6932591795921326
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7642442584037781
+        },
+        {
+          "start": 5,
+          "end": 8,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.738495945930481
+        }
+      ],
+      "latencyMs": [
+        26.44862502347678,
+        26.390459010144696,
+        26.3321659876965
+      ],
+      "medianMs": 26.390459010144696
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-17",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 6,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9669135212898254
+        }
+      ],
+      "latencyMs": [
+        29.00037501240149,
+        28.940958000021055,
+        29.896666994318366
+      ],
+      "medianMs": 29.00037501240149
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-18",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 15,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.97679203748703
+        }
+      ],
+      "latencyMs": [
+        28.67929101921618,
+        28.473750018747523,
+        28.49145801155828
+      ],
+      "medianMs": 28.49145801155828
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-19",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 13,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9912841320037842
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9913861751556396
+        }
+      ],
+      "latencyMs": [
+        28.472208010498434,
+        28.714457992464304,
+        28.348291001748294
+      ],
+      "medianMs": 28.472208010498434
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-20",
+      "candidates": [
+        {
+          "start": 13,
+          "end": 16,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9896903038024902
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "type": "DATE",
+          "rawLabel": "DATE",
+          "score": 0.9905586242675781
+        }
+      ],
+      "latencyMs": [
+        28.667250007856637,
+        29.96695801266469,
+        28.6065420077648
+      ],
+      "medianMs": 28.667250007856637
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-21",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 25,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8682854771614075
+        }
+      ],
+      "latencyMs": [
+        28.565708023961633,
+        28.76566699706018,
+        28.56729199993424
+      ],
+      "medianMs": 28.56729199993424
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-22",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 28,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9296470880508423
+        }
+      ],
+      "latencyMs": [
+        29.06287499354221,
+        29.20925000216812,
+        31.809666979825124
+      ],
+      "medianMs": 29.20925000216812
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-23",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 21,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9823563694953918
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9727864265441895
+        }
+      ],
+      "latencyMs": [
+        29.32862500892952,
+        28.857708995928988,
+        28.864334017271176
+      ],
+      "medianMs": 28.864334017271176
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-24",
+      "candidates": [],
+      "latencyMs": [
+        28.684290999080986,
+        28.82887501618825,
+        28.727791010169312
+      ],
+      "medianMs": 28.727791010169312
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-25",
+      "candidates": [],
+      "latencyMs": [
+        29.037333006272092,
+        30.391749984119087,
+        29.289583006175235
+      ],
+      "medianMs": 29.289583006175235
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-26",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8480010032653809
+        }
+      ],
+      "latencyMs": [
+        29.033166996669024,
+        28.940832999069244,
+        28.826124995248392
+      ],
+      "medianMs": 28.940832999069244
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-27",
+      "candidates": [
+        {
+          "start": 15,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9877448678016663
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9881148338317871
+        }
+      ],
+      "latencyMs": [
+        28.807333001168445,
+        28.571165981702507,
+        28.645375015912578
+      ],
+      "medianMs": 28.645375015912578
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-28",
+      "candidates": [
+        {
+          "start": 17,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8755838871002197
+        }
+      ],
+      "latencyMs": [
+        30.166791984811425,
+        28.710042010061443,
+        28.66733298287727
+      ],
+      "medianMs": 28.710042010061443
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-29",
+      "candidates": [
+        {
+          "start": 7,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6376235485076904
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7030692100524902
+        }
+      ],
+      "latencyMs": [
+        28.66345801157877,
+        28.88804199756123,
+        28.6296249832958
+      ],
+      "medianMs": 28.66345801157877
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-30",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 16,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7561019062995911
+        }
+      ],
+      "latencyMs": [
+        28.68716701050289,
+        68.37608400383033,
+        28.889000008348376
+      ],
+      "medianMs": 28.889000008348376
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-31",
+      "candidates": [
+        {
+          "start": 8,
+          "end": 16,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8937162160873413
+        }
+      ],
+      "latencyMs": [
+        29.008124984102324,
+        30.319792014779523,
+        28.754917002515867
+      ],
+      "medianMs": 29.008124984102324
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-32",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 35,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.514777660369873
+        }
+      ],
+      "latencyMs": [
+        29.147334018489346,
+        30.07358399918303,
+        28.98445798200555
+      ],
+      "medianMs": 29.147334018489346
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-33",
+      "candidates": [
+        {
+          "start": 19,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9456477761268616
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9336482286453247
+        },
+        {
+          "start": 22,
+          "end": 24,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9461790919303894
+        },
+        {
+          "start": 24,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.960574209690094
+        }
+      ],
+      "latencyMs": [
+        25.901083019562066,
+        25.851416983641684,
+        25.769917003344744
+      ],
+      "medianMs": 25.851416983641684
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-34",
+      "candidates": [
+        {
+          "start": 11,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.500184953212738
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.507473349571228
+        },
+        {
+          "start": 22,
+          "end": 37,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.703013002872467
+        }
+      ],
+      "latencyMs": [
+        25.965999986510724,
+        25.865834002615884,
+        25.914750003721565
+      ],
+      "medianMs": 25.914750003721565
+    },
+    {
+      "id": "expanded-dev-relationship-pairs-35",
+      "candidates": [
+        {
+          "start": 29,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7724506855010986
+        }
+      ],
+      "latencyMs": [
+        25.866207986837253,
+        28.196125000249594,
+        26.503375003812835
+      ],
+      "medianMs": 26.503375003812835
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-01",
+      "candidates": [],
+      "latencyMs": [
+        25.907917006406933,
+        26.01854200474918,
+        25.761500000953674
+      ],
+      "medianMs": 25.907917006406933
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-02",
+      "candidates": [
+        {
+          "start": 22,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6199127435684204
+        },
+        {
+          "start": 31,
+          "end": 32,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7029767036437988
+        }
+      ],
+      "latencyMs": [
+        26.121958013391122,
+        26.33666599285789,
+        26.190208009211347
+      ],
+      "medianMs": 26.190208009211347
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-03",
+      "candidates": [
+        {
+          "start": 35,
+          "end": 43,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6327807307243347
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6524865627288818
+        }
+      ],
+      "latencyMs": [
+        30.43191699543968,
+        29.170041001634672,
+        28.7745000096038
+      ],
+      "medianMs": 29.170041001634672
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-04",
+      "candidates": [
+        {
+          "start": 27,
+          "end": 35,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7504327297210693
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.792142927646637
+        }
+      ],
+      "latencyMs": [
+        25.85237499442883,
+        25.6916249927599,
+        25.80187498824671
+      ],
+      "medianMs": 25.80187498824671
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-05",
+      "candidates": [
+        {
+          "start": 39,
+          "end": 41,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5531163811683655
+        },
+        {
+          "start": 41,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6046038866043091
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5871522426605225
+        }
+      ],
+      "latencyMs": [
+        25.817207992076874,
+        25.81537500373088,
+        26.93608298432082
+      ],
+      "medianMs": 25.817207992076874
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-06",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 20,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9012424945831299
+        }
+      ],
+      "latencyMs": [
+        29.02904199436307,
+        28.79799998481758,
+        28.700541995931417
+      ],
+      "medianMs": 28.79799998481758
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-07",
+      "candidates": [
+        {
+          "start": 25,
+          "end": 36,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7438215613365173
+        },
+        {
+          "start": 36,
+          "end": 37,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.5020298957824707
+        }
+      ],
+      "latencyMs": [
+        25.874749990180135,
+        26.004958985140547,
+        25.82525002071634
+      ],
+      "medianMs": 25.874749990180135
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-08",
+      "candidates": [
+        {
+          "start": 31,
+          "end": 42,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8431881070137024
+        }
+      ],
+      "latencyMs": [
+        28.926625003805384,
+        30.33854201203212,
+        28.822209016652778
+      ],
+      "medianMs": 28.926625003805384
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-09",
+      "candidates": [
+        {
+          "start": 41,
+          "end": 42,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.649101734161377
+        },
+        {
+          "start": 42,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6377182006835938
+        },
+        {
+          "start": 44,
+          "end": 46,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6435505747795105
+        },
+        {
+          "start": 46,
+          "end": 49,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5801568031311035
+        },
+        {
+          "start": 49,
+          "end": 50,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.658545196056366
+        }
+      ],
+      "latencyMs": [
+        26.06591599760577,
+        26.1573750176467,
+        26.175625011092052
+      ],
+      "medianMs": 26.1573750176467
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-10",
+      "candidates": [],
+      "latencyMs": [
+        28.486791998147964,
+        28.62008402007632,
+        28.59045800869353
+      ],
+      "medianMs": 28.59045800869353
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-11",
+      "candidates": [
+        {
+          "start": 39,
+          "end": 44,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.927278995513916
+        },
+        {
+          "start": 49,
+          "end": 65,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.809067964553833
+        }
+      ],
+      "latencyMs": [
+        26.969792001182213,
+        25.72487501311116,
+        25.725541985593736
+      ],
+      "medianMs": 25.725541985593736
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-12",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 5,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.962236762046814
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9325389862060547
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9556860327720642
+        },
+        {
+          "start": 9,
+          "end": 12,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9403445720672607
+        }
+      ],
+      "latencyMs": [
+        26.1617079959251,
+        26.500332984142005,
+        26.322416990296915
+      ],
+      "medianMs": 26.322416990296915
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-13",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 6,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7320840358734131
+        }
+      ],
+      "latencyMs": [
+        29.153041017707437,
+        29.10204100771807,
+        29.81000000727363
+      ],
+      "medianMs": 29.153041017707437
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-14",
+      "candidates": [
+        {
+          "start": 4,
+          "end": 15,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.8854196667671204
+        }
+      ],
+      "latencyMs": [
+        25.763292011106387,
+        25.74154199101031,
+        25.875541992718354
+      ],
+      "medianMs": 25.763292011106387
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-15",
+      "candidates": [
+        {
+          "start": 25,
+          "end": 31,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.9565271139144897
+        }
+      ],
+      "latencyMs": [
+        25.881792011205107,
+        25.642167020123452,
+        25.62820800812915
+      ],
+      "medianMs": 25.642167020123452
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-16",
+      "candidates": [
+        {
+          "start": 34,
+          "end": 37,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.9546546936035156
+        },
+        {
+          "start": 37,
+          "end": 38,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.915562093257904
+        }
+      ],
+      "latencyMs": [
+        28.737459011608735,
+        28.729791985824704,
+        29.950333992019296
+      ],
+      "medianMs": 28.737459011608735
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-17",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 18,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5389152765274048
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5396794080734253
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.38088592886924744
+        },
+        {
+          "start": 39,
+          "end": 48,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.5755343437194824
+        },
+        {
+          "start": 49,
+          "end": 51,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6739857792854309
+        },
+        {
+          "start": 51,
+          "end": 54,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6891060471534729
+        },
+        {
+          "start": 54,
+          "end": 58,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7346513271331787
+        },
+        {
+          "start": 59,
+          "end": 60,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.372813880443573
+        },
+        {
+          "start": 60,
+          "end": 61,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.4164356589317322
+        },
+        {
+          "start": 61,
+          "end": 63,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.4740500748157501
+        },
+        {
+          "start": 64,
+          "end": 65,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3392583727836609
+        },
+        {
+          "start": 65,
+          "end": 67,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.3468405306339264
+        }
+      ],
+      "latencyMs": [
+        27.72320801159367,
+        27.547957986826077,
+        27.525125013198704
+      ],
+      "medianMs": 27.547957986826077
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-18",
+      "candidates": [
+        {
+          "start": 32,
+          "end": 33,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.7637400031089783
+        },
+        {
+          "start": 33,
+          "end": 34,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.675800621509552
+        },
+        {
+          "start": 34,
+          "end": 48,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.78507399559021
+        },
+        {
+          "start": 49,
+          "end": 51,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.817747950553894
+        },
+        {
+          "start": 51,
+          "end": 61,
+          "type": "ADDRESS",
+          "rawLabel": "ADDRESS",
+          "score": 0.6881513595581055
+        }
+      ],
+      "latencyMs": [
+        27.430958987679332,
+        27.750167006161064,
+        33.27554202405736
+      ],
+      "medianMs": 27.750167006161064
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-19",
+      "candidates": [],
+      "latencyMs": [
+        31.114540994167328,
+        27.058082981966436,
+        27.087499998742715
+      ],
+      "medianMs": 27.087499998742715
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-20",
+      "candidates": [],
+      "latencyMs": [
+        26.45233299699612,
+        26.320208999095485,
+        26.417125016450882
+      ],
+      "medianMs": 26.417125016450882
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-21",
+      "candidates": [
+        {
+          "start": 18,
+          "end": 36,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.7893738746643066
+        }
+      ],
+      "latencyMs": [
+        25.878333020955324,
+        25.784249999560416,
+        26.92354199825786
+      ],
+      "medianMs": 25.878333020955324
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-22",
+      "candidates": [
+        {
+          "start": 16,
+          "end": 27,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.8608807921409607
+        }
+      ],
+      "latencyMs": [
+        29.319291992578655,
+        28.818124992540106,
+        28.761333000147715
+      ],
+      "medianMs": 28.818124992540106
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-23",
+      "candidates": [
+        {
+          "start": 9,
+          "end": 11,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.7559559345245361
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "type": "PERSON",
+          "rawLabel": "PERSON",
+          "score": 0.3741284906864166
+        }
+      ],
+      "latencyMs": [
+        29.047666990663856,
+        28.93012500135228,
+        28.78212500945665
+      ],
+      "medianMs": 28.93012500135228
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-24",
+      "candidates": [
+        {
+          "start": 0,
+          "end": 3,
+          "type": "ADDRESS",
+          "rawLabel": "LOCATION",
+          "score": 0.6002196073532104
+        }
+      ],
+      "latencyMs": [
+        28.802750020986423,
+        30.525625013979152,
+        28.795416990760714
+      ],
+      "medianMs": 28.802750020986423
+    },
+    {
+      "id": "expanded-eval-relationship-narratives-25",
+      "candidates": [],
+      "latencyMs": [
+        26.62300001247786,
+        25.934041012078524,
+        25.802458985708654
+      ],
+      "medianMs": 25.934041012078524
+    }
+  ]
+}

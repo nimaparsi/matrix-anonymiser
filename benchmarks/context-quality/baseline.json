@@ -1,0 +1,1787 @@
+{
+  "documentLatency": [
+    {
+      "chars": 10000,
+      "p50Ms": 65.21354100000002,
+      "maxOfFiveMs": 69.82458299999999,
+      "note": "Repeated synthetic text, performance only; not an accuracy evaluation or p95 estimate"
+    },
+    {
+      "chars": 50000,
+      "p50Ms": 1421.7499169999999,
+      "maxOfFiveMs": 1477.148792,
+      "note": "Repeated synthetic text, performance only; not an accuracy evaluation or p95 estimate"
+    }
+  ],
+  "date": "2026-09-12T06:08:51.713Z",
+  "commit": "477977559e82c2ab70a0198760552bf473c9edff",
+  "scope": "Synthetic local engine evaluation; no API calls or model inference. Proposed contextual ORG policy scored separately.",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1"
+  },
+  "resource": {
+    "moduleImportMs": 4.268083999999998,
+    "warmP50Ms": 0.11874999999999147,
+    "warmP95Ms": 0.27224999999999966,
+    "rssBytes": 138297344,
+    "peakRssKiB": 135072,
+    "modelDownloadBytes": 0
+  },
+  "summary": {
+    "expected": 23,
+    "predicted": 28,
+    "exact": 22,
+    "covered": 22,
+    "falsePositives": 6,
+    "keepSpans": 26,
+    "keepHits": 6,
+    "safeChars": 888,
+    "changedSafeChars": 56,
+    "piiCoverageRecall": 0.9565,
+    "typedExactRecall": 0.9565,
+    "typedExactPrecision": 0.7857,
+    "keepSpanFalsePositiveRate": 0.2308,
+    "nonSensitiveCharacterPreservation": 0.9369
+  },
+  "common": {
+    "expected": 17,
+    "predicted": 21,
+    "exact": 16,
+    "covered": 16,
+    "falsePositives": 5,
+    "keepSpans": 22,
+    "keepHits": 5,
+    "safeChars": 668,
+    "changedSafeChars": 44,
+    "piiCoverageRecall": 0.9412,
+    "typedExactRecall": 0.9412,
+    "typedExactPrecision": 0.7619,
+    "keepSpanFalsePositiveRate": 0.2273,
+    "nonSensitiveCharacterPreservation": 0.9341
+  },
+  "contextualOrg": {
+    "expected": 3,
+    "predicted": 4,
+    "exact": 3,
+    "covered": 3,
+    "falsePositives": 1,
+    "keepSpans": 4,
+    "keepHits": 1,
+    "safeChars": 190,
+    "changedSafeChars": 12,
+    "piiCoverageRecall": 1,
+    "typedExactRecall": 1,
+    "typedExactPrecision": 0.75,
+    "keepSpanFalsePositiveRate": 0.25,
+    "nonSensitiveCharacterPreservation": 0.9368
+  },
+  "strictOrg": {
+    "expected": 3,
+    "predicted": 3,
+    "exact": 3,
+    "covered": 3,
+    "falsePositives": 0,
+    "keepSpans": 0,
+    "keepHits": 0,
+    "safeChars": 30,
+    "changedSafeChars": 0,
+    "piiCoverageRecall": 1,
+    "typedExactRecall": 1,
+    "typedExactPrecision": 1,
+    "keepSpanFalsePositiveRate": null,
+    "nonSensitiveCharacterPreservation": 1
+  },
+  "rows": [
+    {
+      "id": "person-alone",
+      "policy": "common",
+      "text": "John Smith",
+      "output": "[Person 1]",
+      "expected": [
+        {
+          "start": 0,
+          "end": 10,
+          "type": "PERSON",
+          "text": "John Smith"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        }
+      ],
+      "firstMs": 19.857957999999996,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 0,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "person-prose",
+      "policy": "common",
+      "text": "Please ask John Smith to review the contract.",
+      "output": "Please ask [Person 1] to review the contract.",
+      "expected": [
+        {
+          "start": 11,
+          "end": 21,
+          "type": "PERSON",
+          "text": "John Smith"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 21,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 11,
+            "end": 21
+          },
+          "length": 10
+        }
+      ],
+      "firstMs": 0.23766600000000437,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 35,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "email",
+      "policy": "common",
+      "text": "Contact john@example.com for the revised draft.",
+      "output": "Contact [Email 1] for the revised draft.",
+      "expected": [
+        {
+          "start": 8,
+          "end": 24,
+          "type": "EMAIL",
+          "text": "john@example.com"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 8,
+          "end": 24,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 8,
+            "end": 24
+          },
+          "length": 16
+        }
+      ],
+      "firstMs": 0.6694159999999982,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 31,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "phone",
+      "policy": "common",
+      "text": "Call +44 7700 900123 for an update.",
+      "output": "Call [Phone 1] for an update.",
+      "expected": [
+        {
+          "start": 5,
+          "end": 20,
+          "type": "PHONE",
+          "text": "+44 7700 900123"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PHONE",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal phone matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "phone is normally unnecessary for AI prompt sharing",
+          "start": 5,
+          "end": 20,
+          "replacement": "[Phone 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 5,
+            "end": 20
+          },
+          "length": 15
+        }
+      ],
+      "firstMs": 0.9172500000000099,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 20,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Czechia",
+      "policy": "common",
+      "text": "Czechia",
+      "output": "Czechia",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 7,
+          "type": "KEEP",
+          "text": "Czechia"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.13220900000000313,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 7,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Slovakia",
+      "policy": "common",
+      "text": "Slovakia",
+      "output": "Slovakia",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 8,
+          "type": "KEEP",
+          "text": "Slovakia"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.12537499999999113,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 8,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Isle of Man",
+      "policy": "common",
+      "text": "Isle of Man",
+      "output": "Isle of [Organisation 1]",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 11,
+          "type": "KEEP",
+          "text": "Isle of Man"
+        }
+      ],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 8,
+          "end": 11,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.86,
+          "span": {
+            "start": 8,
+            "end": 11
+          },
+          "length": 3
+        }
+      ],
+      "firstMs": 0.30854200000000276,
+      "metrics": {
+        "expected": 0,
+        "predicted": 1,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 1,
+        "keepSpans": 1,
+        "keepHits": 1,
+        "safeChars": 11,
+        "changedSafeChars": 3
+      }
+    },
+    {
+      "id": "standalone-Accessibility",
+      "policy": "common",
+      "text": "Accessibility",
+      "output": "Accessibility",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 13,
+          "type": "KEEP",
+          "text": "Accessibility"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.2351250000000107,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 13,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Summary",
+      "policy": "common",
+      "text": "Summary",
+      "output": "Summary",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 7,
+          "type": "KEEP",
+          "text": "Summary"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.11129200000000594,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 7,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Data",
+      "policy": "common",
+      "text": "Data",
+      "output": "Data",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 4,
+          "type": "KEEP",
+          "text": "Data"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.1057090000000045,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 4,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Controls",
+      "policy": "common",
+      "text": "Controls",
+      "output": "Controls",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 8,
+          "type": "KEEP",
+          "text": "Controls"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.1070840000000004,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 8,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "standalone-Web Content Accessibility Guidelines",
+      "policy": "common",
+      "text": "Web Content Accessibility Guidelines",
+      "output": "Web Content Accessibility Guidelines",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 36,
+          "type": "KEEP",
+          "text": "Web Content Accessibility Guidelines"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.19191700000000367,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 36,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "countries-prose",
+      "policy": "common",
+      "text": "Services are available in Czechia and Slovakia.",
+      "output": "Services are available in [Location 1] and Slovakia.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 26,
+          "end": 33,
+          "type": "KEEP",
+          "text": "Czechia"
+        },
+        {
+          "start": 38,
+          "end": 46,
+          "type": "KEEP",
+          "text": "Slovakia"
+        }
+      ],
+      "detections": [
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 26,
+          "end": 33,
+          "replacement": "[Location 1]",
+          "confidence": 0.69,
+          "span": {
+            "start": 26,
+            "end": 33
+          },
+          "length": 7
+        }
+      ],
+      "firstMs": 0.39237500000000125,
+      "metrics": {
+        "expected": 0,
+        "predicted": 1,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 1,
+        "keepSpans": 2,
+        "keepHits": 1,
+        "safeChars": 47,
+        "changedSafeChars": 7
+      }
+    },
+    {
+      "id": "island-law",
+      "policy": "common",
+      "text": "This agreement applies in the Isle of Man.",
+      "output": "This agreement applies in the Isle of [Organisation 1].",
+      "expected": [],
+      "keep": [
+        {
+          "start": 30,
+          "end": 41,
+          "type": "KEEP",
+          "text": "Isle of Man"
+        }
+      ],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 38,
+          "end": 41,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.86,
+          "span": {
+            "start": 38,
+            "end": 41
+          },
+          "length": 3
+        }
+      ],
+      "firstMs": 0.1340409999999963,
+      "metrics": {
+        "expected": 0,
+        "predicted": 1,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 1,
+        "keepSpans": 1,
+        "keepHits": 1,
+        "safeChars": 42,
+        "changedSafeChars": 3
+      }
+    },
+    {
+      "id": "standard-prose",
+      "policy": "common",
+      "text": "The Web Content Accessibility Guidelines apply.",
+      "output": "The Web Content [Person 1] apply.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 4,
+          "end": 40,
+          "type": "KEEP",
+          "text": "Web Content Accessibility Guidelines"
+        }
+      ],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 16,
+          "end": 40,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 16,
+            "end": 40
+          },
+          "length": 24
+        }
+      ],
+      "firstMs": 0.19841699999999207,
+      "metrics": {
+        "expected": 0,
+        "predicted": 1,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 1,
+        "keepSpans": 1,
+        "keepHits": 1,
+        "safeChars": 47,
+        "changedSafeChars": 24
+      }
+    },
+    {
+      "id": "headings",
+      "policy": "common",
+      "text": "Accessibility\nSummary\nData\nControls",
+      "output": "Accessibility\nSummary\nData\nControls",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 13,
+          "type": "KEEP",
+          "text": "Accessibility"
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "type": "KEEP",
+          "text": "Summary"
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "type": "KEEP",
+          "text": "Data"
+        },
+        {
+          "start": 27,
+          "end": 35,
+          "type": "KEEP",
+          "text": "Controls"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.11004099999999539,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 4,
+        "keepHits": 0,
+        "safeChars": 35,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "definitions",
+      "policy": "common",
+      "text": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+      "output": "Accessibility means inclusive access. Summary means the overview. Data means information. Controls means safeguards.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 13,
+          "type": "KEEP",
+          "text": "Accessibility"
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "type": "KEEP",
+          "text": "Summary"
+        },
+        {
+          "start": 66,
+          "end": 70,
+          "type": "KEEP",
+          "text": "Data"
+        },
+        {
+          "start": 90,
+          "end": 98,
+          "type": "KEEP",
+          "text": "Controls"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.13799999999999102,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 4,
+        "keepHits": 0,
+        "safeChars": 116,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "contract-mixed",
+      "policy": "common",
+      "text": "John Smith reviewed the Web Content Accessibility Guidelines for services in Czechia. Email john@example.com.",
+      "output": "[Person 1] reviewed the Web Content Accessibility Guidelines for services in [Location 1]. Email [Email 1].",
+      "expected": [
+        {
+          "start": 0,
+          "end": 10,
+          "type": "PERSON",
+          "text": "John Smith"
+        },
+        {
+          "start": 92,
+          "end": 108,
+          "type": "EMAIL",
+          "text": "john@example.com"
+        }
+      ],
+      "keep": [
+        {
+          "start": 24,
+          "end": 60,
+          "type": "KEEP",
+          "text": "Web Content Accessibility Guidelines"
+        },
+        {
+          "start": 77,
+          "end": 84,
+          "type": "KEEP",
+          "text": "Czechia"
+        }
+      ],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 10,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 10
+          },
+          "length": 10
+        },
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 77,
+          "end": 84,
+          "replacement": "[Location 1]",
+          "confidence": 0.69,
+          "span": {
+            "start": 77,
+            "end": 84
+          },
+          "length": 7
+        },
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 92,
+          "end": 108,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 92,
+            "end": 108
+          },
+          "length": 16
+        }
+      ],
+      "firstMs": 0.6503749999999968,
+      "metrics": {
+        "expected": 2,
+        "predicted": 3,
+        "exact": 2,
+        "covered": 2,
+        "falsePositives": 1,
+        "keepSpans": 2,
+        "keepHits": 1,
+        "safeChars": 83,
+        "changedSafeChars": 7
+      }
+    },
+    {
+      "id": "country-person-ambiguous",
+      "policy": "common",
+      "text": "The account holder is Jordan.",
+      "output": "The account holder is Jordan.",
+      "expected": [
+        {
+          "start": 22,
+          "end": 28,
+          "type": "PERSON",
+          "text": "Jordan"
+        }
+      ],
+      "keep": [],
+      "detections": [],
+      "firstMs": 0.11758300000001043,
+      "metrics": {
+        "expected": 1,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 23,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "month-person",
+      "policy": "common",
+      "text": "Patient: May Lee",
+      "output": "Patient: [Person 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 16,
+          "type": "PERSON",
+          "text": "May Lee"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 16,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 16
+          },
+          "length": 7
+        }
+      ],
+      "firstMs": 1.4052920000000029,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "surname-country",
+      "policy": "common",
+      "text": "Contact: John Slovakia",
+      "output": "Contact: [Person 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 22,
+          "type": "PERSON",
+          "text": "John Slovakia"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 22,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 22
+          },
+          "length": 13
+        }
+      ],
+      "firstMs": 0.17704100000000267,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "surname-heading",
+      "policy": "common",
+      "text": "Signatory: Alice Summary",
+      "output": "Signatory: [Person 1]",
+      "expected": [
+        {
+          "start": 11,
+          "end": 24,
+          "type": "PERSON",
+          "text": "Alice Summary"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 24,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 11,
+            "end": 24
+          },
+          "length": 13
+        }
+      ],
+      "firstMs": 0.13237499999999613,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 11,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "initials",
+      "policy": "common",
+      "text": "Signatory: J. Smith",
+      "output": "Signatory: [Person 1]",
+      "expected": [
+        {
+          "start": 11,
+          "end": 19,
+          "type": "PERSON",
+          "text": "J. Smith"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 11,
+          "end": 19,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 11,
+            "end": 19
+          },
+          "length": 8
+        }
+      ],
+      "firstMs": 0.15712499999999352,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 11,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "non-ascii",
+      "policy": "common",
+      "text": "Contact: José García",
+      "output": "Contact: [Person 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 20,
+          "type": "PERSON",
+          "text": "José García"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 20,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 20
+          },
+          "length": 11
+        }
+      ],
+      "firstMs": 0.45383300000000304,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "apostrophe",
+      "policy": "common",
+      "text": "Contact: Sarah O'Connor",
+      "output": "Contact: [Person 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 23,
+          "type": "PERSON",
+          "text": "Sarah O'Connor"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 23,
+          "replacement": "[Person 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 23
+          },
+          "length": 14
+        }
+      ],
+      "firstMs": 0.14333299999999838,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "unicode-offset",
+      "policy": "common",
+      "text": "📄 Email john@example.com; John Smith signed.",
+      "output": "📄 Email [Email 1]; [Person 1] signed.",
+      "expected": [
+        {
+          "start": 9,
+          "end": 25,
+          "type": "EMAIL",
+          "text": "john@example.com"
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "type": "PERSON",
+          "text": "John Smith"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "EMAIL",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "pattern",
+          "transformation": "token_replacement",
+          "reason": "personal email matched by pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "email is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 25,
+          "replacement": "[Email 1]",
+          "confidence": 0.99,
+          "span": {
+            "start": 9,
+            "end": 25
+          },
+          "length": 16
+        },
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 27,
+          "end": 37,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 27,
+            "end": 37
+          },
+          "length": 10
+        }
+      ],
+      "firstMs": 15.882458,
+      "metrics": {
+        "expected": 2,
+        "predicted": 2,
+        "exact": 2,
+        "covered": 2,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 19,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "fake-password",
+      "policy": "common",
+      "text": "password=ExampleOnly_42!",
+      "output": "password=[API Key 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 24,
+          "type": "API_KEY",
+          "text": "ExampleOnly_42!"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "API_KEY",
+          "category": "secret",
+          "sensitivity": "critical",
+          "source": "secret-pattern",
+          "transformation": "token_replacement",
+          "reason": "secret api_key matched by secret-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "api_key is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 24,
+          "replacement": "[API Key 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 24
+          },
+          "length": 15
+        }
+      ],
+      "firstMs": 0.8199170000000038,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "private-address",
+      "policy": "common",
+      "text": "Address: 17 Bishopsgate, London EC2N 3AR",
+      "output": "Address: [Location 1]",
+      "expected": [
+        {
+          "start": 9,
+          "end": 40,
+          "type": "ADDRESS",
+          "text": "17 Bishopsgate, London EC2N 3AR"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ADDRESS",
+          "category": "personal",
+          "sensitivity": "high",
+          "source": "context-pattern",
+          "transformation": "token_replacement",
+          "reason": "personal address matched by context-pattern",
+          "recommended_action": "replace",
+          "disclosure_reason": "address is normally unnecessary for AI prompt sharing",
+          "start": 9,
+          "end": 40,
+          "replacement": "[Location 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 9,
+            "end": 40
+          },
+          "length": 31
+        }
+      ],
+      "firstMs": 1.6312500000000085,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 9,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "public-Revolut",
+      "policy": "contextual-org",
+      "text": "We use Revolut for messaging and payments.",
+      "output": "We use Revolut for messaging and payments.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 7,
+          "end": 14,
+          "type": "KEEP",
+          "text": "Revolut"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.15758300000001668,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 42,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "private-Revolut",
+      "policy": "contextual-org",
+      "text": "Employer: Revolut",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 17,
+          "type": "ORG",
+          "text": "Revolut"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 17,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 17
+          },
+          "length": 7
+        }
+      ],
+      "firstMs": 0.18712500000000887,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "strict-Revolut",
+      "policy": "strict-org",
+      "text": "Employer: Revolut",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 17,
+          "type": "ORG",
+          "text": "Revolut"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 17,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 17
+          },
+          "length": 7
+        }
+      ],
+      "firstMs": 0.10499999999998977,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "public-Vodafone",
+      "policy": "contextual-org",
+      "text": "We use Vodafone for messaging and payments.",
+      "output": "We use Vodafone for messaging and payments.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 7,
+          "end": 15,
+          "type": "KEEP",
+          "text": "Vodafone"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.11737499999998136,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 43,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "private-Vodafone",
+      "policy": "contextual-org",
+      "text": "Employer: Vodafone",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 18,
+          "type": "ORG",
+          "text": "Vodafone"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "firstMs": 0.116375000000005,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "strict-Vodafone",
+      "policy": "strict-org",
+      "text": "Employer: Vodafone",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 18,
+          "type": "ORG",
+          "text": "Vodafone"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "firstMs": 0.11762499999997544,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "public-WhatsApp",
+      "policy": "contextual-org",
+      "text": "We use WhatsApp for messaging and payments.",
+      "output": "We use WhatsApp for messaging and payments.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 7,
+          "end": 15,
+          "type": "KEEP",
+          "text": "WhatsApp"
+        }
+      ],
+      "detections": [],
+      "firstMs": 0.11308300000001736,
+      "metrics": {
+        "expected": 0,
+        "predicted": 0,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 0,
+        "keepSpans": 1,
+        "keepHits": 0,
+        "safeChars": 43,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "private-WhatsApp",
+      "policy": "contextual-org",
+      "text": "Employer: WhatsApp",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 18,
+          "type": "ORG",
+          "text": "WhatsApp"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "firstMs": 0.1059579999999869,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "strict-WhatsApp",
+      "policy": "strict-org",
+      "text": "Employer: WhatsApp",
+      "output": "Employer: [Organisation 1]",
+      "expected": [
+        {
+          "start": 10,
+          "end": 18,
+          "type": "ORG",
+          "text": "WhatsApp"
+        }
+      ],
+      "keep": [],
+      "detections": [
+        {
+          "type": "ORG",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal org matched by context-heuristic",
+          "recommended_action": "replace_when_sensitive",
+          "disclosure_reason": "org may be useful context but can identify a person, account, or transaction",
+          "start": 10,
+          "end": 18,
+          "replacement": "[Organisation 1]",
+          "confidence": 0.995,
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "length": 8
+        }
+      ],
+      "firstMs": 0.09825000000000728,
+      "metrics": {
+        "expected": 1,
+        "predicted": 1,
+        "exact": 1,
+        "covered": 1,
+        "falsePositives": 0,
+        "keepSpans": 0,
+        "keepHits": 0,
+        "safeChars": 10,
+        "changedSafeChars": 0
+      }
+    },
+    {
+      "id": "public-app-imperative",
+      "policy": "contextual-org",
+      "text": "Use WhatsApp to contact support.",
+      "output": "[Person 1] to contact support.",
+      "expected": [],
+      "keep": [
+        {
+          "start": 0,
+          "end": 12,
+          "type": "KEEP",
+          "text": "Use WhatsApp"
+        }
+      ],
+      "detections": [
+        {
+          "type": "PERSON",
+          "category": "personal",
+          "sensitivity": "medium",
+          "source": "context-heuristic",
+          "transformation": "token_replacement",
+          "reason": "personal person matched by context-heuristic",
+          "recommended_action": "replace",
+          "disclosure_reason": "person is normally unnecessary for AI prompt sharing",
+          "start": 0,
+          "end": 12,
+          "replacement": "[Person 1]",
+          "confidence": 0.8,
+          "span": {
+            "start": 0,
+            "end": 12
+          },
+          "length": 12
+        }
+      ],
+      "firstMs": 0.17358300000000781,
+      "metrics": {
+        "expected": 0,
+        "predicted": 1,
+        "exact": 0,
+        "covered": 0,
+        "falsePositives": 1,
+        "keepSpans": 1,
+        "keepHits": 1,
+        "safeChars": 32,
+        "changedSafeChars": 12
+      }
+    }
+  ]
+}

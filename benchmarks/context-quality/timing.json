@@ -1,0 +1,17 @@
+{
+  "cpu": "Apple M1",
+  "node": "v24.19.0",
+  "scope": "Warm in-process 280-case synthetic corpus; ten repeats, alternating order; not API latency or cold start",
+  "modes": {
+    "production": {
+      "samples": 2800,
+      "p50Ms": 0.10687499999994543,
+      "p95Ms": 0.1542499999999336
+    },
+    "deterministic": {
+      "samples": 2800,
+      "p50Ms": 0.11712499999998727,
+      "p95Ms": 0.16820799999993596
+    }
+  }
+}
