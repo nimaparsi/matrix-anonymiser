@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+function openAnalyticsPreferences() {
+  window.dispatchEvent(new Event('analytics-preferences'))
+}
 </script>
 
 <template>
@@ -15,6 +18,7 @@ import { RouterLink } from 'vue-router'
         <RouterLink to="/security">Security</RouterLink>
         <RouterLink to="/privacy">Privacy policy</RouterLink>
         <RouterLink to="/contact">Contact</RouterLink>
+        <button type="button" @click="openAnalyticsPreferences">Analytics preferences</button>
         <RouterLink to="/use-cases/anonymise-text-before-chatgpt">AI prompt anonymiser</RouterLink>
         <RouterLink to="/use-cases/pii-redaction-tool">PII redaction tool</RouterLink>
       </nav>
@@ -64,7 +68,8 @@ import { RouterLink } from 'vue-router'
     flex-wrap: wrap;
     gap: 1rem;
 
-    a {
+    button { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; min-height: 44px; }
+    a, button {
       text-decoration: none;
       color: var(--text-2);
       font-size: 0.78rem;

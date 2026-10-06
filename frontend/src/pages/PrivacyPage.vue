@@ -142,6 +142,13 @@ const rights = [
       </div>
     </section>
 
+    <section id="website-analytics" class="privacy-page__lifecycle">
+      <h2>Optional website analytics</h2>
+      <p>With your permission, we load Google Analytics on public information pages to measure visits. It is not loaded on the sanitiser or contact form, or on URLs containing query strings or fragments. Our page-view events exclude uploaded files, source text, sanitised results and contact messages.</p>
+      <p>Google receives technical connection information when its tag loads and may set analytics cookies. Advertising storage, advertising personalisation and Google signals are disabled in our tag configuration. We remember your choice in this browser for up to 180 days. Rejecting analytics does not affect the tool. Change or withdraw your choice using Analytics preferences in the footer; withdrawing also reloads the page to unload the tag.</p>
+      <p><a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a></p>
+    </section>
+
     <section class="privacy-page__lifecycle">
       <header>
         <h2>Secure Data Lifecycle</h2>

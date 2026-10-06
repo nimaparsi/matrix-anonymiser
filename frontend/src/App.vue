@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router'
 import SiteHeader from './components/layout/SiteHeader.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
+import AnalyticsConsent from './components/layout/AnalyticsConsent.vue'
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import SiteFooter from './components/layout/SiteFooter.vue'
       <RouterView />
     </div>
     <SiteFooter />
+    <AnalyticsConsent />
   </div>
 </template>
 
