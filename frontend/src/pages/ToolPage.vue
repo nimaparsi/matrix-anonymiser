@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { type DetectorKey, type TokenType, DETECTOR_TO_BACKEND_ENTITY, BACKEND_LABEL_TO_UI, normalizeBackendLabel, canonicalizeBackendTokens } from '../lib/toolTokens'
+import { RouterLink, useRoute } from 'vue-router'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import {
   PhCheckCircle,
@@ -11,34 +12,10 @@ import {
   PhSparkle,
   PhUploadSimple,
 } from '@phosphor-icons/vue'
+import GuideLinks from '../components/GuideLinks.vue'
+import guides from '../lib/workflowExamples.json'
 import { assemblePdfText } from '../lib/pdfText'
 const uploadWarning = ref('')
-
-type DetectorKey =
-  | 'person'
-  | 'organisation'
-  | 'email'
-  | 'phone'
-  | 'date'
-  | 'address'
-  | 'ip'
-  | 'secret'
-  | 'id'
-  | 'invoice'
-  | 'username'
-
-type TokenType =
-  | 'Person'
-  | 'Organisation'
-  | 'Email'
-  | 'Phone'
-  | 'Date'
-  | 'Address'
-  | 'IP'
-  | 'Secret'
-  | 'ID'
-  | 'Invoice'
-  | 'Username'
 
 type MinimumDisclosureSummary = {
   task_context: string
@@ -109,6 +86,7 @@ function splitOutputByTokens(output: string): Array<{ text: string; tokenType?: 
 }
 
 
+const route = useRoute()
 const inputText = ref('')
 const outputText = ref('')
 const inputRef = ref<HTMLTextAreaElement | null>(null)
@@ -396,48 +374,6 @@ const detectorOptions: Array<{ key: DetectorKey; label: string; hint: string }> 
 
 const essentialDetectorKeys: DetectorKey[] = ['person', 'email', 'phone', 'address', 'id', 'secret']
 
-const DETECTOR_TO_BACKEND_ENTITY: Record<DetectorKey, string[]> = {
-  person: ['PERSON'],
-  organisation: ['ORG'],
-  email: ['EMAIL'],
-  phone: ['PHONE'],
-  date: ['DATE'],
-  address: ['ADDRESS'],
-  ip: ['IP_ADDRESS'],
-  secret: ['API_KEY', 'PRIVATE_KEY', 'CREDIT_CARD', 'BANK_ACCOUNT', 'CRYPTO_WALLET'],
-  id: ['GOVERNMENT_ID', 'COMPANY_REGISTRATION_NUMBER', 'EMPLOYEE_ID'],
-  invoice: ['INVOICE_NUMBER', 'BOOKING_REFERENCE', 'TICKET_REFERENCE', 'ORDER_ID', 'TRANSACTION_ID'],
-  username: ['USERNAME'],
-}
-
-const BACKEND_LABEL_TO_UI: Record<string, TokenType> = {
-  PERSON: 'Person',
-  ORGANISATION: 'Organisation',
-  ORGANIZATION: 'Organisation',
-  ORG: 'Organisation',
-  EMAIL: 'Email',
-  PHONE: 'Phone',
-  ADDRESS: 'Address',
-  LOCATION: 'Address',
-  DATE: 'Date',
-  IP: 'IP',
-  IP_ADDRESS: 'IP',
-  API_KEY: 'Secret',
-  PRIVATE_KEY: 'Secret',
-  CREDIT_CARD: 'Secret',
-  BANK_ACCOUNT: 'Secret',
-  CRYPTO_WALLET: 'Secret',
-  GOVERNMENT_ID: 'ID',
-  COMPANY_REGISTRATION_NUMBER: 'ID',
-  EMPLOYEE_ID: 'ID',
-  INVOICE_NUMBER: 'Invoice',
-  ORDER_ID: 'Invoice',
-  BOOKING_REFERENCE: 'Invoice',
-  TICKET_REFERENCE: 'Invoice',
-  TRANSACTION_ID: 'Invoice',
-  USERNAME: 'Username',
-}
-
 const activeDetectors = computed<Record<DetectorKey, boolean>>(() => {
   if (mode.value === 'automatic') {
     return defaultDetectorState()
@@ -471,7 +407,9 @@ const signature = computed(
 const hasInput = computed(() => inputText.value.trim().length > 0)
 const hasOutput = computed(() => outputText.value.trim().length > 0)
 const needsSanitise = computed(() => hasInput.value && signature.value !== lastSignature.value)
-const hasStaleOutput = computed(() => hasOutput.value && needsSanitise.value)
+const hasStaleOutput = computed(() => hasOutput.value && signature.value !== lastSignature.value)
+const canUseOutput = computed(() => hasOutput.value && !hasStaleOutput.value && !isProcessing.value && !isUploading.value)
+const sampleTexts = new Set([...TOOL_EXAMPLES.map(item => item.text), ...Object.values(guides).map(item => item.input)])
 const redactionCount = computed(() => result.value?.total ?? 0)
 const enabledDetectorCount = computed(
   () => Object.values(detectorState.value).filter(Boolean).length,
@@ -495,7 +433,7 @@ const detectedSummary = computed(() => {
 
 const ctaLabel = computed(() => {
   if (isProcessing.value) return 'Sanitising...'
-  if (!hasInput.value) return 'Paste text to sanitise'
+  if (!hasInput.value) return 'Sanitise'
   if (!needsSanitise.value) return 'Sanitised'
   return 'Sanitise now'
 })
@@ -524,26 +462,34 @@ function scrollToOutputOnMobile() {
   })
 }
 
-function clearAll() {
-  inputText.value = ''
+function resetOutput() {
   outputText.value = ''
   result.value = null
   statusText.value = ''
   copyLabel.value = 'Copy result'
-  uploadLabel.value = 'Upload .txt or .pdf'
   lastSignature.value = ''
+}
+
+function clearAll() {
+  resetOutput()
+  inputText.value = ''
+  taskContext.value = 'ai_prompt'
+  taskDescription.value = ''
+  uploadWarning.value = ''
+  uploadLabel.value = 'Upload .txt or .pdf'
   setInputFocus()
 }
 
-function applyExample(autoSanitise = true) {
+function applyExample() {
+  resetOutput()
+  uploadLabel.value = 'Fictional example'
+  uploadWarning.value = ''
   exampleCursor = (exampleCursor + 1) % TOOL_EXAMPLES.length
   const example = TOOL_EXAMPLES[exampleCursor]
   inputText.value = example.text
   taskContext.value = example.context
   taskDescription.value = example.task
-  if (autoSanitise) {
-    void runSanitise()
-  }
+  void runSanitise()
   setInputFocus()
 }
 
@@ -650,13 +596,16 @@ async function onFileSelected(event: Event) {
       throw new Error('No readable text found')
     }
 
+    resetOutput()
+    taskContext.value = 'ai_prompt'
+    taskDescription.value = ''
     inputText.value = extracted
     uploadLabel.value = `Loaded ${file.name}`
     statusText.value = `Loaded ${file.name}`
     if (isPdf(file)) {
       uploadWarning.value = [uploadWarning.value, 'Review the extracted text before sanitising. PDF spacing and reading order can vary; the original PDF is not modified.'].filter(Boolean).join(' ')
     } else {
-      await runSanitise()
+      uploadWarning.value = 'File loaded in your browser. Review the text before sending it for sanitisation.'
     }
     if (!isMobileViewport()) {
       setInputFocus()
@@ -667,29 +616,6 @@ async function onFileSelected(event: Event) {
   } finally {
     isUploading.value = false
   }
-}
-
-function normalizeBackendLabel(rawLabel: string) {
-  return String(rawLabel || '')
-    .trim()
-    .replace(/\s+/g, ' ')
-    .replace(/[_-]+/g, '_')
-    .toUpperCase()
-}
-
-function canonicalizeBackendTokens(value: string) {
-  if (!value) return ''
-
-  const convertedUnderscore = value.replace(/\[([A-Z_]+)_(\d+)\]/g, (full, rawLabel: string, index: string) => {
-    const mapped = BACKEND_LABEL_TO_UI[normalizeBackendLabel(rawLabel)]
-    return mapped ? `[${mapped} ${index}]` : full
-  })
-
-  return convertedUnderscore.replace(/\[([A-Za-z][A-Za-z _-]+)\s+(\d+)\]/g, (full, rawLabel: string, index: string) => {
-    const normalized = normalizeBackendLabel(rawLabel)
-    const mapped = BACKEND_LABEL_TO_UI[normalized] || BACKEND_LABEL_TO_UI[normalized.replace(/\s+/g, '_')]
-    return mapped ? `[${mapped} ${index}]` : full
-  })
 }
 
 function zeroCounts(): Record<TokenType, number> {
@@ -794,6 +720,7 @@ async function anonymiseViaApi(
     body: JSON.stringify({
       text,
       entity_types,
+      source: sampleTexts.has(text) ? 'web-example' : 'web-tool',
       tag_style: 'standard',
       reverse_pronouns: reversePronouns,
       reversePronouns: reversePronouns,
@@ -841,14 +768,14 @@ async function anonymiseViaApi(
 }
 
 async function runSanitise() {
-  if (!hasInput.value) return
+  if (isUploading.value || isProcessing.value || !needsSanitise.value || !hasActiveDetectionProfile.value) return
 
   if (isMobileViewport()) {
     inputRef.value?.blur()
   }
 
   isProcessing.value = true
-  await new Promise((resolve) => setTimeout(resolve, 260))
+  const submitted = signature.value
 
   try {
     const { result: sanitised, warning } = await anonymiseViaApi(
@@ -857,9 +784,14 @@ async function runSanitise() {
       effectiveReversePronouns.value,
       taskContext.value,
     )
+    if (signature.value !== submitted) {
+      resetOutput()
+      statusText.value = 'Text or settings changed while processing. Run again to see the current result.'
+      return
+    }
     outputText.value = sanitised.output
     result.value = sanitised
-    lastSignature.value = signature.value
+    lastSignature.value = submitted
     if (warning) {
       statusText.value = warning
     } else {
@@ -874,15 +806,12 @@ async function runSanitise() {
     }, 20)
     scrollToOutputOnMobile()
   } catch (error) {
+    resetOutput()
     if ((error as Error)?.message === 'NO_DETECTORS') {
       statusText.value = 'Enable at least one detection rule.'
     } else if (error instanceof SanitiseApiError) {
-      outputText.value = ''
-      result.value = null
       statusText.value = error.message
     } else {
-      outputText.value = ''
-      result.value = null
       statusText.value = 'Network connection lost. Check your connection and try again.'
     }
   } finally {
@@ -891,16 +820,20 @@ async function runSanitise() {
 }
 
 async function copyOutput() {
-  if (!hasOutput.value) return
-  await navigator.clipboard.writeText(outputText.value)
-  copyLabel.value = 'Copied'
+  if (!canUseOutput.value) return
+  try {
+    await navigator.clipboard.writeText(outputText.value)
+    copyLabel.value = 'Copied'
+  } catch {
+    copyLabel.value = 'Copy blocked'
+  }
   window.setTimeout(() => {
     copyLabel.value = 'Copy result'
   }, 1400)
 }
 
 function exportText() {
-  if (!hasOutput.value) return
+  if (!canUseOutput.value) return
   const blob = new Blob([outputText.value], { type: 'text/plain;charset=utf-8' })
   const link = document.createElement('a')
   link.href = URL.createObjectURL(blob)
@@ -919,6 +852,17 @@ watch(mode, (nextMode) => {
 })
 
 onMounted(() => {
+  // Only the fixed guide ID travels in the link. Never accept text or auto-submit from a URL.
+  if (route.hash.startsWith('#example-') && !inputText.value) {
+    const id = route.hash.slice('#example-'.length)
+    if (Object.prototype.hasOwnProperty.call(guides, id)) {
+      const guide = guides[id as keyof typeof guides]
+      inputText.value = guide.input
+      uploadLabel.value = 'Example: ' + guide.label
+      statusText.value = 'Example loaded. Choose Sanitise now to see the result.'
+      return
+    }
+  }
   setInputFocus()
 })
 </script>
@@ -929,7 +873,7 @@ onMounted(() => {
     <section class="tool-page__meta">
       <div class="tool-page__intro">
         <p>SanitiseAI tool</p>
-        <h1>Paste text. Detect sensitive data. Copy anonymised output.</h1>
+        <h1>Free text anonymiser and PII redaction tool</h1>
       </div>
       <div class="tool-page__secure-pill">
         <span class="tool-page__secure-dot" aria-hidden="true"></span>
@@ -948,7 +892,7 @@ onMounted(() => {
             </div>
           </div>
           <div class="tool-page__head-actions">
-            <button class="btn btn--secondary" type="button" @click="applyExample(true)">
+            <button class="btn btn--secondary" type="button" :disabled="isUploading || isProcessing" @click="applyExample">
               <PhSparkle :size="16" weight="regular" aria-hidden="true" />
               <span>Try example</span>
             </button>
@@ -971,7 +915,10 @@ onMounted(() => {
           v-model="inputText"
           class="tool-page__textarea"
           aria-label="Text to sanitise"
-          placeholder="Paste sensitive text, logs, contracts, prompts, medical notes, support chats, or code secrets..."
+          :readonly="isUploading"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste the text you want to review, or try a fictional example."
           @keydown.meta.enter.prevent="runSanitise"
           @keydown.ctrl.enter.prevent="runSanitise"
         ></textarea>
@@ -1056,16 +1003,16 @@ onMounted(() => {
 
           <div class="tool-page__actions">
             <p class="tool-page__privacy-note">
-              Privacy Note: Text is sent to the sanitisation API over HTTPS for processing. Raw input is not stored.
+              Text goes to the SanitiseAI API over HTTPS. Only submit content you have permission to share.
             </p>
-            <button class="btn btn--ghost" type="button" :disabled="!hasInput || isProcessing" @click="clearAll">
+            <button class="btn btn--ghost" type="button" :disabled="!hasInput || isUploading || isProcessing" @click="clearAll">
               <PhEraser :size="16" weight="regular" aria-hidden="true" />
               <span>Clear</span>
             </button>
             <button
               class="btn btn--primary"
               type="button"
-              :disabled="!hasInput || isProcessing || !needsSanitise || !hasActiveDetectionProfile"
+              :disabled="!hasInput || isUploading || isProcessing || !needsSanitise || !hasActiveDetectionProfile"
               @click="runSanitise"
             >
               <PhMagicWand :size="16" weight="fill" aria-hidden="true" />
@@ -1084,7 +1031,7 @@ onMounted(() => {
                 <p>Sanitised output</p>
               </div>
             </div>
-            <span class="tool-page__result-badge">{{ redactionCount }} redactions</span>
+            <span class="tool-page__result-badge">{{ hasStaleOutput ? 'Run again' : redactionCount + (redactionCount === 1 ? ' redaction' : ' redactions') }}</span>
           </header>
 
           <div class="tool-page__output-shell">
@@ -1099,7 +1046,7 @@ onMounted(() => {
                 Input or detection settings changed. Run sanitise again before copying this result.
               </div>
 
-              <template v-if="renderedLines.length">
+              <template v-else-if="renderedLines.length">
                 <p v-for="(line, lineIndex) in renderedLines" :key="lineIndex" class="tool-page__line">
                   <template v-for="(part, partIndex) in line" :key="`${lineIndex}-${partIndex}`">
                     <span v-if="part.tokenType" class="tool-page__token" :class="tokenClass(part.tokenType)">{{ part.text }}</span>
@@ -1116,24 +1063,24 @@ onMounted(() => {
             </div>
           </div>
 
-          <footer v-if="result && result.detectedLabels.length" class="tool-page__summary" role="status" aria-live="polite">
+          <footer v-if="!hasStaleOutput && result && result.detectedLabels.length" class="tool-page__summary" role="status" aria-live="polite">
             <PhShieldCheck :size="16" weight="fill" aria-hidden="true" />
             <ul>
               <li v-for="label in result.detectedLabels" :key="label">{{ label }}</li>
             </ul>
           </footer>
 
-          <footer v-else-if="statusText" class="tool-page__summary tool-page__summary--empty" role="status" aria-live="polite">
+          <footer v-else-if="statusText && !hasStaleOutput" class="tool-page__summary tool-page__summary--empty" role="status" aria-live="polite">
             <PhCheckCircle :size="16" weight="regular" aria-hidden="true" />
             <p>{{ statusText }}</p>
           </footer>
 
           <div class="tool-page__output-actions">
-            <button class="btn tool-page__action-btn tool-page__action-btn--light" type="button" :disabled="!hasOutput || hasStaleOutput || isProcessing" @click="copyOutput">
+            <button class="btn tool-page__action-btn tool-page__action-btn--light" type="button" :disabled="!canUseOutput" @click="copyOutput">
               <PhCopy :size="16" weight="regular" aria-hidden="true" />
               <span>{{ hasStaleOutput ? 'Run again first' : copyLabel }}</span>
             </button>
-            <button class="btn btn--primary tool-page__action-btn" type="button" :disabled="!hasOutput || hasStaleOutput || isProcessing" @click="exportText">
+            <button class="btn btn--primary tool-page__action-btn" type="button" :disabled="!canUseOutput" @click="exportText">
               <PhDownloadSimple :size="16" weight="regular" aria-hidden="true" />
               <span>Export .txt</span>
             </button>
@@ -1141,7 +1088,7 @@ onMounted(() => {
         </article>
 
         <aside class="tool-page__profile" :class="{ 'tool-page__profile--guidance': result?.minimumDisclosure }">
-          <template v-if="result?.minimumDisclosure">
+          <template v-if="!hasStaleOutput && result?.minimumDisclosure">
             <div class="tool-page__profile-copy">
               <span class="tool-page__profile-kicker">
                 <PhSparkle :size="14" weight="fill" aria-hidden="true" />
@@ -1194,22 +1141,46 @@ onMounted(() => {
     </section>
 
     <section class="tool-page__help" aria-labelledby="tool-help-title">
-      <h2 id="tool-help-title">How to anonymise text before sharing</h2>
-      <p>Paste the smallest useful excerpt, run detection, then compare the sanitised output with the source. Automatic mode covers the available detector categories; Custom rules lets you choose them. Reverse pronouns is an optional transformation, not an anonymisation guarantee.</p>
-      <h3>What can I upload and export?</h3>
-      <p>Upload .txt or text-based .pdf files. Review PDF extraction before sanitising: columns, scans and unusual fonts may not transfer correctly. Copy or download plain text. The original PDF, embedded images and file metadata are not redacted.</p>
-      <h3>What do the highlights mean?</h3>
-      <p>Labels such as [Email 1] mark detected values. Counts describe detections, not a privacy score. Missed names, unusual secrets and indirect identifiers can remain. Review unhighlighted text too.</p>
-      <h3>Where is text processed?</h3>
-      <p>Text is sent over HTTPS to the sanitisation API, not processed entirely on your device. Only share content you are authorised to submit. Read the <RouterLink to="/privacy">privacy details</RouterLink> and <RouterLink to="/security#evaluation">evaluation limitations</RouterLink>.</p>
-      <h3>Choose a workflow</h3>
-      <p><RouterLink to="/use-cases/anonymise-text-before-chatgpt">AI prompts</RouterLink> · <RouterLink to="/use-cases/remove-secrets-from-logs">Developer logs</RouterLink> · <RouterLink to="/use-cases/anonymise-legal-documents">Contract excerpts</RouterLink> · <RouterLink to="/use-cases/medical-note-anonymiser">Medical admin</RouterLink> · <RouterLink to="/use-cases/document-redaction-before-ai">Document text</RouterLink> · <RouterLink to="/use-cases/pii-redaction-tool">PII review</RouterLink></p>
+      <h2 id="tool-help-title">How to anonymise text</h2>
+      <div class="tool-page__instructions">
+        <article>
+          <h3>1. Choose an excerpt</h3>
+          <p>Paste text or open a text file or PDF. Check columns and line breaks. Scans may need OCR. Only the extracted text can be sanitised. The original file and metadata stay unchanged.</p>
+        </article>
+        <article>
+          <h3>2. Run detection</h3>
+          <p>Automatic mode checks names, organisations, emails, phones, dates, addresses, IDs, references, IPs, secrets and usernames. Choose Custom rules to narrow the checks. Reversing pronouns is optional.</p>
+        </article>
+        <article>
+          <h3>3. Review and export</h3>
+          <p>For example, “Email alex@example.com” becomes “Email [Email 1]”. Counts show matches, not a privacy score. Look for missed details and check meaning before copying or exporting plain text.</p>
+        </article>
+      </div>
+      <p>Processing runs on our server. Read about <RouterLink to="/privacy">data handling</RouterLink> and <RouterLink to="/security#evaluation">detection limits</RouterLink>.</p>
+      <h2>Examples by use case</h2>
+      <GuideLinks />
     </section>
   </main>
 </template>
 
 <style scoped lang="scss">
-.tool-page__help { margin: 3rem auto; padding: clamp(1rem, 4vw, 2rem); max-width: 75ch; background: var(--surface-0); border-radius: var(--radius-xl); line-height: 1.75; }
+.tool-page__help {
+  max-width: 1180px;
+  margin: 3.5rem auto;
+  line-height: 1.7;
+  h2 { margin-top: 2.5rem; font: 800 clamp(1.6rem, 3vw, 2.2rem)/1.2 Manrope, sans-serif; letter-spacing: -.04em; }
+  p { color: var(--text-2); font-size: .94rem; }
+  a { color: var(--accent-1); font-weight: 700; }
+}
+.tool-page__instructions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  article { padding: 1.5rem; border-radius: var(--radius-lg); background: var(--surface-0); }
+  h3 { font: 800 1.1rem Manrope, sans-serif; }
+  p { margin: .65rem 0 0; }
+}
 .tool-page__upload-warning { padding: 0.85rem 1rem; background: var(--surface-1); color: var(--text-2); border-radius: 12px; font-size: 0.85rem; line-height: 1.5; }
 
 .tool-page {
@@ -1425,7 +1396,7 @@ onMounted(() => {
     background: transparent;
     color: var(--text-1);
     padding: 1.05rem 1.1rem;
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.7;
     scrollbar-gutter: stable;
 
@@ -2302,7 +2273,8 @@ onMounted(() => {
     }
 
     &__actions {
-      grid-template-columns: 1fr;
+      grid-template-columns: auto 1fr;
+      .tool-page__privacy-note { grid-column: 1 / -1; }
 
       .btn {
         width: 100%;
@@ -2332,7 +2304,8 @@ onMounted(() => {
     }
 
     &__textarea {
-      min-height: 280px;
+      min-height: clamp(10rem, 27dvh, 18rem);
+      font-size: 1rem;
     }
 
     &__reverse-toggle {
@@ -2353,27 +2326,23 @@ onMounted(() => {
     }
 
     &__intro h1 {
-      font-size: clamp(1.45rem, 8vw, 2rem);
+      font-size: clamp(1.35rem, 6.3vw, 1.7rem);
+      letter-spacing: -.035em;
     }
 
-    &__secure-pill {
-      width: 100%;
-      justify-content: center;
-      padding: 0.46rem 0.6rem;
-    }
+    &__secure-pill, &__intro p, &__title-wrap small { display: none; }
+    &__head-actions .btn { flex: 1 1 auto; width: auto; padding-inline: .5rem; min-height: 44px; }
+    &__actions .btn { padding-inline: .65rem; }
+    &__meta { padding-inline: .5rem; }
+    &__upload-note { overflow-wrap: anywhere; }
+    &__panel--output { scroll-margin-top: calc(var(--header-h) + .5rem); }
 
     &__panel-head {
       flex-direction: column;
       align-items: flex-start;
     }
 
-    &__head-actions {
-      width: 100%;
 
-      .btn {
-        width: 100%;
-      }
-    }
 
     &__panel {
       min-height: auto;
@@ -2449,9 +2418,8 @@ onMounted(() => {
 
     &__profile {
       ul {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
+        flex-wrap: wrap;
+        gap: .5rem;
       }
     }
   }

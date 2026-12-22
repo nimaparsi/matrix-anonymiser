@@ -65,8 +65,6 @@ const SITE_CONFIGS = [
   }
 ];
 
-const SUPPORTED_INPUT_TYPES = new Set(["text", "search", "url", "tel", "email", "password"]);
-
 const ENTITY_LABELS = {
   PERSON: "Person",
   EMAIL: "Email",
@@ -102,7 +100,7 @@ let activeSite = detectSite(window.location.hostname);
 let activeEditable = null;
 let autoModeEnabled = false;
 let autoSanitiseInFlight = false;
-let bypassNextFormSubmit = false;
+let resumingForm = null;
 let placementRafId = 0;
 let watcherIntervalId = 0;
 let toastTimeoutId = null;
@@ -245,16 +243,11 @@ function isEditableElement(element) {
     return false;
   }
 
+  if (element.closest('form')?.querySelector('input[type="password"]')) return false;
   if (element instanceof HTMLTextAreaElement) {
-    return !element.disabled && !element.readOnly;
+    return !element.disabled && !element.readOnly && !element.form?.querySelector('input[type="password"]');
   }
-
-  if (element instanceof HTMLInputElement) {
-    const type = (element.type || "text").toLowerCase();
-    return SUPPORTED_INPUT_TYPES.has(type) && !element.disabled && !element.readOnly;
-  }
-
-  return element.isContentEditable;
+  return element.isContentEditable && element.matches('[contenteditable="true"]');
 }
 
 function findEditableTarget(node) {
@@ -395,7 +388,7 @@ function isLikelySendButton(button) {
   const text = String(button.textContent || "").toLowerCase();
   const joined = `${testId} ${aria} ${title} ${text}`;
 
-  const hasSendSignal = joined.includes("send") || joined.includes("submit");
+  const hasSendSignal = /\b(send|submit)\b/.test(joined) || button.id === "composer-submit-button";
   const hasMicSignal = joined.includes("voice") || joined.includes("microphone") || joined.includes("dictat");
 
   return hasSendSignal && !hasMicSignal;
@@ -566,50 +559,6 @@ function isVisible(el) {
   return !!el && el.offsetParent !== null;
 }
 
-function findNearestEditableForSend(sendButton, requireText = false) {
-  if (!(sendButton instanceof HTMLButtonElement)) {
-    return null;
-  }
-
-  const sendRect = sendButton.getBoundingClientRect();
-  const sendCx = sendRect.left + sendRect.width / 2;
-  const sendCy = sendRect.top + sendRect.height / 2;
-
-  let best = null;
-  let bestScore = Number.POSITIVE_INFINITY;
-
-  for (const selector of activeSite.promptSelectors) {
-    const matches = document.querySelectorAll(selector);
-    for (const node of matches) {
-      if (!(node instanceof Element)) {
-        continue;
-      }
-      if (!isEditableElement(node) || !isVisible(node)) {
-        continue;
-      }
-
-      const text = getElementText(node).trim();
-      if (requireText && !text) {
-        continue;
-      }
-
-      const r = node.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const dx = cx - sendCx;
-      const dy = cy - sendCy;
-      const score = (dx * dx) + (dy * dy);
-
-      if (score < bestScore) {
-        bestScore = score;
-        best = node;
-      }
-    }
-  }
-
-  return best;
-}
-
 function canonicalizeBackendTokens(rawText) {
   return String(rawText || "").replace(/\[([A-Z]+(?:_[A-Z]+)*)(?:_(\d+))?\]/g, (_, rawLabel, rawIndex) => {
     const label = ENTITY_LABELS[rawLabel] || rawLabel.replace(/_/g, " ");
@@ -617,7 +566,7 @@ function canonicalizeBackendTokens(rawText) {
   });
 }
 
-function normaliseEntityRows(_sourceText, entities) {
+function normaliseEntityRows(entities) {
   const counts = new Map();
   for (const entity of Array.isArray(entities) ? entities : []) {
     const type = String(entity?.type || 'ENTITY').toUpperCase();
@@ -860,7 +809,8 @@ function placeToolbar() {
   const top = above >= minY ? above : below + toolbarHeight <= maxY ? below : null;
   if (top === null || toolbarWidth > maxX - minX || rect.bottom < minY || rect.top > maxY) {
     toolbar.style.display = "none";
-    hideDetails();
+    detailsOpen = false;
+    renderDetailsVisibility();
     return;
   }
   const anchorX = clamp(rect.right, minX + toolbarWidth, maxX);
@@ -911,12 +861,10 @@ function startPositionWatcher() {
 }
 
 async function sanitiseActivePrompt(options = { showToastOnSuccess: true }) {
-  const focused = findEditableTarget(document.activeElement);
-  if (focused) {
-    activeEditable = focused;
-  }
+  const focused = options.editor || findEditableTarget(document.activeElement);
+  if (focused) activeEditable = focused;
 
-  if (!activeEditable) {
+  if (!isEditableElement(activeEditable) || !activeEditable.isConnected) {
     setStatus("Focus the prompt first", "warn");
     return false;
   }
@@ -939,7 +887,7 @@ async function sanitiseActivePrompt(options = { showToastOnSuccess: true }) {
 
   try {
     const result = await requestBackendAnonymize(sourceText);
-    if (!editor.isConnected || activeEditable !== editor || getElementText(editor) !== sourceSnapshot) {
+    if (!isEditableElement(editor) || !editor.isConnected || activeEditable !== editor || getElementText(editor) !== sourceSnapshot) {
       throw new Error('Your draft changed while sanitising. Run it again; your edits were preserved.');
     }
     const replacementText = result.text;
@@ -949,7 +897,7 @@ async function sanitiseActivePrompt(options = { showToastOnSuccess: true }) {
       throw new Error("The AI editor did not accept the sanitised text");
     }
 
-    const rows = normaliseEntityRows(sourceText, result.entities);
+    const rows = normaliseEntityRows(result.entities);
     setEntityDetails(rows);
 
     const count = Number(result.entityCount || rows.length || 0);
@@ -966,7 +914,7 @@ async function sanitiseActivePrompt(options = { showToastOnSuccess: true }) {
     }
 
     schedulePlacement();
-    return true;
+    return replacementText;
   } catch (error) {
     const message = error?.message || "backend unavailable";
     setStatus("Sanitise failed", "error");
@@ -978,19 +926,12 @@ async function sanitiseActivePrompt(options = { showToastOnSuccess: true }) {
   }
 }
 
-function findEditableForForm(form, submitter) {
-  for (const selector of activeSite.promptSelectors) {
-    const candidates = form.querySelectorAll(selector);
-    for (const candidate of candidates) {
-      if (isEditableElement(candidate) && isVisible(candidate)) {
-        return candidate;
-      }
-    }
-  }
-
-  return findNearestEditableForSend(submitter, true)
-    || findNearestEditableForSend(submitter, false)
-    || null;
+function findEditableForForm(form) {
+  // Never guess between drafts or use an editor from a neighbouring form.
+  const editors = Array.from(form.querySelectorAll(activeSite.promptSelectors.join(",")))
+    .filter(node => isEditableElement(node) && isVisible(node)
+      && (!(node instanceof HTMLTextAreaElement) || node.form === form));
+  return editors.length === 1 ? editors[0] : null;
 }
 
 function resumeNativeSubmit(form, preferredSubmitter) {
@@ -1003,7 +944,7 @@ function resumeNativeSubmit(form, preferredSubmitter) {
       && button.offsetParent !== null
     ));
 
-  bypassNextFormSubmit = true;
+  resumingForm = form;
   try {
     if (typeof form.requestSubmit === "function") {
       form.requestSubmit(currentSubmitter || undefined);
@@ -1015,68 +956,62 @@ function resumeNativeSubmit(form, preferredSubmitter) {
   } catch (error) {
     showToast("Could not send automatically: " + (error?.message || "send unavailable"), "error");
   } finally {
-    bypassNextFormSubmit = false;
+    resumingForm = null;
   }
 }
 
 async function autoSanitiseThenSubmit(form, submitter, editable) {
-  activeEditable = editable;
-  const ok = await sanitiseActivePrompt({ showToastOnSuccess: false });
-  if (!ok) {
-    return;
-  }
-
+  const expected = await sanitiseActivePrompt({ editor: editable, showToastOnSuccess: false });
+  if (!expected) return;
   await nextFrame();
   await nextFrame();
-  const liveForm = editable.closest("form") || (form.isConnected ? form : null);
-  if (!liveForm) {
-    showToast("Your prompt was sanitised, but the send form changed. Press Send again.", "error");
+  if (!autoModeEnabled || !form.isConnected || submitter.form !== form ||
+      findEditableForForm(form) !== editable || getElementText(editable).trim() !== expected.trim()) {
+    showToast("The draft or form changed. Review it and press Send again.", "error");
     return;
   }
   markSubmitInProgress();
-  resumeNativeSubmit(liveForm, submitter);
+  resumeNativeSubmit(form, submitter);
 }
 
 async function handleContextMenuSanitise(selectedText) {
-  const focused = findEditableTarget(document.activeElement);
-  if (focused) {
-    activeEditable = focused;
+  const editor = findEditableTarget(document.activeElement);
+  const text = String(selectedText || "");
+  if (!editor || !text.trim() || autoSanitiseInFlight) return;
+
+  const snapshot = getElementText(editor);
+  let start = snapshot.indexOf(text);
+  if (editor instanceof HTMLTextAreaElement) {
+    start = editor.selectionStart;
+    if (snapshot.slice(start, editor.selectionEnd) !== text) return;
+  } else {
+    const selection = window.getSelection();
+    if (!selection || !editor.contains(selection.anchorNode) || selection.toString() !== text) return;
+    if (start < 0 || snapshot.indexOf(text, start + 1) !== -1) {
+      showToast("Select a unique passage or sanitise the full prompt.", "error");
+      return;
+    }
   }
 
-  const text = String(selectedText || "").trim();
-  if (!text) {
-    return;
-  }
-
-  const editor = activeEditable;
-  const snapshot = editor ? getElementText(editor) : '';
-  if (!editor || !snapshot.includes(text)) {
-    showToast('Select text inside an editable prompt first.', 'error');
-    return;
-  }
-
+  autoSanitiseInFlight = true;
+  setLoading(true);
   try {
     const result = await requestBackendAnonymize(text);
-    if (!editor.isConnected || getElementText(editor) !== snapshot) {
-      throw new Error('Your draft changed. Select the text and try again.');
+    if (!editor.isConnected || !isEditableElement(editor) || getElementText(editor) !== snapshot) {
+      throw new Error("Your draft changed. Select the text and try again.");
     }
-    if (editor) {
-      const current = getElementText(editor);
-      if (current.includes(text)) {
-        const replacement = current.replace(text, result.text);
-        if (!setElementText(editor, replacement) || !await waitForEditorUpdate(editor, replacement)) {
-          throw new Error('The editor did not accept the replacement. Review your draft.');
-        }
-        setEntityDetails(normaliseEntityRows(text, result.entities));
-      } else {
-        throw new Error('Selected text is no longer in the editor. Select it again.');
-      }
-      setStatus(`${result.entityCount || 0} entities sanitised`, "ok");
-      schedulePlacement();
+    const replacement = snapshot.slice(0, start) + result.text + snapshot.slice(start + text.length);
+    if (!setElementText(editor, replacement) || !await waitForEditorUpdate(editor, replacement)) {
+      throw new Error("The editor did not accept the replacement. Review your draft.");
     }
-    showToast(`${result.entityCount || 0} entities anonymised`, "ok");
+    setEntityDetails(normaliseEntityRows(result.entities));
+    schedulePlacement();
+    showToast("Selection processed. Review the result before sending.", "ok");
   } catch (error) {
-    showToast(`Sanitise failed: ${error?.message || "backend unavailable"}`, "error");
+    showToast("Sanitise failed: " + (error?.message || "backend unavailable"), "error");
+  } finally {
+    setLoading(false);
+    autoSanitiseInFlight = false;
   }
 }
 
@@ -1097,8 +1032,8 @@ function setActiveEditableFromNode(node) {
 
 function bindEvents() {
   document.addEventListener("submit", (event) => {
-    if (bypassNextFormSubmit) {
-      bypassNextFormSubmit = false;
+    if (resumingForm === event.target) {
+      resumingForm = null;
       return;
     }
 
@@ -1124,7 +1059,7 @@ function bindEvents() {
       return;
     }
 
-    const editable = findEditableForForm(form, submitter);
+    const editable = findEditableForForm(form);
     if (!editable || !getElementText(editable).trim()) {
       return;
     }

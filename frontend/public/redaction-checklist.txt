@@ -1,0 +1,22 @@
+SanitiseAI | Text redaction checklist
+https://sanitiseai.com/#use-cases
+
+Before processing
+[ ] Confirm you may send the excerpt to the service you plan to use.
+[ ] Keep only the lines needed to answer the question.
+[ ] Remove live passwords, API tokens, cookies and private keys locally.
+[ ] Check extracted PDF text against the page. Read across each column.
+[ ] Look for split words, duplicated headers and broken email addresses.
+
+Before sharing
+[ ] Check names, initials, signatures, account and reference numbers.
+[ ] Search for repeated values, nicknames and alternative spellings.
+[ ] Check dates, locations and rare details that could identify someone together.
+[ ] Inspect URLs, log payloads and encoded or multiline secrets.
+[ ] Confirm roles, amounts, deadlines and error codes still make sense.
+[ ] Copy only the reviewed text. The original file, images and metadata are unchanged.
+
+Examples and limitations
+https://sanitiseai.com/use-cases/document-redaction-before-ai
+https://sanitiseai.com/use-cases/remove-secrets-from-logs
+https://sanitiseai.com/security#evaluation

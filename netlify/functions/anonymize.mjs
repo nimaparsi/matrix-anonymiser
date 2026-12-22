@@ -1,3 +1,4 @@
+import { countCompletion } from './_lib/completions.mjs'
 import { anonymizeText, getLanguageWarning } from './_lib/anonymize-engine.mjs'
 import { checkAndIncrementUsage, makeUsageKey } from './_lib/usage.mjs'
 import { getClientIp, json, parseBody, parseCookies, verifyToken } from './_lib/common.mjs'
@@ -22,7 +23,23 @@ function normalizeEntityType(value) {
   return TYPE_ALIASES[upper] || upper
 }
 
-export async function handler(event) {
+export default async function anonymize(request, context) {
+  const headers = Object.fromEntries(request.headers)
+  if (context.ip) headers['x-nf-client-connection-ip'] = context.ip
+  const event = {
+    httpMethod: request.method,
+    headers,
+    body: request.method === 'POST' ? await request.text() : '',
+  }
+  const response = await processRequest(event)
+  if (response.statusCode === 200 && headers.origin === 'https://sanitiseai.com' &&
+      new URL(request.url).origin === headers.origin) {
+    countCompletion(response.source, context)
+  }
+  return new Response(response.body, { status: response.statusCode, headers: response.headers })
+}
+
+async function processRequest(event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' })
 
   const started = Date.now()
@@ -82,7 +99,7 @@ export async function handler(event) {
     ? adaptiveAnalyze(text, out.entities, { taskDescription, purpose: taskContext, destination: String(body.destination || 'external') })
     : null
 
-  return json(200, {
+  const response = json(200, {
     anonymized_text: out.anonymized_text,
     entities: out.entities,
     counts: out.counts,
@@ -108,4 +125,5 @@ export async function handler(event) {
       detected_language: language.detected_language,
     },
   })
+  return { ...response, source: body.source }
 }

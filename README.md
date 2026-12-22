@@ -29,6 +29,16 @@ git tag "v$(cat VERSION)"
 git push origin main --tags
 ```
 
+## Web tool completions
+
+The production web client labels the existing API request as web-tool or web-example (an unchanged built-in sample). The server increments a UTC-day counter in the private Netlify Blobs store `sanitise-web-daily` after success. The response does not wait for storage. No new request from the browser, cookies or public metrics endpoint. This is separate from opt-in marketing page views.
+
+Run `node scripts/read-tool-counts.mjs 28` with `NETLIFY_SITE_ID` and `NETLIFY_AUTH_TOKEN` provided privately in your shell, or view the store in Netlify. Never put a management token in the frontend or a committed file. Blank days have no recorded counter. These are approximate completed API requests, not visitors, copies or proof of redaction. Edited examples count as ordinary runs. Client labels can be spoofed. Failed writes can undercount. Look for “Daily completion count unavailable” in function logs. No backfill.
+
+## Release checks
+
+With Node 22.18 or later, run `npm ci`, `npm --prefix frontend ci`, `npm test`, `npm run typecheck`, `npm run build`, `npm run check:pages` and `npm run test:browser` in order. Browser tests use a local Chrome installation, intercepted routes, fictional inputs and the local API handler. They do not contact a real AI chat service. Run the checks without production credentials. The extension test uses simulated Chrome messaging. Confirm live editor compatibility manually before store submission.
+
 ## Run locally
 1. Install Netlify CLI once:
 ```bash

@@ -42,7 +42,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: CONTEXT_MENU_ID,
-      title: "Sanitise with Sanitise AI",
+      title: "Sanitise with SanitiseAI",
       contexts: ["selection"],
       documentUrlPatterns: SUPPORTED_PAGE_PATTERNS
     });
@@ -125,7 +125,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         ok: true,
         anonymizedText: data?.anonymized_text || "",
         entityCount: Array.isArray(data?.entities) ? data.entities.length : 0,
-        entities: Array.isArray(data?.entities) ? data.entities : []
+        entities: Array.isArray(data?.entities) ? data.entities.map(({ type }) => ({ type })) : []
       });
     } catch (error) {
       sendResponse({

@@ -36,12 +36,12 @@ const lifecycle = [
   },
   {
     title: 'Secure output',
-    body: 'Structured placeholders are returned so content remains useful while sensitive data stays protected.',
+    body: 'Review the returned text for missed identifiers and check that important facts still make sense.',
     icon: PhLock,
   },
   {
-    title: 'Instant destruction',
-    body: 'Temporary buffers are released after request completion as part of the normal processing lifecycle.',
+    title: 'After processing',
+    body: 'The API does not save your submitted text as a document or prompt history. Clear your editor and manage any downloaded copies separately.',
     icon: PhCheckCircle,
   },
 ]
@@ -83,8 +83,7 @@ const rights = [
         </h1>
 
         <p>
-          SanitiseAI processes sensitive text in a focused workflow designed to minimise retention risk. Content is
-          sanitised during request handling and returned as safe-to-share structured output.
+          Opening a document extracts text in your browser. When you choose Sanitise, the tool sends the text to our API over HTTPS and returns a copy with detected values replaced. Check the result before sharing.
         </p>
 
         <div class="privacy-page__hero-actions">
@@ -113,10 +112,10 @@ const rights = [
     <section class="privacy-page__extension" aria-labelledby="extension-data-heading">
       <header><p class="privacy-page__extension-label">Browser extension</p><h2 id="extension-data-heading">What happens to your text?</h2><p>One focused action, with clear boundaries around processing and storage.</p></header>
       <div class="privacy-page__extension-grid">
-        <article><span class="privacy-page__extension-number">01 / Processing</span><h3>Sent securely to our API</h3><p>The text you choose is sent over HTTPS when you click Sanitise, use the selected-text action, or enable automatic sanitisation for a supported form submission.</p><p>Text may include personal details or credentials. Processing happens on the server, not on your device.</p></article>
+        <article><span class="privacy-page__extension-number">01 / Processing</span><h3>Sent securely to our API</h3><p>The text you choose is sent over HTTPS when you click Sanitise, use the selected-text action, or enable automatic sanitisation for a supported form submission.</p><p>Text may include personal details or credentials. Processing happens on our server. A chat site can see what you type into its editor before you press Send. To avoid entering the original there, sanitise in the extension popup first.</p></article>
         <article><span class="privacy-page__extension-number">02 / Storage</span><h3>Preferences, not prompt history</h3><p>The extension stores its automatic-mode preference in browser storage. It does not keep a prompt history or include analytics or advertising scripts.</p><p>The info control shows detected categories and counts so you can understand what changed.</p></article>
       </div>
-      <aside class="privacy-page__extension-note"><PhCheckCircle :size="20" aria-hidden="true" /><p><strong>Review before you share.</strong> Detection can miss sensitive information. Check the result, including text that was not highlighted, before sending it.</p></aside>
+      <aside class="privacy-page__extension-note"><PhCheckCircle :size="20" aria-hidden="true" /><p><strong>Review before you share.</strong> Detection can miss sensitive information. Leave automatic mode off to review before sending. When enabled, supported forms can send immediately after sanitisation. Other send controls can bypass the extension.</p></aside>
     </section>
 
     <section class="privacy-page__reliability">
@@ -143,6 +142,9 @@ const rights = [
     </section>
 
     <section id="website-analytics" class="privacy-page__lifecycle">
+      <h2>Tool usage counts</h2>
+      <p>Our server counts successful web tool requests per day. It counts unedited built-in examples separately. Each counter stores a number, with no text, results, file names, IP addresses or visitor IDs. These operational counts are separate from optional Google Analytics.</p>
+      <p>To enforce usage limits, the API separately uses a daily hash based on IP address and browser information. These limits apply whether you accept or reject analytics.</p>
       <h2>Optional website analytics</h2>
       <p>With your permission, we load Google Analytics on public information pages to measure visits. It is not loaded on the sanitiser or contact form, or on URLs containing query strings or fragments. Our page-view events exclude uploaded files, source text, sanitised results and contact messages.</p>
       <p>Google receives technical connection information when its tag loads and may set analytics cookies. Advertising storage, advertising personalisation and Google signals are disabled in our tag configuration. We remember your choice in this browser for up to 180 days. Rejecting analytics does not affect the tool. Change or withdraw your choice using Analytics preferences in the footer; withdrawing also reloads the page to unload the tag.</p>
@@ -422,6 +424,16 @@ const rights = [
     background: color-mix(in srgb, var(--accent-soft), white 34%);
     color: var(--accent-1);
     border: 1px solid color-mix(in srgb, var(--accent-1), transparent 78%);
+  }
+
+  #website-analytics {
+    padding: clamp(1.35rem, 4vw, 3rem);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+    h2, p { max-width: 740px; margin: 0 auto; }
+    h2 { font: 800 1.5rem/1.2 Manrope, sans-serif; letter-spacing: -.03em; }
+    p { margin-top: .85rem; line-height: 1.7; color: var(--text-2); }
+    p + h2 { margin-top: 2rem; }
+    a { color: var(--accent-1); }
   }
 
   &__lifecycle {

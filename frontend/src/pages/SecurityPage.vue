@@ -21,17 +21,17 @@ const standards = [
 const showcaseCards = [
   {
     title: 'Pre-sharing sanitisation',
-    body: 'Sensitive text is sanitised before downstream sharing so unredacted values are masked as early as possible.',
+    body: 'Run detection on an excerpt before you paste it into a chat, ticket or email. Inspect the result for identifying clues.',
     icon: PhCloudArrowDown,
   },
   {
-    title: 'Controlled updates',
-    body: 'Operational changes follow reviewable releases so processing behaviour can be updated deliberately.',
+    title: 'Reviewable examples',
+    body: 'Six fictional examples are checked against the redaction engine during the site build. Try them before working with sensitive material.',
     icon: PhFingerprint,
   },
   {
     title: 'Layered detection',
-    body: 'Entity detection and deterministic pattern matching run together to improve practical output quality.',
+    body: 'Custom rules let you narrow the checks to specific categories. Turning off a category can leave sensitive details in your output.',
     icon: PhDetective,
   },
 ]
@@ -50,12 +50,12 @@ const lifecycle = [
   {
     step: '03. Anonymisation',
     title: 'Token replacement',
-    body: 'Detected values are replaced with structured placeholders to preserve context for safe sharing.',
+    body: 'The engine assigns labels such as [Email 1] so repeated references are easier to follow.',
   },
   {
     step: '04. Delivery',
     title: 'Clean output',
-    body: 'Sanitised text is returned and transient request buffers are released at the end of the request lifecycle.',
+    body: 'The API returns the result to the editor. Check remaining details against the original before copying or exporting.',
   },
 ]
 </script>
@@ -69,8 +69,7 @@ const lifecycle = [
           Security controls for sensitive text.
         </h1>
         <p>
-          Security is foundational to SanitiseAI. The product is built as a focused privacy layer that helps teams
-          sanitise sensitive text before sharing it with AI tools, docs, or workflows.
+          SanitiseAI processes the text you submit on its server. Review how detection works, which data travels to the API and where automatic redaction can miss sensitive information.
         </p>
 
         <div class="security-page__hero-actions">
@@ -158,11 +157,11 @@ const lifecycle = [
       <div class="security-page__lifecycle-head">
         <div>
           <h2>Transparent data lifecycle</h2>
-          <p>Understand how text moves through SanitiseAI from raw input to share-ready output.</p>
+          <p>Follow a request from the editor to the API and back for review.</p>
         </div>
         <div class="security-page__lifecycle-pills">
-          <span>Request status</span>
-          <span>Encrypted</span>
+          <span>Transport</span>
+          <span>HTTPS</span>
         </div>
       </div>
 
@@ -186,10 +185,12 @@ const lifecycle = [
       </div>
     </section>
     <section id="evaluation" class="security-page__evaluation">
-      <h2>Evidence, not a perfect-detection promise</h2>
+      <h2>Detection tests and limitations</h2>
       <p>Our stored synthetic regression run from 18 August 2026 matched 164 of 189 labelled entities across 30 fixtures (86.8% recall). This historical local-engine run is not an independent audit, a live-service uptime measurement or an estimate of accuracy on your documents.</p>
       <p>The harness compares detector types and normalised text spans, allowing containment matches. That can credit partial spans; its precision figure is a proxy, not a full false-positive audit. The report includes misses. No critical misses in these fixtures does not mean all credentials are detected.</p>
       <p><a href="/evidence/synthetic-baseline-2026-08-18.json">Download the historical results (JSON)</a> · <a href="https://github.com/nimaparsi/matrix-anonymiser/tree/3f6e540/benchmarks">Inspect the fixtures and runner</a></p>
+      <h3>Try a reproducible example</h3>
+      <p>Compare a <RouterLink to="/use-cases/remove-secrets-from-logs">developer log</RouterLink> or <RouterLink to="/use-cases/anonymise-legal-documents">contract clause</RouterLink> with its expected output. The build checks these fictional examples against the engine. They illustrate selected cases and cannot measure accuracy on new text.</p>
       <h3>Reproduce and review</h3>
       <p>With the repository checked out and Node installed, run <code>node benchmarks/run.mjs</code>. Results describe that checkout and synthetic fixtures only. Compare missed spans, over-redaction and remaining context, not just the headline score.</p>
       <p>The examples on our workflow pages are synthetic and include expected output. They are regression examples, not customer records or proof of full anonymisation. Unusual names, encoded secrets, indirect identifiers and PDF extraction errors still require human review.</p>

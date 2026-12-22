@@ -5,11 +5,19 @@
   "scripts": {
     "build": "npm --prefix frontend run build",
     "typecheck": "npm --prefix frontend run typecheck",
+    "check:pages": "node scripts/check-workflow-examples.mjs && node scripts/check-rendered-pages.mjs",
+    "test:browser": "node scripts/check-browser.mjs && node scripts/check-extension.mjs",
     "test": "node --test tests/*.test.mjs",
     "benchmark": "node benchmarks/run.mjs",
     "benchmark:task": "node benchmarks/task-awareness/run.mjs",
     "benchmark:reid": "node benchmarks/reidentification/run.mjs",
     "benchmark:privacy-utility": "node benchmarks/privacy-utility/run.mjs",
     "benchmark:presidio-plan": "cat benchmarks/presidio/README.md"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
   }
 }

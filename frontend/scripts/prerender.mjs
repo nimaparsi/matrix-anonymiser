@@ -6,7 +6,7 @@ const sitemap = await readFile('public/sitemap.xml', 'utf8')
 const routes = [...sitemap.matchAll(/<loc>https:\/\/sanitiseai\.com([^<]*)<\/loc>/g)].map(m => m[1] || '/')
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 for (const route of [...routes, '/404']) {
-  const { html, meta, missing, modules } = await render(route)
+  const { html, meta, missing, modules, schema } = await render(route)
   if (missing && route !== '/404') throw new Error(`Sitemap route does not exist: ${route}`)
   const styles = new Set()
   const visited = new Set()
@@ -26,8 +26,7 @@ for (const route of [...routes, '/404']) {
   }
   page = page.replace(/(<link id="canonical-link"[^>]*href=")[^"]*/, `$1${escape(meta.canonical)}`)
   if (missing) page = page.replace('content="index, follow"', 'content="noindex, follow"').replace(/<link id="canonical-link"[^>]*>/, '')
-  if (route === '/') {
-    const schema = { '@context':'https://schema.org', '@type':'WebSite', name:'SanitiseAI', alternateName:'Sanitise AI', url:'https://sanitiseai.com/' }
+  if (schema) {
     page = page.replace('</head>', `<script type="application/ld+json" data-page-schema>${JSON.stringify(schema)}</script></head>`)
   }
   const file = missing ? 'dist/404.html' : route === '/' ? 'dist/index.html' : `dist${route}.html`

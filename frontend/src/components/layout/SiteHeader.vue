@@ -37,7 +37,8 @@ watch(
       </button>
 
       <nav id="site-nav" class="site-header__nav" :class="{ 'site-header__nav--open': mobileNavOpen }" aria-label="Primary navigation">
-        <RouterLink class="site-header__link" to="/tool">Tool</RouterLink>
+        <RouterLink class="site-header__link site-header__mobile-tool" to="/tool">Open tool</RouterLink>
+        <a class="site-header__link" href="/#use-cases" @click="mobileNavOpen = false">Use cases</a>
         <RouterLink class="site-header__link" to="/security">Security</RouterLink>
         <RouterLink class="site-header__link" to="/integrations">Integrations</RouterLink>
         <RouterLink class="site-header__link" to="/privacy">Privacy</RouterLink>
@@ -100,9 +101,6 @@ watch(
   &__logo-tile {
     width: 42px;
     height: 42px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-1), white 22%), color-mix(in srgb, var(--surface-2), white 10%));
-    border: 1px solid color-mix(in srgb, var(--border-1), transparent 24%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -110,7 +108,7 @@ watch(
     flex-shrink: 0;
   }
 
-  &__menu-btn {
+  &__mobile-tool, &__menu-btn {
     display: none;
   }
 
@@ -156,7 +154,7 @@ watch(
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .site-header {
     &__inner {
       width: min(1180px, calc(100% - 1rem));
@@ -233,6 +231,8 @@ watch(
     &__inner {
       grid-template-columns: auto 1fr auto;
     }
+
+    &__mobile-tool { display: block; }
 
     &__actions {
       display: none;

@@ -1,62 +1,152 @@
 {
-  "anonymise-text-before-chatgpt": {
-    "input": "Please rewrite this escalation. Email alex@example.com about the delayed delivery; the customer needs an update today.",
-    "output": "Please rewrite this escalation. Email [Email 1] about the delayed delivery; the customer needs an update today.",
+  "document-redaction-before-ai": {
+    "label": "PDF and document text",
+    "title": "Redact PDF Text Before Sharing With AI | SanitiseAI",
+    "description": "Extract text from a PDF, remove personal details and export a reviewed text copy. See how to check columns, broken lines and scans before using AI.",
+    "heading": "Redact document text",
+    "accent": "before using AI.",
+    "summary": "Check text extracted from a PDF and share only the passage you need.",
+    "intro": "If you need an AI summary of a handover, the supplier’s obligations matter more than the contact details. Extract the relevant text, check its reading order and redact a copy for review.",
+    "input": "Project handover\nContact: Jules Martin\nEmail: jules@example.org\nInvoice: INV-73182\nThe supplier must replace two damaged units before delivery.",
+    "output": "Project handover\nContact: [Person 1]\nEmail: [Email 1]\n[Invoice 1]\nThe supplier must replace two damaged units before delivery.",
+    "observation": "The contact, email and invoice reference are replaced. The number of damaged units and the obligation to replace them are still clear.",
+    "question": "Can I share the original PDF afterwards?",
+    "limit": "No. SanitiseAI exports plain text. The PDF still contains its original text, images, annotations and metadata. If you need to distribute a redacted PDF, use a dedicated PDF redaction tool and verify the saved file separately.",
     "steps": [
-      "Remove attachments and unrelated conversation history before pasting.",
-      "Run automatic detection, then check the output against the source.",
-      "Paste only the reviewed output into your assistant, followed by your rewriting instruction."
+      "Try selecting a line of text in the PDF. A scanned image may need optical character recognition (OCR) first. Only use a service approved for your document.",
+      "Choose Upload doc. Compare the extracted text with the page. Check names split across lines, repeated headers and amounts that may have moved into another column.",
+      "Remove irrelevant passages before pressing Sanitise. Compare the result with the original, then copy the reviewed text or export a .txt file."
     ],
-    "limit": "A job title, rare event or combination of facts can still identify someone even when direct identifiers are replaced. Remove unnecessary context yourself."
-  },
-  "pii-redaction-tool": {
-    "input": "Send the amended invoice to accounts@example.com. The billing dispute concerns a duplicate charge.",
-    "output": "Send the amended invoice to [Email 1]. The billing dispute concerns a duplicate charge.",
-    "steps": [
-      "Choose the smallest excerpt needed by the recipient.",
-      "Use automatic mode, or select the relevant categories in Custom rules.",
-      "Check every highlighted token and also look for sensitive values that were not highlighted."
-    ],
-    "limit": "Detection is not proof that text is anonymous. Unusual names, identifiers and indirect clues can be missed, and ordinary text can be replaced incorrectly."
-  },
-  "anonymise-legal-documents": {
-    "input": "Send renewal questions to legal@example.com. This agreement renews automatically unless either party gives 60 days notice.",
-    "output": "Send renewal questions to [Email 1]. This agreement renews automatically unless either party gives 60 days notice.",
-    "steps": [
-      "Extract the clause and only the surrounding definitions required to interpret it.",
-      "Replace contacts and identifiers, then compare the notice period and obligations with the original.",
-      "Have the responsible reviewer check confidentiality and privilege before external sharing."
-    ],
-    "limit": "The tool does not assess privilege or provide legal advice. Dates and references may be commercially important; check replacements before relying on a clause summary."
+    "check": "Look for fragments such as “ju les@” or half an invoice number on the next line. A broken value may be missed even if the same value was detected elsewhere.",
+    "related": [
+      "anonymise-legal-documents",
+      "pii-redaction-tool",
+      "medical-note-anonymiser"
+    ]
   },
   "remove-secrets-from-logs": {
-    "input": "Deploy failed: password=ExampleOnly_42! upstream timeout; retry after backoff.",
-    "output": "Deploy failed: password=[Secret 1] upstream timeout; retry after backoff.",
+    "label": "Developer logs",
+    "title": "Remove Passwords, API Keys and IPs From Logs | SanitiseAI",
+    "description": "Redact secrets from logs before debugging with AI or opening a support ticket. See a sample timeout with the error code and retry settings preserved.",
+    "heading": "Remove secrets",
+    "accent": "from logs.",
+    "summary": "Hide credentials and client details while keeping the error and retry settings.",
+    "intro": "A developer investigating a timeout needs the status code, retry count and backoff. A live password, client IP or customer email adds risk without explaining the failure.",
+    "input": "ERROR 504 upstream timeout\nclient_ip=192.0.2.14\npassword=ExampleOnly_42!\nemail=dev@example.org\nretry=3 backoff=30s",
+    "output": "ERROR 504 upstream timeout\nclient_ip=[IP 1]\npassword=[Secret 1]\nemail=[Email 1]\nretry=3 backoff=30s",
+    "observation": "The error code, three retries and 30-second backoff survive. The client IP, example password and email become labelled placeholders.",
+    "question": "What if a credential has already been shared?",
+    "limit": "Treat the credential as exposed. Follow your incident process to revoke or rotate it and review its use. Cleaning the next copy of the log cannot invalidate a live token or remove a previous copy.",
     "steps": [
-      "Use a minimal failing log excerpt, not a full environment dump.",
-      "Keep secret detection enabled and review credentials, connection strings and embedded payloads.",
-      "Rotate any real credential already exposed. Redacting a later copy cannot revoke a leaked secret."
+      "Isolate the smallest failing request. Remove known live credentials, cookies and authorisation headers locally before submitting anything. Use dummy secrets for tests.",
+      "Keep Secret keys and IP addresses enabled. Look at request bodies, query strings and connection strings as well as the obvious fields.",
+      "Check the remaining text for internal hostnames, tenant IDs, encoded values and multiline secrets. Share only the lines needed to reproduce the error."
     ],
-    "limit": "Obfuscated, encoded or application-specific credentials may evade detection. Never test with a live password or assume that a clean result means a secret is safe."
+    "check": "A password in a sentence or a token split across two log entries can go undetected. Search for your own environment variable names and service prefixes before sharing.",
+    "related": [
+      "pii-redaction-tool",
+      "anonymise-text-before-chatgpt",
+      "document-redaction-before-ai"
+    ]
+  },
+  "anonymise-text-before-chatgpt": {
+    "label": "AI prompts",
+    "title": "Anonymise Text Before Pasting Into ChatGPT | SanitiseAI",
+    "description": "Turn a customer message into a useful prompt for ChatGPT, Claude or Gemini. Remove names and emails while keeping the issue and the requested action.",
+    "heading": "Anonymise text",
+    "accent": "before ChatGPT.",
+    "summary": "Turn a customer complaint into a useful prompt without copying their contact details.",
+    "intro": "For a customer reply, the assistant needs to know what happened and what you can offer. Leave out the original email thread, signature and order history.",
+    "input": "Please rewrite this for a customer.\nContact: Alex Morgan\nEmail: alex@example.com\nThe parcel is two days late. Offer a replacement or a refund.",
+    "output": "Please rewrite this for a customer.\nContact: [Person 1]\nEmail: [Email 1]\nThe parcel is two days late. Offer a replacement or a refund.",
+    "observation": "The assistant can still tell how late the parcel is and which remedies to offer. You can also delete the two contact lines entirely.",
+    "question": "What should I actually paste into the assistant?",
+    "limit": "For this example a shorter prompt works well. “Write a brief apology for a parcel that is two days late. Offer a replacement or a refund. Leave the greeting generic.” Add the customer’s name privately when you send your reply.",
+    "steps": [
+      "Decide what you want the assistant to do. Keep the instructions, relevant facts and preferred tone in a short draft.",
+      "Run automatic detection and compare the output with your draft. Remove any unique order details or personal circumstances the assistant does not need.",
+      "Copy the reviewed version into the assistant yourself. Check the proposed reply for invented facts before adding any personal details back."
+    ],
+    "check": "An unusual event paired with a location or job title may still identify a person. Omit it or describe it more generally.",
+    "related": [
+      "pii-redaction-tool",
+      "document-redaction-before-ai",
+      "remove-secrets-from-logs"
+    ]
+  },
+  "anonymise-legal-documents": {
+    "label": "Contracts and legal drafts",
+    "title": "Anonymise Contracts Before AI Review | SanitiseAI",
+    "description": "Review a contract clause with signatory names and email addresses replaced. Check notice periods, defined terms and sensitive details before sharing.",
+    "heading": "Anonymise a contract",
+    "accent": "for review.",
+    "summary": "Remove signatory details and check that a renewal clause keeps its meaning.",
+    "intro": "To review a renewal clause, keep the party roles, trigger and notice period. Start with the clause and any necessary definitions rather than the full agreement.",
+    "input": "Customer signatory: Nina Patel\nVendor signatory: Max Reid\nEmail: nina@example.com\nThis agreement renews for one year unless either party gives 60 days of written notice.",
+    "output": "Customer signatory: [Person 1]\nVendor signatory: [Person 2]\nEmail: [Email 1]\nThis agreement renews for one year unless either party gives 60 days of written notice.",
+    "observation": "Two different signatories get distinct labels. The one-year term, who can give notice and the 60-day requirement remain visible.",
+    "question": "Should I remove every date and organisation?",
+    "limit": "It depends on the question. A renewal date can be central to the analysis. If sharing it is inappropriate, substitute a relative deadline and check the calculation privately. Use consistent party labels throughout the excerpt.",
+    "steps": [
+      "Confirm the excerpt can be processed by an external service. Check the confidentiality terms and any restrictions on privileged material first.",
+      "Remove unnecessary signature blocks and schedules. Check for party names in definitions, initials in comments and transaction references in the footer.",
+      "Compare the result with the clause. Verify which party must act, the notice method, units and exceptions before relying on a summary."
+    ],
+    "check": "A rare deal structure or the combination of a sector, location and price can identify a party even after both signatories disappear.",
+    "related": [
+      "document-redaction-before-ai",
+      "anonymise-text-before-chatgpt",
+      "pii-redaction-tool"
+    ]
+  },
+  "pii-redaction-tool": {
+    "label": "PII in support tickets",
+    "title": "How to Redact PII in Support Tickets | SanitiseAI",
+    "description": "See personally identifiable information (PII) removed from a billing ticket. Check names, repeated emails, phone numbers and invoice references before sharing.",
+    "heading": "Redact personal data",
+    "accent": "in support tickets.",
+    "summary": "Check repeated emails, phone numbers and references in a billing dispute.",
+    "intro": "Personally identifiable information (PII) can appear in a ticket header, the customer’s reply and quoted messages. A reviewer handling a duplicate charge usually needs the issue and requested action first.",
+    "input": "Invoice: INV-48219\nContact: Sam Rivera\nEmail: sam@example.com\nPhone: +44 7700 900123\nThe card was charged twice. Reply to sam@example.com.",
+    "output": "[Invoice 1]\nContact: [Person 1]\nEmail: [Email 1]\nPhone: [Phone 1]\nThe card was charged twice. Reply to [Email 1].",
+    "observation": "The same email gets the same label twice. A reviewer can follow the conversation without seeing the address, phone number or invoice reference.",
+    "question": "Do placeholders make a ticket anonymous?",
+    "limit": "A label such as [Person 1] hides a detected value. Someone familiar with the incident might still recognise the person from the circumstances. Remove irrelevant details and review what remains before sharing.",
+    "steps": [
+      "Trim the ticket to the disputed charge. Remove attachments, previous tickets, payment details and private agent notes.",
+      "Run automatic detection. Compare the customer name, phone, email and invoice reference against the original, including the second email in the body.",
+      "Decide whether each placeholder is useful. For a policy review, “A customer reports a duplicate charge” may be enough."
+    ],
+    "check": "Check forwarded signatures, quoted replies and variants of the same name. A typo or alternate spelling can leave a second copy visible.",
+    "related": [
+      "medical-note-anonymiser",
+      "anonymise-text-before-chatgpt",
+      "remove-secrets-from-logs"
+    ]
   },
   "medical-note-anonymiser": {
-    "input": "Appointment admin: send the rescheduling instructions to patient@example.com. A follow-up appointment is requested.",
-    "output": "Appointment admin: send the rescheduling instructions to [Email 1]. A follow-up appointment is requested.",
+    "label": "Medical admin notes",
+    "title": "Medical Note Anonymiser | Patient Data Example | SanitiseAI",
+    "description": "Try a fictional appointment note with a patient name, birth date, NHS number and phone. Learn what to review and why indirect identifiers still matter.",
+    "heading": "Review identifiers",
+    "accent": "in medical notes.",
+    "summary": "Practise with a fictional appointment request and check indirect identifiers.",
+    "intro": "Use this fictional appointment request to test redaction. Only submit real information if your organisation has explicitly approved SanitiseAI for that data and purpose.",
+    "input": "Patient: Maya Ellis\nDOB: 14 March 1988\nNHS no: 999 123 4567\nPhone: +44 7700 900204\nPlease move the follow-up to a morning slot.",
+    "output": "Patient: [Person 1]\nDOB: [Date 1]\nNHS no: [ID 1]\nPhone: [Phone 1]\nPlease move the follow-up to a morning slot.",
+    "observation": "The appointment preference stays readable. The name, date of birth, NHS number and phone are replaced in this example.",
+    "question": "Is a redacted note safe to share externally?",
+    "limit": "Automatic detection alone cannot establish that. A small clinic, a rare condition or an unusual sequence of visits can identify a patient. Use your organisation’s approved review process before sharing anything outside it.",
     "steps": [
-      "Use synthetic text for evaluation. For real records, first confirm that your organisation permits this external processing service.",
-      "Submit only the minimum necessary excerpt, excluding unrelated history.",
-      "Review indirect identifiers and clinical meaning before any further sharing."
+      "Start with fictional data. The sanitiser processes submitted text on a server, so check permissions before using any actual record.",
+      "For an administrative task, leave out the clinical history. Check identifiers in headers, referral references, copied letters and free text.",
+      "Review the remaining facts. For a scheduling example, a request for a morning appointment may be all that is needed."
     ],
-    "limit": "This is not a certified clinical de-identification workflow. Removing contacts does not establish compliance or remove re-identification risk from rare conditions and contextual details."
-  },
-  "document-redaction-before-ai": {
-    "input": "Project handover\nQuestions: team@example.com\nThe next review covers delivery risks and outstanding actions.",
-    "output": "Project handover\nQuestions: [Email 1]\nThe next review covers delivery risks and outstanding actions.",
-    "steps": [
-      "Upload a .txt file or text-based PDF, or paste the relevant excerpt.",
-      "For PDFs, review extracted spacing, columns and page order before clicking sanitise.",
-      "Review tokens and export the plain-text result, not the original PDF."
-    ],
-    "limit": "PDF uploads extract text; they do not black out or permanently redact the original PDF. Scans need OCR, complex layouts can be misread, and images or document metadata are not sanitised."
+    "check": "Read the note from the perspective of someone who knows the practice. Remove unnecessary combinations of age, location, dates and unusual events.",
+    "related": [
+      "pii-redaction-tool",
+      "document-redaction-before-ai",
+      "anonymise-legal-documents"
+    ]
   }
 }

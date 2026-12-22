@@ -1,4 +1,4 @@
-# Publish SanitiseAI 1.0.2
+# Publish SanitiseAI 1.0.3
 
 ## Exact upload steps
 
@@ -7,7 +7,7 @@
 3. Before submission, unzip the archive, open chrome://extensions, enable Developer mode, choose Load unpacked and select the extracted folder. Reload each supported AI site. Test manual sanitisation, loading, errors, summary, editing while processing, and keyboard focus. Automatic mode only intercepts supported form submissions; do not advertise universal send interception.
 4. In the dashboard choose Add new item, select the ZIP and Upload. If updating an existing listing, open that item and upload the new package there instead. Do not create a duplicate listing. Later uploads must increment manifest.version beyond the last submitted version.
 5. Fill Store Listing: name SanitiseAI; summary and description from STORE_LISTING_COPY.md; appropriate category and English language. Website https://sanitiseai.com/ and support https://sanitiseai.com/contact. Use your real publisher/support contact when the dashboard requires it.
-6. Supply the 128px icon, a small promotional image (440x280) and at least one genuine screenshot (1280x800 or 640x400), following the current dashboard requirements. Capture the actual extension with synthetic example text in a supported editor. Do not present our local test fixture as a screenshot of ChatGPT. Use the same website logo; no fabricated ratings or certifications.
+6. Supply `icons/icon128.png`, `store/promo-440x280.png` and `store/quick-sanitise-1280x800.png`. The screenshot shows the popup running against the local engine with fictional input. Add screenshots of supported editors only after testing in real accounts. Do not present local fixtures as provider screenshots.
 7. Privacy tab: single purpose is sanitising user-selected prompt text before sharing with AI services. Declare that text leaves the device for https://sanitiseai.com/api/anonymize; it may contain personal information and credentials. No remote executable code is loaded. Data-disclosure categories must describe the content actually handled, not claim no collection merely because processing is transient. Policy URL: https://sanitiseai.com/privacy.
 8. Permission justifications: contextMenus adds the selected-text action; storage stores the automatic-mode preference; AI-site host access injects the prompt button; sanitiseai.com host access calls the sanitisation API. There is no all-sites permission, prompt history or extension analytics. The website's own analytics are separate and should be disclosed by the website.
 9. Test instructions: no SanitiseAI login required. For reviewers without a signed-in AI account, open the popup, paste `Email: jane@example.com`, click Sanitise and confirm the email is replaced. For the in-page button, use a supported signed-in AI editor, paste the same synthetic text, click Sanitise and inspect the info summary. Explain that AI-provider accounts belong to those providers; do not supply personal account credentials.
@@ -16,7 +16,7 @@
 
 ## What is ready and what remains
 
-Version 1.0.2 is packaged for manual installation and upload. Automated local checks cover the extension UI using a mock API/editor; they do not establish compatibility with every current signed-in provider UI. Complete step 3 on the actual supported websites and supply genuine store images before submission. Google's review is external and has no guaranteed completion time.
+Version 1.0.3 is packaged for manual installation and upload. Automated local checks cover the extension UI using a mock API/editor; they do not establish compatibility with every current signed-in provider UI. Complete step 3 on the actual supported websites and review the prepared store images before submission. Google's review is external and has no guaranteed completion time.
 
 The button is manual by default. Enabling Automatic mode is optional and only affects recognised form submissions. Always review output before sharing; detection can miss sensitive details.
 

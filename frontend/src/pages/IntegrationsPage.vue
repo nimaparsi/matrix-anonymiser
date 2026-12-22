@@ -64,14 +64,13 @@ const ecosystem = [
 <template>
   <main class="integrations-page">
     <section class="integrations-page__hero">
-      <p class="integrations-page__eyebrow">The ecosystem</p>
+      <p class="integrations-page__eyebrow">Integrations</p>
       <h1>
-        Your privacy,<br />
-        <span>wherever text moves.</span>
+        SanitiseAI for the web<br />
+        <span>and your browser.</span>
       </h1>
       <p>
-        Start with the web sanitiser today, then extend the same sensitive-text workflow into documents, prompts,
-        support notes, and future integrations.
+        Use the web tool for documents and longer text, or the Chrome extension for prompts. Both send the text you choose to the SanitiseAI API over HTTPS.
       </p>
 
       <div class="integrations-page__hero-actions">
@@ -104,7 +103,7 @@ const ecosystem = [
           <span class="integrations-page__icon"><PhBrowsers :size="18" weight="duotone" /></span>
           <h2>Chrome &amp; Edge</h2>
         </div>
-        <p>Sanitise text in supported AI prompt editors with the same API as the web app. Install manually now; the store link will appear after publication.</p>
+        <p>Use Quick sanitise in the popup or the button in supported ChatGPT, Claude, Gemini and Perplexity editors. Automatic mode is off by default.</p>
         <a
           v-if="hasExtensionUrl"
           class="integrations-page__text-link"
@@ -116,13 +115,13 @@ const ecosystem = [
           <PhArrowRight :size="14" weight="bold" aria-hidden="true" />
         </a>
         <a v-else class="integrations-page__text-link" href="/downloads/sanitiseai-chrome.zip" download>
-          Download extension
+          Download extension (.zip)
           <PhArrowRight :size="14" weight="bold" aria-hidden="true" />
         </a>
         <details v-if="!hasExtensionUrl" class="integrations-page__install-help">
           <summary>How to install before store publication</summary>
           <p>Unzip the download. Open chrome://extensions (or edge://extensions), enable Developer mode, choose Load unpacked, and select the extracted folder. Reload your AI page and click in its prompt editor.</p>
-          <p>Supported editors: ChatGPT, Claude, Gemini and Perplexity. Always review the result before sending.</p>
+          <p>Try a fictional example first. A site may already see anything typed directly into its editor. Use the popup before pasting if you need to keep the original text off the chat site.</p>
         </details>
       </article>
 
@@ -133,7 +132,7 @@ const ecosystem = [
           <span class="integrations-page__icon"><PhCode :size="18" weight="duotone" /></span>
           <h2>API Integration</h2>
         </div>
-        <p>API-driven usage is available for controlled product flows and partner use cases that need direct integration.</p>
+        <p>Contact us to discuss your workflow, access requirements and processing limits. Public self-service API keys are unavailable.</p>
         <RouterLink class="integrations-page__text-link" to="/contact?topic=enterprise-contact">Discuss API access</RouterLink>
       </article>
     </section>

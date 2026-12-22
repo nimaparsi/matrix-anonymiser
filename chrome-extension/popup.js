@@ -45,7 +45,7 @@ function canonicalizeBackendTokens(rawText) {
 
 if (openButton) {
   openButton.addEventListener("click", () => {
-    chrome.tabs.create({ url: "https://sanitiseai.com" });
+    chrome.tabs.create({ url: "https://sanitiseai.com/tool" });
   });
 }
 
@@ -70,7 +70,8 @@ function setQuickLoading(isLoading) {
 
 if (quickButton && quickInput && quickStatus) {
   quickButton.addEventListener("click", () => {
-    const text = quickInput.value.trim();
+    const snapshot = quickInput.value;
+    const text = snapshot.trim();
     if (!text) {
       quickStatus.textContent = "Add text to sanitise.";
       return;
@@ -96,6 +97,11 @@ if (quickButton && quickInput && quickStatus) {
           return;
         }
 
+        if (quickInput.value !== snapshot) {
+          quickStatus.textContent = "Draft changed. Your edits were kept. Run again.";
+          setQuickLoading(false);
+          return;
+        }
         quickInput.value = canonicalizeBackendTokens(String(response.anonymizedText || ""));
         const count = Number(response.entityCount || 0);
         quickStatus.textContent = `Done. ${count} ${count === 1 ? "entity" : "entities"} anonymised.`;
