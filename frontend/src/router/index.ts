@@ -165,18 +165,16 @@ export function makeRouter() {
       },
       { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../pages/NotFoundPage.vue') },
     ],
-    // Retire old example links without triggering a sanitisation request.
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (to.name === 'tool' && to.hash.startsWith('#example-')) return { top: 0 }
-      if (to.hash) {
-        return {
-          el: to.hash,
-          top: 90,
-          behavior: 'smooth',
-        }
-      }
-      return { top: 0 }
+      if (!to.hash || (to.name === 'tool' && to.hash.startsWith('#example-'))) return { top: 0 }
+
+      const target = document.getElementById(to.hash.slice(1))
+      if (!target) return false
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true })
+      // Use the section's sticky-header offset and the site's reduced-motion preference.
+      target.scrollIntoView({ block: 'start' })
+      return false
     },
   })
 
@@ -189,7 +187,8 @@ export function makeRouter() {
     }
   })
 
-  router.afterEach((to) => {
+  router.afterEach((to, from, failure) => {
+    if (failure || (from.matched.length && to.path === from.path)) return
     if (typeof document !== 'undefined') {
       document
         .querySelector('meta[name=robots]')

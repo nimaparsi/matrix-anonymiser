@@ -38,7 +38,14 @@ watch(
 
       <nav id="site-nav" class="site-header__nav" :class="{ 'site-header__nav--open': mobileNavOpen }" aria-label="Primary navigation">
         <RouterLink class="site-header__link site-header__mobile-tool" to="/tool">Open tool</RouterLink>
-        <a class="site-header__link" href="/#use-cases" @click="mobileNavOpen = false">Use cases</a>
+        <RouterLink v-slot="{ href, navigate }" to="/#use-cases" custom>
+          <a
+            class="site-header__link"
+            :href="href"
+            :aria-current="route.name === 'home' && route.hash === '#use-cases' ? 'location' : undefined"
+            @click="mobileNavOpen = false; navigate($event)"
+          >Use cases</a>
+        </RouterLink>
         <RouterLink class="site-header__link" to="/security">Security</RouterLink>
         <RouterLink class="site-header__link" to="/integrations">Integrations</RouterLink>
         <RouterLink class="site-header__link" to="/privacy">Privacy</RouterLink>
@@ -129,6 +136,7 @@ watch(
     transition: color 180ms ease, background 180ms ease;
 
     &:hover,
+    &[aria-current='location'],
     &.router-link-active,
     &.router-link-exact-active,
     &:focus-visible {

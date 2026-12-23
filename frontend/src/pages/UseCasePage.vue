@@ -40,7 +40,7 @@ const page = computed(() => guides[slug.value])
           <RouterLink class="btn btn--primary" to="/tool">
             Open sanitiser <PhArrowRight :size="16" weight="bold" aria-hidden="true" />
           </RouterLink>
-          <a class="btn btn--secondary" href="#review">Review steps</a>
+          <RouterLink class="btn btn--secondary" to="#review">Review steps</RouterLink>
         </div>
       </div>
       <ExamplePreview :slug="slug" />
@@ -57,7 +57,7 @@ const page = computed(() => guides[slug.value])
       </article>
     </section>
 
-    <section id="review" class="usecase-page__answer">
+    <section id="review" tabindex="-1" class="usecase-page__answer">
       <p class="usecase-page__eyebrow">{{ page.label }}</p>
       <h2>Before you share</h2>
       <ol>

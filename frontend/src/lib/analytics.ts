@@ -29,7 +29,9 @@ let sessionChoice: 'granted' | 'denied' | null = null
 let loaded = false
 export function analyticsLoaded() { return loaded }
 export function needsDocumentNavigation(origin: string, from: string, to: string, tagLoaded: boolean) {
-  if (from === to) return false
+  // Assigning a fragment cannot replace the document. Cancelling that navigation
+  // makes the router undo the browser's scroll and can loop through history.
+  if (from.split('#', 1)[0] === to.split('#', 1)[0]) return false
   return tagLoaded || Boolean(marketingPage(origin + from)) !== Boolean(marketingPage(origin + to))
 }
 function tag(...args: unknown[]) {

@@ -61,6 +61,47 @@ async function load(route) {
   if (over > 1) failures.push('overflow ' + route + ' ' + over + ' ' + page.viewportSize().width)
   if ((await page.locator('h1').count()) !== 1) failures.push('Heading ' + route)
 }
+async function expectVisibleSection(id) {
+  await page.waitForFunction((id) => {
+    const section = document.getElementById(id)
+    if (!section) return false
+    const top = section.getBoundingClientRect().top
+    const header = document.querySelector('.site-header').getBoundingClientRect()
+    const offset = parseFloat(getComputedStyle(section).scrollMarginTop)
+    return top >= header.bottom && Math.abs(top - offset) < 2
+  }, id)
+}
+
+async function checkSectionLinks(mobile) {
+  const before = analytics
+  const heading = await page.title()
+  const marker = await page.evaluate(() => performance.timeOrigin)
+  const menu = page.getByRole('button', { name: 'Toggle navigation' })
+  const useCases = page.locator('#site-nav a[href="/#use-cases"]')
+  const expectSection = async () => {
+    await page.waitForURL(base + '/#use-cases')
+    await expectVisibleSection('use-cases')
+    assert.equal(await page.title(), heading)
+    assert.equal(await page.evaluate(() => performance.timeOrigin), marker)
+    assert.equal(analytics, before)
+  }
+
+  if (mobile) await menu.click()
+  const startY = await page.evaluate(() => window.scrollY)
+  await useCases.click()
+  await expectSection()
+  if (mobile) assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+  await page.goBack()
+  await page.waitForURL(base + '/')
+  await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 4, startY)
+  await page.goForward()
+  await expectSection()
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.getByRole('link', { name: 'Browse examples' }).click()
+  await expectSection()
+  assert.match(await page.locator('.preview').innerText(), /Secret 1/)
+}
+
 try {
   await load('/')
   await page.getByRole('button', { name: 'Reject analytics' }).click()
@@ -83,6 +124,18 @@ try {
   await load('/')
   await page.getByRole('button', { name: 'Log', exact: true }).click()
   assert.match(await page.locator('.preview').innerText(), /Secret 1/)
+  await checkSectionLinks(false)
+  await page.locator('#use-cases a[href="/use-cases/document-redaction-before-ai"]').click()
+  await page.waitForSelector('.usecase-page')
+  await page.getByRole('link', { name: 'Review steps' }).click()
+  await page.waitForURL(/#review$/)
+  await expectVisibleSection('review')
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'review')
+  await page.locator('.usecase-page__breadcrumbs a[href="/#use-cases"]').click()
+  await page.waitForURL(base + '/#use-cases')
+  await expectVisibleSection('use-cases')
+  await load('/#use-cases')
+  await expectVisibleSection('use-cases')
   for (const [slug, example] of Object.entries(guides)) {
     const before = receipts.length
     await load('/use-cases/' + slug)
@@ -136,6 +189,9 @@ try {
   await page.getByRole('button', { name: 'Allow analytics' }).click()
   await page.waitForTimeout(200)
   assert.equal(analytics, 1)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Log', exact: true }).click()
+  await checkSectionLinks(true)
   await page.locator('.hero a.btn--primary').click()
   await page.waitForURL(base + '/tool')
   await page.waitForSelector('textarea')
@@ -144,7 +200,7 @@ try {
   assert.equal(analytics, 1)
   assert.equal(await page.locator('#sanitiseai-google-tag').count(), 0)
   console.log(
-    'Checked 13 routes at four breakpoints, six linked examples, stale responses, text/PDF uploads and analytics consent',
+    'Checked 13 routes, desktop/mobile anchor history, six linked examples, stale responses, uploads and consent',
   )
 } finally {
   console.log(failures.slice(0, 20))

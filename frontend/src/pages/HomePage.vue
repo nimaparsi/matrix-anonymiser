@@ -28,7 +28,7 @@ const selected = ref<keyof typeof guides>(samples[0].slug)
           <RouterLink class="btn btn--primary" to="/tool"
             >Start sanitising <PhArrowRight :size="17" weight="bold" aria-hidden="true"
           /></RouterLink>
-          <a class="btn btn--secondary" href="#use-cases">Browse examples</a>
+          <RouterLink class="btn btn--secondary" to="/#use-cases">Browse examples</RouterLink>
         </div>
         <p class="notice">
           <PhLockSimple :size="18" weight="bold" aria-hidden="true" />
@@ -54,7 +54,7 @@ const selected = ref<keyof typeof guides>(samples[0].slug)
       </div>
     </section>
 
-    <section id="use-cases" aria-labelledby="guides-title">
+    <section id="use-cases" tabindex="-1" aria-labelledby="guides-title">
       <p class="eyebrow">Redaction examples</p>
       <h2 id="guides-title">What are you sharing?</h2>
       <GuideLinks />

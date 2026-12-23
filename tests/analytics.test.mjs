@@ -22,6 +22,27 @@ test('sensitive and marketing documents are isolated including query and back na
  assert.equal(needsDocumentNavigation(origin,'/tool','/contact',false),false)
  assert.equal(needsDocumentNavigation(origin,'/','/',true),false)
 })
+test('section jumps and history never reassign the current document', () => {
+  const origin = 'https://sanitiseai.com'
+  const cases = [
+    ['/', '/#use-cases'],
+    ['/#use-cases', '/'],
+    ['/#use-cases', '/#main-content'],
+    ['/use-cases/pii-redaction-tool', '/use-cases/pii-redaction-tool#review'],
+    ['/privacy', '/privacy#website-analytics'],
+    ['/security?test=1', '/security?test=1#evaluation'],
+  ]
+  for (const loaded of [false, true]) {
+    for (const [from, to] of cases) {
+      assert.equal(needsDocumentNavigation(origin, from, to, loaded), false, from + ' to ' + to)
+    }
+    assert.equal(needsDocumentNavigation(origin, '/', '/?private=x#use-cases', loaded), true)
+  }
+  assert.equal(marketingPage(origin + '/#use-cases'), null)
+  assert.equal(needsDocumentNavigation(origin, '/#use-cases', '/tool', true), true)
+  assert.equal(needsDocumentNavigation(origin, '/#use-cases', '/contact', true), true)
+})
+
 function harness(path='/') {
  const scripts=[],deleted=[],storage=new Map();let reloads=0
  const context={URL,Date,window:{location:{href:'https://sanitiseai.com'+path,reload:()=>reloads++}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},document:{createElement:()=>({}),head:{appendChild:s=>scripts.push(s)},get cookie(){return '_ga=abc; _ga_ZW9TN4SG5T=xyz; essential=keep'},set cookie(v){deleted.push(v)}}}
